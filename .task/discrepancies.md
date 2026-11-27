@@ -4,3 +4,6 @@ Expected: the doc "Ways of Working with AI" and the rules in `claude/rules/` to 
 
 ## 2026-11-27 — task-master location and its output target
 Expected: the `task-master` skill to be absent from main, as the user said. Observed: absent on master; it exists as one commit (63ae144) on `origin/feature/task-master`, and an older version was deleted from master in history. It writes `.task/understanding.md` and `.task/gap.md`, while the doc says intent belongs in the ticket, so reviving it means changing its output target. Unresolved; raised with the user.
+
+## 2026-11-27 — The consolidate-docs agent's Edit was blocked by auto mode
+Expected: the agent, whose definition lists Edit and Write, could promote knowledge and commit. Observed: its Edit call was rejected because auto mode's classifier gave no verdict, so it stopped with nothing written. Depended on: the promotion, the commit and the `.task/` deletion. Not resolved: the user decides whether to allow the edit or apply it; the agent definition does not yet say how to report a blocked tool call.
