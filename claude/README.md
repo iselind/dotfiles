@@ -109,6 +109,10 @@ a session with `command claude`, which skips that function, and start a normal
 `claude` session again afterwards. That is the observed behaviour (2026-11-30),
 not a documented one.
 
+A session also keeps the hooks it loaded at start. After a plugin's `hooks.json`
+changes, restart the CLI; until then the session runs the old hooks, and a hook
+script that was deleted shows as `not found` at every event that fires it.
+
 ## Layout
 
 ```
