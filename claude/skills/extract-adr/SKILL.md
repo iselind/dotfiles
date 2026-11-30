@@ -86,10 +86,8 @@ While reading ADRs or discussing candidates, you may surface work that is not an
 
 1. Find the review tracking file (`*-review.md` alongside the plan in `docs/plans/`). If none exists, create one: `<plan-name>-review.md`.
 2. Add each item as an open item.
-3. Tell the user which file the items were added to and wait for acknowledgement before continuing.
+3. Tell the user which file the items were added to, and continue.
 4. Do not fix the issues inline — continue with extract-adr's own work.
-
-> This acknowledgement is the STOP for the no-candidates path — do not proceed to Phase 2 until the user responds, even if both candidate lists are empty.
 
 If this skill was invoked by the review skill, open items added here will be picked up in Phase 4 and routed back through Phase 2.
 
