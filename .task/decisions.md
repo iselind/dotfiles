@@ -34,3 +34,6 @@ User: "yes, I want those skills' one-at-a-time procedures loosened too". Decided
 
 ## 2026-11-27 — Trial the consolidate-docs agent on this repo
 User: "let's try consolidate-docs on this repo". Run as a subagent of this session. It stopped without changing anything and returned a phase report with five items for the user (the blocked README bullet, the `skills/README.md` loosening, the `extract-adr` acknowledgement stop, and two ADR candidates). I did not apply its blocked edit on its behalf, since a block on a subagent's call is not mine to route around. Easy to undo: nothing was changed.
+
+## 2026-11-30 — Answers to the consolidate-docs report
+User: "allow the edit, keep the loosening, skip both ADRs". Decided: the loosening in `claude/skills/README.md` (citing another skill's `SKILL.md` path) stays; no ADR for the ticket-as-contract and `shape-ticket` decision, none for the worktree layout. The `extract-adr` acknowledgement stop was not answered and stays as it is. Easy to undo: nothing here changes files.

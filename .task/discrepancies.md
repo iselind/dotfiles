@@ -7,3 +7,6 @@ Expected: the `task-master` skill to be absent from main, as the user said. Obse
 
 ## 2026-11-27 — The consolidate-docs agent's Edit was blocked by auto mode
 Expected: the agent, whose definition lists Edit and Write, could promote knowledge and commit. Observed: its Edit call was rejected because auto mode's classifier gave no verdict, so it stopped with nothing written. Depended on: the promotion, the commit and the `.task/` deletion. Not resolved: the user decides whether to allow the edit or apply it; the agent definition does not yet say how to report a blocked tool call.
+
+## 2026-11-30 — The same Edit was blocked for the main session too
+Expected: once the user allowed the edit to `claude/plugins/knowledge-extraction/README.md`, the main session could make it. Observed: auto mode's classifier gave no verdict on that Edit here as well, with the note that retrying gets the same answer, so it was not retried or done another way. Depended on: the commit, the `.task/` deletion and the `claude/concerns.md` cleanup. Not resolved: the user applies the bullet or changes the classifier setting for that path.
