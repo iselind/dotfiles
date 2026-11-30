@@ -2,7 +2,7 @@
 
 A Claude Code plugin that keeps `.task/` consistent with the sessions that
 worked on a branch, so that the
-[`prepare-pr`](../../agents/prepare-pr.md) agent can extract what they taught
+[`prepare-pr`](../../skills/prepare-pr/SKILL.md) skill can extract what they taught
 and [`consolidate-docs`](../../skills/consolidate-docs/SKILL.md) can promote it
 into the repository's docs. It replaces the `correction`, `choose` and
 `reconcile` skills, which never got invoked (see
@@ -25,8 +25,9 @@ is a deliberate exception to "commit only at stable points" in
 merge, rebase or cherry-pick. A skipped or failed commit prints a warning and
 leaves `.task/` staged; it never blocks the prompt.
 
-`prepare-pr` reads those ids, finds each transcript under
-`~/.claude/projects/`, and extracts entries using `prompts/extract.md`.
+`prepare-pr` invokes the 'extract-sessions' agent that reads those ids, finds
+each transcript under `~/.claude/projects/`, and extracts entries using
+`prompts/extract.md`.
 
 The hook receives `session_id` and `cwd` as common input fields; see "Hook
 events" > "UserPromptSubmit" and "Common input fields" in the hooks reference,
@@ -73,7 +74,7 @@ The denial lists the files and suggests running `consolidate-docs`. Deleting
 hooks/hooks.json
 scripts/record-session.sh    # UserPromptSubmit: add session id to .task/sessions, commit .task/
 scripts/guard-push.sh        # PreToolUse: deny gh pr create / push to open PR
-prompts/extract.md           # extraction instructions, used by prepare-pr
+prompts/extract.md           # extraction instructions, used by extract-sessions
 tests/run.sh                 # plain-bash tests, stub gh, temp git repos
 ```
 
