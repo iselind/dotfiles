@@ -117,11 +117,11 @@ Mark a candidate `(borderline)` when there is a real trade-off — a reasonable 
 
 For OPEN candidates that closely parallel a file intentionally deleted on the same branch, lead the description with that tension — state it before the trade-off analysis.
 
-If neither list has entries, say so and ask the user if there is anything they would like to add or capture before finishing. If there is anything that might need consideration, ask explicitly about it.
-
-> **STOP — do not proceed to Phase 2 until the user has responded explicitly.**
+If neither list has entries, say so and go straight to Phase 3. There is nothing to draft.
 
 Otherwise ask: "Shall I draft all of these, or pick specific numbers?" — then wait.
+
+> **STOP — when there are candidates, do not proceed to Phase 2 until the user has responded explicitly.**
 
 ---
 
