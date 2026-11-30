@@ -41,3 +41,6 @@ User: "I've fiddled in ~/code/dotfiles/claude/agents, sort of 'destroying the ag
 
 ## 2026-11-30 — The user sees nothing odd about the plugin directory and suspects "claude" in the path
 User pasted `ls -la claude/plugins/knowledge-extraction/` (README.md, .claude-plugin/, hooks/, prompts/, scripts/, tests/, nothing unusual) and said: "I see nothing odd about that directory ... The only thing I can think of is the fact that there is 'claude' in the path. Try editing /home/patrik/code/dotfiles/README.md, adding a word or something".
+
+## 2026-11-30 — Hypothesis from the user: the loaded plugin is why edits to it are not judged
+User: "I've deleted foo.fd now. Could the classifier's unwillingness stem from that plugin being loaded in this session? If so, perhaps we can unload the plugin, make the changes and then load it again?" The plugin is loaded by the `claude` function in `shell/bashrc` (lines 98-102), which adds `--plugin-dir` for every directory in `claude/plugins/` with a `.claude-plugin/plugin.json`; `command claude` skips it. The hypothesis fits all observations (only edits to the loaded plugin's own files were skipped; the same skill worked in other repos, which have no plugin source to edit) but is untested.
