@@ -32,3 +32,6 @@ User: "I have no clue how to fiddle with the classifier settings, I don't think 
 
 ## 2026-11-30 — Leave the branch untouched until the "no verdict" cause is understood
 User: "Let's leave the branch's contents untouched until we figure this out. That 'no verdict' message suggest there were no .task/* at the time I'd say". Nothing is to be edited, committed or deleted for now.
+
+## 2026-11-30 — The plugin has not changed since Nov 17
+User: "Nothing in the knowledge extraction plugin has changed since Nov 17, so nothing in this session has altered it. Confirm". Confirmed from git: the plugin's last commits are all dated 2026-11-17 and nothing under `claude/plugins` changed in this session.
