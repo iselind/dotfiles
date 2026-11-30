@@ -25,3 +25,6 @@ Expected: the user running `/consolidate-docs` themselves might behave different
 
 ## 2026-11-30 — Removing the agent did not avoid the blocked Edit
 Expected: with the `consolidate-docs` agent type gone from the session, the Edit to `claude/plugins/knowledge-extraction/README.md` might get through. Observed: auto mode's classifier again gave no verdict (fifth attempt). The agent shape, the agents directory, the CLI version, a missing `.task/` and the plugin hook are all ruled out; what is left is that particular edit (path or wording). Untested: a different small edit to the same file, offered to the user as a probe.
+
+## 2026-11-30 — Probe: a one-word edit to the plugin README is skipped too
+User: "try the probe". Expected: a trivial edit ("has not been measured" to "has not been measured yet") to `claude/plugins/knowledge-extraction/README.md` might get through if the bullet's wording was the trigger. Observed: auto mode's classifier gave no verdict on it as well (sixth skipped attempt), and `git diff` for `claude/plugins` stayed empty. So the file, or the plugin directory, is the trigger, not the wording; other files in the repo took edits all session. Untested: whether another file in the same plugin directory, such as `tests/run.sh`, is also skipped; offered to the user.
