@@ -51,6 +51,12 @@ knowledge-extraction plugin (since removed; `consolidate-docs` reads the transcr
   stop and say so, never to replace it with inline work. (This loosens an earlier
   rule against any reference to another skill. The docs endorse procedures and
   checklists inside a skill; I had not tested the stricter form either.)
+- **Who "you" is.** When adapting a prompt written in the user's voice ("I",
+  "me", "my"), do not flip it to "you": in a skill body that reads as the
+  agent. Say "the user" and give the agent's instructions as imperatives, so
+  "you" never means the user. When copying a prompt from a source, check it
+  against the source text, not a summary of it (a web fetch may return only
+  summaries; say so and ask for the text).
 - **Gotchas first.** A gotcha is a concrete fact that defies reasonable
   assumptions. "Be careful with the Jira custom field" is advice.
   "`customfield_10032` takes `{"value": "CORE", "child": {"value": "Platform"}}`"
