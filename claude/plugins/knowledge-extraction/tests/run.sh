@@ -163,18 +163,24 @@ record_in() { # record_in <dir> <session_id>
     jq -n --arg cwd "$1" --arg s "$2" '{cwd: $cwd, session_id: $s}' | "$RECORD"
 }
 repo="$(new_repo feature/CORE-5-sessions)"
-head_before="$(git -C "$repo" rev-parse HEAD)"
+echo staged >"$repo/staged.txt"
+git -C "$repo" add staged.txt
+echo dirty >>"$repo/base.txt"
 out="$(record_in "$repo" sess-a)"
 [ "$(cat "$repo/.task/sessions")" = "sess-a" ] && [ -z "$out" ]; check "record: adds the session id, silently" $?
+[ "$(git -C "$repo" log -1 --format=%s)" = "CORE-5: record session" ]; check "record: commits with the ticket prefix" $?
+[ "$(git -C "$repo" show --name-only --format= HEAD)" = ".task/sessions" ]; check "record: the commit holds only .task/" $?
+git -C "$repo" diff --cached --name-only | grep -qx staged.txt && git -C "$repo" diff --name-only | grep -qx base.txt; check "record: other staged and unstaged work is left alone" $?
+count="$(git -C "$repo" rev-list --count HEAD)"
 record_in "$repo" sess-a
-[ "$(wc -l <"$repo/.task/sessions")" -eq 1 ]; check "record: same id again is idempotent" $?
+[ "$(wc -l <"$repo/.task/sessions")" -eq 1 ] && [ "$(git -C "$repo" rev-list --count HEAD)" = "$count" ]; check "record: same id again is idempotent and makes no commit" $?
 record_in "$repo" sess-b
 record_in "$repo" sess-a
 [ "$(cat "$repo/.task/sessions")" = "$(printf 'sess-a\nsess-b')" ]; check "record: a second id is appended in order" $?
+[ "$(git -C "$repo" rev-list --count HEAD)" = "$((count + 1))" ] && [ -z "$(git -C "$repo" status --porcelain -- .task)" ]; check "record: a new id makes one more commit" $?
 mkdir -p "$repo/sub"
 record_in "$repo/sub" sess-c
 grep -qx sess-c "$repo/.task/sessions"; check "record: a subdirectory resolves to the repo root" $?
-[ "$(git -C "$repo" rev-parse HEAD)" = "$head_before" ] && [ -z "$(git -C "$repo" log --format=%s -- .task)" ]; check "record: makes no commit" $?
 plain="$(mktemp -d -p "$TMP")"
 out="$(record_in "$plain" sess-a)"; rc=$?
 [ "$rc" -eq 0 ] && [ -z "$out" ] && [ ! -e "$plain/.task" ]; check "record: outside a repo does nothing" $?
@@ -184,6 +190,33 @@ payload="$(jq -n --arg cwd "$repo" '{cwd: $cwd, session_id: "sess-z"}')"
 out="$(PATH="$(restricted_path jq)" "$RECORD" <<<"$payload" 2>/dev/null)"
 has_warning "$out" "jq not found"; check "record: warns when jq is missing" $?
 ! grep -qx sess-z "$repo/.task/sessions"; check "record: nothing recorded when jq is missing" $?
+
+for dflt in main master; do
+    d="$(new_repo scratch)"
+    git -C "$d" checkout -q main
+    [ "$dflt" = main ] || git -C "$d" branch -q -m "$dflt"
+    n="$(git -C "$d" rev-list --count HEAD)"
+    out="$(record_in "$d" sess-a)"
+    grep -qx sess-a "$d/.task/sessions" && [ -z "$out" ] && [ "$(git -C "$d" rev-list --count HEAD)" = "$n" ]; check "record: no commit on $dflt, id still recorded" $?
+done
+d="$(new_repo feature/CORE-6-detached)"
+git -C "$d" checkout -q --detach
+n="$(git -C "$d" rev-list --count HEAD)"
+record_in "$d" sess-a
+[ "$(git -C "$d" rev-list --count HEAD)" = "$n" ]; check "record: no commit on a detached HEAD" $?
+d="$(new_repo plain-branch)"
+record_in "$d" sess-a
+[ "$(git -C "$d" log -1 --format=%s)" = "record session" ]; check "record: no ticket prefix on a non-ticket branch" $?
+d="$(new_repo feature/CORE-7-merge)"
+touch "$(git -C "$d" rev-parse --absolute-git-dir)/MERGE_HEAD"
+n="$(git -C "$d" rev-list --count HEAD)"
+out="$(record_in "$d" sess-a 2>/dev/null)"
+has_warning "$out" "NOT committed" && [ "$(git -C "$d" rev-list --count HEAD)" = "$n" ] && grep -qx sess-a "$d/.task/sessions"; check "record: no commit during a merge, with a warning" $?
+d="$(new_repo feature/CORE-8-hook)"
+gd="$(git -C "$d" rev-parse --absolute-git-dir)"
+printf '#!/bin/sh\nexit 1\n' >"$gd/hooks/pre-commit"; chmod +x "$gd/hooks/pre-commit"
+out="$(record_in "$d" sess-a 2>/dev/null)"; rc=$?
+has_warning "$out" "commit FAILED" && [ "$rc" -eq 0 ] && git -C "$d" diff --cached --name-only | grep -qx .task/sessions; check "record: a failed commit warns, exits 0 and leaves .task/ staged" $?
 
 echo
 echo "passed: $pass, failed: $fail"

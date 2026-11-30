@@ -14,7 +14,17 @@ of Working with AI" for the design.
 **On every prompt** (UserPromptSubmit hook), `scripts/record-session.sh` appends
 the session id to `.task/sessions` in the repository containing the working
 directory, one id per line, unless it is already listed. It creates `.task/` if
-missing, makes no commit, never blocks and uses no model.
+missing, never blocks and uses no model.
+
+When it adds an id, it also commits **only `.task/`**, in its own commit
+(`CORE-NNN: record session` on `{feature,fix}/CORE-NNN-*` branches, `record
+session` on others). Other staged or unstaged changes are left untouched. This
+is a deliberate exception to "commit only at stable points" in
+`claude/rules/commit_at_stable_points.md`. There is no commit on `main`,
+`master` or a detached HEAD (the id is still recorded), and none during a
+merge, rebase or cherry-pick. A skipped or failed commit prints a warning and
+leaves `.task/` staged; it never blocks the prompt.
+
 `prepare-pr` reads those ids, finds each transcript under
 `~/.claude/projects/`, and extracts entries using `prompts/extract.md`.
 
@@ -50,7 +60,7 @@ The denial lists the files and suggests running `consolidate-docs`. Deleting
   the hook prints a `systemMessage`, which Claude Code shows as a notice
   (`PreToolUse:Bash says: knowledge-extraction: push NOT checked ...`). "No pull
   request for this branch" and "not a git repo" are normal and stay silent.
-  `record-session.sh` warns the same way when `jq` is missing.
+  `record-session.sh` warns the same way when `jq` is missing or its commit is skipped or fails.
 - `cd dir && git push` is judged by the session's working directory. A push of
   another branch through an explicit refspec is judged by the current branch.
 - `git add -A` by hand can still put `.task/` into a work commit; the push guard
@@ -61,7 +71,7 @@ The denial lists the files and suggests running `consolidate-docs`. Deleting
 ```
 .claude-plugin/plugin.json
 hooks/hooks.json
-scripts/record-session.sh    # UserPromptSubmit: add session id to .task/sessions
+scripts/record-session.sh    # UserPromptSubmit: add session id to .task/sessions, commit .task/
 scripts/guard-push.sh        # PreToolUse: deny gh pr create / push to open PR
 prompts/extract.md           # extraction instructions, used by prepare-pr
 tests/run.sh                 # plain-bash tests, stub gh, temp git repos
