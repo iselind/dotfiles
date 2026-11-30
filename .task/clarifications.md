@@ -29,3 +29,6 @@ User: "subagents, and yes start with consolidate-docs. It would be great if the 
 
 ## 2026-11-30 — The user has never changed the auto-mode classifier settings
 User: "I have no clue how to fiddle with the classifier settings, I don't think I've ever done that before". So a fix that depends on the user changing classifier or permission settings is not a workable default; a command they can run with `!`, or a manual paste, is.
+
+## 2026-11-30 — Leave the branch untouched until the "no verdict" cause is understood
+User: "Let's leave the branch's contents untouched until we figure this out. That 'no verdict' message suggest there were no .task/* at the time I'd say". Nothing is to be edited, committed or deleted for now.
