@@ -98,6 +98,16 @@ A correction from me means the repo's docs did not guide toward the right
 choice. Fix the docs first. Add a rule here only when the pattern cannot live in
 any one repo (see [rules/document_patterns_globally_and_locally.md](rules/document_patterns_globally_and_locally.md)).
 
+## Editing the plugins
+
+A session that has a plugin loaded cannot edit that plugin's own files: auto
+mode's classifier gives no verdict on those edits, so they are skipped, from the
+main session and from a subagent alike. The `claude` function in `shell/bashrc`
+loads every directory in `plugins/` with `--plugin-dir`. To change a plugin, start
+a session with `command claude`, which skips that function, and start a normal
+`claude` session again afterwards. That is the observed behaviour (2026-11-30),
+not a documented one.
+
 ## Layout
 
 ```
