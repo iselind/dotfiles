@@ -107,6 +107,16 @@ echo x >"$plain/.task/clarifications.md"
 stop_in "$plain" true >/dev/null
 [ "$(git -C "$plain" log -1 --format=%s)" = "record task knowledge" ]; check "stop: no ticket prefix on other branches" $?
 
+for default_branch in main master; do
+    dflt="$(new_repo scratch)"
+    git -C "$dflt" checkout -q -B "$default_branch"
+    mkdir -p "$dflt/.task"
+    echo x >"$dflt/.task/clarifications.md"
+    before="$(git -C "$dflt" rev-parse HEAD)"
+    stop_in "$dflt" true >/dev/null
+    [ "$before" = "$(git -C "$dflt" rev-parse HEAD)" ]; check "stop: no commit on $default_branch" $?
+done
+
 # ---- Guard hook ------------------------------------------------------------
 repo="$(new_repo feature/CORE-9-x)"
 
