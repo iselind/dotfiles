@@ -15,7 +15,7 @@ The full description is the doc "Ways of Working with AI" in my Claude Docs. The
 short form:
 
 1. **Start.** A ticket gets its own worktrees under
-   `~/code/worktrees/<Jira ticket>/<repo>/`, and Claude starts in that folder.
+   `~/code/worktrees/<Jira ticket>/<repo>/`, and Claude starts in the worktree of the repository it works on.
 2. **Understand.** Claude reads the ticket, the epic, the repos and their open
    PRs. It separates the why, the what and the how, turns the how into
    conventions, marks assumptions as assumptions, and writes the why, what, done-when and
