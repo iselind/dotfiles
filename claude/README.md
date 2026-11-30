@@ -85,8 +85,9 @@ heading, and what is still unverified, is in the doc's "Phase agents" section.
 Before a PR is created the `prepare-pr` skill runs `agents/consolidate-docs.md`.
 It reads the transcripts in `~/.claude/projects/<this directory>/` that are newer
 than where the branch left the default branch (all of them on the default
-branch, never the active session's), promotes what deserves it into the repo's
-docs, and `prepare-pr` then deletes those transcripts.
+branch, the active session's too), promotes what deserves it into the repo's
+docs, and `prepare-pr` then deletes those transcripts, except the active
+session's.
 
 ## Where a change goes
 

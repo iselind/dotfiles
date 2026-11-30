@@ -26,8 +26,8 @@ Pick the transcripts to consolidate:
   `git show -s --format=%ct "$(git merge-base HEAD origin/<default branch>)"` is its time. Older
   transcripts belong to earlier work and are ignored.
 - On the default branch, all of them.
-- Never the active session's transcript, which is the most recently modified one. It is still being
-  written, and it is consolidated by the next run.
+- The active session's transcript, the most recently modified one, is read too: it may hold what the
+  branch most needs. It is still being written, so it is read as far as it goes, and it is never deleted.
 
 List them with their dates, oldest first. If there are none, say so and stop.
 
@@ -194,7 +194,8 @@ After all durable knowledge has been promoted:
    - Verify every important finding is promoted, dropped with a reason, or handed to the user
 
 2. **Delete the consolidated transcripts**
-   - Delete the files chosen in Phase 1, and only those. Never the active session's. Do this last,
+   - Delete the files chosen in Phase 1, and only those. Never the active session's, which is the most
+     recently modified one: it is still being written, and the next run reads it again. Do this last,
      once everything else is committed: a deleted transcript cannot be read again.
 
 3. **Verify promotion succeeded**

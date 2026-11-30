@@ -12,7 +12,7 @@ Changes to the procedure:
 
 - Do not write to `~/.claude/rules`, which is another repository. List each cross-project preference you would record as a proposed rule (name, the rule, Why, How to apply) under "Needs from the user".
 - Do not hand decisions to `extract-adr` yourself. List them under "Needs from the user" as candidate ADRs.
-- Do not delete any transcript. The session that started you deletes them once you report done, because it may start you again with the user's answers and the transcripts must still be there. List the full path of every transcript you read under "Transcripts read".
+- Do not delete any transcript. The session that started you deletes them once you report done, because it may start you again with the user's answers and the transcripts must still be there. List the full path of every transcript you read under "Transcripts read". The most recently modified one is the session that started you: read it too, and mark it "(active)" in that list.
 - A listed transcript that is unreadable is a discrepancy: report it and carry on.
 - Commit the promoted documentation, and nothing else. Do not push.
 

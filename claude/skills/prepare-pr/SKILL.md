@@ -17,13 +17,13 @@ Run from the repository's worktree. Note the current branch and the default bran
 
 ## 2. Consolidate
 
-Start the `consolidate-docs` agent in this repository. It reads the transcripts of the branch's sessions in `~/.claude/projects/<this directory>/` (those newer than where the branch left the default branch, or all of them on the default branch, never the active session's), promotes what deserves promotion into the repository's docs, and commits that.
+Start the `consolidate-docs` agent in this repository. It reads the transcripts of the branch's sessions in `~/.claude/projects/<this directory>/` (those newer than where the branch left the default branch, or all of them on the default branch, and the active session's, which is read as far as it goes), promotes what deserves promotion into the repository's docs, and commits that.
 
 Its report may hand back items for the user: proposed cross-project rules for `~/.claude/rules`, candidate ADRs, choices outside the fence. Put them to the user. For what they approve, write the rule or run the `extract-adr` skill, and then start the agent again so it can finish. Repeat until its status is done.
 
 ## 3. Delete the transcripts
 
-When the status is done, delete the files under "Transcripts read". Never delete the active session's transcript, which is the most recently modified one in the folder; the agent already leaves it out, and a listed path that is the newest file is a mistake to report. If the report lists none, delete none.
+When the status is done, delete the files under "Transcripts read". Never delete the active session's transcript, which is the most recently modified one in the folder and is marked "(active)" in the list. It stays, and the next run reads it again. If the report lists none, delete none.
 
 ## 4. Check
 
