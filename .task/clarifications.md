@@ -26,3 +26,6 @@ User: "I've recently started to ask Claude to not honor the 'keep me in the loop
 
 ## 2026-11-27 — Subagents, consolidate-docs first, and ideas kept in the artifact
 User: "subagents, and yes start with consolidate-docs. It would be great if the ideas and so on from this - and similar future sessions - got kept somewhere. I'm not sure if it's best in markdown files in dotfiles or in the artifact. I think I'm leaning more towards the artifact actually".
+
+## 2026-11-30 — The user has never changed the auto-mode classifier settings
+User: "I have no clue how to fiddle with the classifier settings, I don't think I've ever done that before". So a fix that depends on the user changing classifier or permission settings is not a workable default; a command they can run with `!`, or a manual paste, is.
