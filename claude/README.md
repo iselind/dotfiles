@@ -130,7 +130,7 @@ concerns.md open concerns about how Claude is set up to work
 
 The open questions of the way of working are kept at the end of the doc, not
 repeated here: checking that parallel tickets don't touch the same areas, how
-consolidation chooses which doc in which repo receives an entry, how the
-knowledge extraction plugin works with per-ticket worktrees, whether the
+consolidation chooses which doc in which repo receives an entry, whether one
+pass over a whole transcript finds what matters, whether the
 confirmation gate needs a hook, and whether the ticket can fully replace plan
 files.
