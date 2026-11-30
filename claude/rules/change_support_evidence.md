@@ -14,6 +14,8 @@ metadata:
 - **Other change types** → Investigate domain-specific tooling before falling back
 - **Fallback (when no tools suffice)** → well-placed documentation (README, guides, ADRs, in-repo or referenced)
 
+**Authoritative source:** a test, or documentation findable through the repository's docs (even just a URL), that supports a change. A change always has one: say which test or document supports it.
+
 **Why:** This prevents lazy documentation-first approaches while acknowledging that sometimes docs genuinely are the best evidence. It steers toward deeper understanding (what does the tool tell us?) rather than hand-wavy explanations.
 
 **How to apply:**

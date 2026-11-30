@@ -44,8 +44,8 @@ Four stances run through all of it:
 |---|---|---|
 | Start | rule: [worktrees_outside_repos](rules/worktrees_outside_repos.md) | the script that creates worktrees and launches Claude |
 | Understand | skills `task-master`, `shape-ticket`, `refine` | |
-| Confirm | step 3 of `task-master` | the rule that nothing is built before confirmation; a hook that enforces it, if a rule proves too weak |
-| Iterate | `task-master` (finds the gap, scopes the branch), rule: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md) | rules for why/what/how and for tests-or-docs |
+| Confirm | step 3 of `task-master`, rules: [separate_why_what_and_how](rules/separate_why_what_and_how.md), [confirm_understanding_before_work](rules/confirm_understanding_before_work.md) | a hook that enforces the gate, if a rule proves too weak |
+| Iterate | `task-master` (finds the gap, scopes the branch), rules: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md), [intent_lives_in_the_ticket](rules/intent_lives_in_the_ticket.md), [change_support_evidence](rules/change_support_evidence.md) | |
 | Consolidate | skill `consolidate-docs`, plugin [knowledge-extraction](plugins/knowledge-extraction/README.md) | consolidation at `SessionEnd` |
 | Open the PR | the plugin's push guard, rule: [task_dir_stays_out_of_prs](rules/task_dir_stays_out_of_prs.md) | the `gh` shim and the required CI check |
 | Review | skills `review`, `fix-pr-comments` | |
