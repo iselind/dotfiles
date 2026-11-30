@@ -58,7 +58,7 @@ After the go-ahead, propose the ticket comment from step 5, show it, and post it
 
 Start the `implement-branch` agent in the repo's worktree, so that the implementation stays out of this conversation's context. Its brief is all it has, so write it to stand alone: the ticket's why, what, done-when and fence, the confirmed scope of this branch, what is left for later branches and what they wait for, the PR boundary, and the ticket key.
 
-It cannot ask anything while it runs and ends with a phase report. When its status is `stopped`, put what it needs to the user, in the report's words, and continue the same agent with the answers (`SendMessage`). Repeat until the status is `done`. Check the report's verification: if the supporting evidence for a change is missing, send it back.
+It cannot ask anything while it runs and ends with a phase report. When its status is `stopped`, put what it needs to the user, in the report's words, and continue the same agent with the answers (`SendMessage`). Repeat until the status is `done`. Check the report's verification and docs lines: if the supporting test or document for a change is missing, or the docs a change touches were not looked at, send it back.
 
 ## 8. Prepare the pull request
 
