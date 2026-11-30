@@ -1,14 +1,14 @@
 ---
 name: shape-ticket
 description: >
-  Use when a Jira ticket's why, what and fence need to be checked or written before work starts or continues on it: whether the ticket says what it is for, what it must deliver, what is in scope, what it must have and avoid, and where the authoritative sources are.
+  Use when a Jira ticket's why, what and fence need to be checked or written before work starts or continues on it: whether the ticket says what it is for, what it must deliver, how to tell it is done, what is in scope, what it must have and avoid, and where the authoritative sources are.
 argument-hint: "[CORE-NNN]"
 user-invocable: true
 ---
 
 # Shape a ticket
 
-A ticket is ready to work from when it holds its shape: the why, the what, the fence and the sources. The ticket is where this lives, so work can stop after any branch and be picked up later by finding the new gap against it. This skill checks a ticket against that shape and fixes what is missing. A ticket that already has the shape is left untouched, and the skill says so.
+A ticket is ready to work from when it holds its shape: the why, the what, when it is done, the fence and the sources. The ticket is where this lives, so work can stop after any branch and be picked up later by finding the new gap against it. This skill checks a ticket against that shape and fixes what is missing. A ticket that already has the shape is left untouched, and the skill says so.
 
 The shape is about the ticket as it stands, not about the repos at a commit. The gap between the ticket and the repos goes stale and is found again for every branch, so it is not part of the shape.
 
@@ -28,6 +28,7 @@ Check each part and give a verdict of present, vague or missing, with the ticket
 |---|---|
 | Why | States what the work is for, and what would be wrong if it were done in a way that defeats that. |
 | What | States the outcome the work must deliver, so it can be told apart from a way of getting there. |
+| Done when | States what is observable when the whole task is finished, across all its branches, so the gap can be told to be empty. Each item names how it is checked (a command and its expected output, a test, behaviour in a deployed environment, a documented source). Describes what is observable, not what to do. Where nothing measurable exists, it says so and says who judges. |
 | Scope | Bounds the work, so it is clear what is not part of it. |
 | Must have | Lists what the result requires, each item checkable. |
 | Must avoid | Lists what the result must not do, each item checkable. |
@@ -38,6 +39,7 @@ Check each part and give a verdict of present, vague or missing, with the ticket
 Two checks cut across the table:
 
 - **How as conventions.** A how in the ticket (a named file, a chosen mechanism, a step list) is one way of meeting the what. Keep it as a convention only if every valid solution must follow it. Otherwise it is an example, and is marked as one.
+- **Done when is not Must have.** Must have is what the result requires. Done when is how to tell that all of it is there. Do not invent a measure: when none exists, write "judged by the user" (or whoever decides) and mark it as such.
 - **Facts and assumptions.** A statement that is known to be true is a fact. One that is not may be an artificial or unwarranted constraint. Assumptions are marked as assumptions in the ticket.
 
 If every part is present, report that and stop. Do not rewrite a ticket that is already in shape.
@@ -51,6 +53,7 @@ Write the result into the description under these headings, and keep any text th
 ```
 ## Why
 ## What
+## Done when
 ## Fence
 ### Scope
 ### Must have

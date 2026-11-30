@@ -6,6 +6,6 @@ Separate facts from assumptions. A fact is known to be true. An assumption is no
 
 **How to apply:**
 - When a ticket or request states a how (a named file, a chosen mechanism, a list of steps), ask what it is a how of. Record the why and the what, and keep the how only as a convention if every valid solution must follow it; otherwise mark it as an example.
-- Write the why, what, scope, must have, must avoid, good to have and task-specific conventions into the ticket (see [[intent_lives_in_the_ticket]]).
+- Write the why, what, done when, scope, must have, must avoid, good to have and task-specific conventions into the ticket (see [[intent_lives_in_the_ticket]]).
 - List the assumptions the work stands on, and ask the user about the ones that decide the scope.
 - Work on a task starts after the user has confirmed this understanding (see [[confirm_understanding_before_work]]).

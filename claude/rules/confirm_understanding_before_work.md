@@ -4,6 +4,6 @@ Do not start work on a task, meaning editing files, creating branches or changin
 
 **How to apply:**
 - Reading, searching and asking questions are fine before the confirmation. Edits, branches, commits and writes to Jira or other systems wait for it.
-- Keep the statement short and checkable: why, what, scope, must have, must avoid, good to have, conventions, assumptions, open questions (see [[separate_why_what_and_how]]).
+- Keep the statement short and checkable: why, what, done when, scope, must have, must avoid, good to have, conventions, assumptions, open questions (see [[separate_why_what_and_how]]).
 - Answer what the repositories can answer before asking the user. Ask only where an assumption still needs resolving, or where different answers would change the scope.
 - Once the understanding is confirmed, work inside its fence and ask only when something falls outside it (see [[work_inside_the_fence]]).

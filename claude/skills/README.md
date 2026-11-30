@@ -98,7 +98,7 @@ idea are in [triggering.md](triggering.md).
 
 | Skill | Step of the way of working |
 |---|---|
-| `shape-ticket` | Understand: verifies and fixes the why, what, fence and sources in a ticket |
+| `shape-ticket` | Understand: verifies and fixes the why, what, done-when, fence and sources in a ticket |
 | `task-master` | Understand, confirm, iterate: builds context, confirms the understanding, finds the gap, scopes the branch |
 | `refine` | Understand, ahead of time: gap analysis, reshape through `shape-ticket`, place under an epic |
 | `prepare-pr` | Consolidate: runs the `consolidate-docs` agent on the branch's transcripts, then deletes them, before a PR is created |

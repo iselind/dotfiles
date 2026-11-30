@@ -18,7 +18,7 @@ short form:
    `~/code/worktrees/<Jira ticket>/<repo>/`, and Claude starts in that folder.
 2. **Understand.** Claude reads the ticket, the epic, the repos and their open
    PRs. It separates the why, the what and the how, turns the how into
-   conventions, marks assumptions as assumptions, and writes the why, what and
+   conventions, marks assumptions as assumptions, and writes the why, what, done-when and
    fence into the ticket.
 3. **Confirm.** Nothing is built until I confirm the understanding. This is the
    one gate.
