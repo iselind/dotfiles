@@ -32,7 +32,7 @@ instruction. See the table in [../README.md](../README.md) for where a change go
 
 The last row is where `act`, `choose` and `reconcile` lived. They never got
 invoked and were retired; recording corrections moved to the
-[knowledge-extraction plugin](../plugins/knowledge-extraction/README.md).
+knowledge-extraction plugin (since removed; `consolidate-docs` reads the transcripts instead).
 
 ## Rules for writing one
 
@@ -95,8 +95,8 @@ idea are in [triggering.md](triggering.md).
 | `shape-ticket` | Understand: verifies and fixes the why, what, fence and sources in a ticket |
 | `task-master` | Understand, confirm, iterate: builds context, confirms the understanding, finds the gap, scopes the branch |
 | `refine` | Understand, ahead of time: gap analysis, reshape through `shape-ticket`, place under an epic |
-| `prepare-pr` | Consolidate: runs the `extract-sessions` agent, then the `consolidate-docs` agent, before a PR is created |
-| `consolidate-docs` | Consolidate: promotes `.task/` into repo docs, then deletes it |
+| `prepare-pr` | Consolidate: runs the `consolidate-docs` agent on the branch's transcripts, then deletes them, before a PR is created |
+| `consolidate-docs` | Consolidate: promotes what the branch's session transcripts taught into repo docs, then deletes them |
 | `extract-adr` | Consolidate: records a decision a new team member would benefit from reading |
 | `review` | Review: reviews a branch against its confirmed purpose |
 | `fix-pr-comments` | Review: works through PR review comments inside the fence |

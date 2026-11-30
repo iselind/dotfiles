@@ -7,9 +7,9 @@ Evolving thoughts on the skills ecosystem and future improvements.
 ## New task execution workflow (2026-09-10)
 
 Implemented task-master, resolve, correction, consolidate-docs as a coherent workflow.
-Replaces PRD-based approach (create-prd, prd-to-issues) with flexible `.task/` scratch space.
+Replaces PRD-based approach (create-prd, prd-to-issues). Later the `.task/` scratch space was dropped too: consolidate-docs reads session transcripts.
 
-**Key insight:** `.task/` as durable scratch space + consolidate-docs promotion is more flexible
+**Key insight:** promotion through consolidate-docs is more flexible
 than prescriptive PRD structure. Adapts to task at hand rather than forcing template.
 
 ---
@@ -17,9 +17,9 @@ than prescriptive PRD structure. Adapts to task at hand rather than forcing temp
 ## Deprecation candidates
 
 ### `correction`, `choose`, `reconcile`, `act`
-- **Status:** Replaced by the `knowledge-extraction` plugin (`claude/plugins/knowledge-extraction/`)
+- **Status:** Replaced by `consolidate-docs` reading session transcripts (the `knowledge-extraction` plugin existed in between and was removed)
 - **Rationale:** They describe reasoning the model does unaided, so they never got invoked (see `triggering.md`)
-- **Replacement:** A `UserPromptSubmit` hook lists each session in `.task/sessions`; the `extract-sessions` agent extracts corrections, clarifications, decisions and discrepancies from those sessions into `.task/`; `consolidate-docs` promotes them. `act` was not migrated: recording every action is noise.
+- **Replacement:** `consolidate-docs` extracts corrections, clarifications, decisions and discrepancies from the branch's transcripts and promotes them. `act` was not migrated: recording every action is noise.
 
 ### `create-prd` and `prd-to-issues`
 - **Status:** Candidate for deprecation
@@ -31,14 +31,14 @@ than prescriptive PRD structure. Adapts to task at hand rather than forcing temp
 ### `retro`
 - **Status:** Deprecate
 - **Rationale:** Became a dumping ground for task-specific knowledge instead of promoting to repo docs
-- **Replacement:** `.task/` scratch space + consolidate-docs captures and filters knowledge properly
+- **Replacement:** consolidate-docs captures and filters knowledge properly
 
 ### `jira` (skill)
 - **Status:** Deprecate skill, replace with script/utility
 - **Rationale:** Skills are too heavyweight for ticket operations; should be lightweight integration
 - **Replacement concept:** Script that:
   1. Pulls task description from Jira ticket
-  2. Seeds `.task/understanding.md` with it
+  2. Hands it to the session as the starting point
   3. Triggers task-master (user-invoked or automated)
   4. Updates ticket comments and state when complete
 - **Open questions:**

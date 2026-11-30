@@ -1,39 +1,61 @@
 ---
 name: consolidate-docs
-description: Use when findings or clarifications need promotion from scratch space (.task/) to permanent repository documentation. Determines what survives the task, where it belongs, what is discarded. Reduces .task/ afterward.
+description: Use when what a branch's sessions taught (corrections, clarifications, decisions, discrepancies) needs promotion from their transcripts to permanent repository documentation. Determines what survives the task, where it belongs, what is discarded. Deletes the consolidated transcripts afterward.
 ---
 
 # Consolidate the Documentation
 
-**Ownership.** This skill is the only one that reads, routes and deletes `.task/`. Run it last, before
-a pull request is created: the pull request must not contain `.task/`. Other skills may read `.task/`
-as evidence but never change it.
+**Ownership.** This skill reads the transcripts of the branch's sessions, routes what they taught into
+the repository's documentation, and deletes the transcripts it consolidated. Run it last, before a
+pull request is created. There is no scratch space in between: the transcripts are the source.
 
-The `.task/` directory has been your scratch space during task work.
-Now we promote durable knowledge into the repository's documentation.
-
-The goal: leave the repository with all knowledge worth preserving,
-in the appropriate locations, then delete `.task/`.
+The goal: leave the repository with all knowledge worth preserving, in the appropriate locations.
 
 ---
 
-## Phase 1 — Understand what changed and why
+## Phase 1 — Find and read the transcripts
 
-Read the contents of `.task/`:
+Claude Code keeps each session's transcript as `~/.claude/projects/<folder>/<session_id>.jsonl`, where
+`<folder>` is the working directory's real path with every character that is not a letter or digit
+replaced by `-`: `~/.claude/projects/$(pwd -P | sed 's/[^A-Za-z0-9]/-/g')`. Only the top-level `*.jsonl`
+files count; ignore the `<session_id>/` directories, which hold subagent output.
 
-- `.task/corrections.md` — corrections and investigations (if present)
-- `.task/clarifications.md`, `.task/decisions.md`, `.task/discrepancies.md` —
-  extracted by the `extract-sessions` agent from the sessions the `knowledge-extraction`
-  plugin lists
-  (if present)
-- Any other notes accumulated during the task
+Pick the transcripts to consolidate:
 
-The plugin's entries are raw signals, append-only. They are not checked against
-the repository docs: that check is yours. For each correction or clarification,
-find out whether the information was already documented, documented ambiguously
-or incorrectly, only implicit in code, or genuinely absent. A gap in any of the
-last four cases is what promotion should fix. A subject that appears in several
-entries was repeated on purpose and signals importance.
+- On a branch, those modified after the commit where the branch left the default branch:
+  `git show -s --format=%ct "$(git merge-base HEAD origin/<default branch>)"` is its time. Older
+  transcripts belong to earlier work and are ignored.
+- On the default branch, all of them.
+- Never the active session's transcript, which is the most recently modified one. It is still being
+  written, and it is consolidated by the next run.
+
+List them with their dates, oldest first. If there are none, say so and stop.
+
+Read each one. It is JSONL. The records of type `user` and `assistant` hold the conversation: a
+`message.content` that is a string or a list of blocks, of which the `text` blocks are the words and
+the `tool_use` and `tool_result` blocks are the work. Start with the words, for example
+`jq -r 'select(.type=="user" or .type=="assistant") | .message.content | if type=="string" then . else map(select(.type=="text") | .text) | join("\n") end' <file>`,
+and read the raw records around a moment when the words are not enough. Ignore text that is not from
+the user: hook feedback and `<system-reminder>` blocks.
+
+Extract what each session taught, in four categories:
+
+1. **Corrections** — the user corrected the assistant. What it believed, what the user said instead,
+   why the difference matters.
+2. **Clarifications** — the user stated a preference, a rule, a constraint or a fact the assistant did
+   not have, without correcting it.
+3. **Decisions** — a consequential choice: what was decided, the alternatives rejected, why, and
+   whether it is easy to undo.
+4. **Discrepancies** — what was expected and what was observed did not match, and how it was resolved.
+
+Corrections and clarifications matter most; capture them even when they seem small, and use the user's
+own words where you can. A subject that comes up in several sessions was repeated on purpose and
+signals importance. Skip trivia: routine tool output and progress narration.
+
+These are raw signals, not checked against the repository docs: that check is yours. For each
+correction or clarification, find out whether the information was already documented, documented
+ambiguously or incorrectly, only implicit in code, or genuinely absent. A gap in any of the last four
+cases is what promotion should fix.
 
 Understand:
 
@@ -46,7 +68,7 @@ Understand:
 
 ## Phase 2 — Determine what deserves promotion
 
-Not everything in `.task/` should become permanent documentation.
+Not everything the sessions taught should become permanent documentation.
 
 Apply these criteria:
 
@@ -70,7 +92,7 @@ Apply these criteria:
 - It is speculation or tentative analysis
 
 Verify candidates against the codebase. Do not promote claims that cannot be verified.
-Task scratch space contains observations and hypotheses, not authoritative truth.
+A transcript contains observations and hypotheses, not authoritative truth.
 
 ---
 
@@ -85,8 +107,7 @@ Promote to the repository with these preferences:
 **Avoid CLAUDE.md by default** — keep it tight and minimal.
 Only add if it is guidance for agents (not humans) working on the codebase.
 
-**Preferences.** Preferences the user stated (usually in
-`.task/clarifications.md`) are recorded, never dropped, and never put in
+**Preferences.** Preferences the user stated (usually clarifications) are recorded, never dropped, and never put in
 project memory: most of them are not specific to this repo. Sort each one:
 
 - *Applies across projects* (how the user wants to work, review, commit, write
@@ -164,23 +185,22 @@ Commit changes with clear messages explaining what knowledge is being promoted a
 ## Phase 6 — Cleanup
 
 First check the state; do not rely on remembering where you were after `extract-adr`. For each
-architectural decision in `.task/decisions.md`, find its ADR in `docs/adrs/`, or write "not an ADR:
-<reason>" in your report. If one has neither, invoke `extract-adr` for it and run this check again.
+architectural decision you found, find its ADR in `docs/adrs/`, or write "not an ADR: <reason>" in
+your report. If one has neither, invoke `extract-adr` for it and run this check again.
 
 After all durable knowledge has been promoted:
 
-1. **Ensure `.task/` contains nothing worth preserving**
-   - Verify all important findings have been promoted
-   - Check that `.task/` has no decision records, patterns, or constraints that should survive
+1. **Ensure nothing worth preserving is left in the transcripts**
+   - Verify every important finding is promoted, dropped with a reason, or handed to the user
 
-2. **Delete `.task/`**
-   - Remove the entire directory
-   - Verify git diff shows only `.task/` deletion plus promoted documentation
+2. **Delete the consolidated transcripts**
+   - Delete the files chosen in Phase 1, and only those. Never the active session's. Do this last,
+     once everything else is committed: a deleted transcript cannot be read again.
 
 3. **Verify promotion succeeded**
    - Run relevant linting and verification
    - Spot-check that promoted content is accurate and discoverable
    - Ensure no promoted content contradicts existing documentation
 
-The task is now complete. The repository has gained the knowledge learned during the task,
-and the scratch space has been cleaned up.
+The task is now complete. The repository has gained the knowledge learned during the task, and the
+sessions that taught it are not read again.

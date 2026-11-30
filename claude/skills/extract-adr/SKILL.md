@@ -32,7 +32,7 @@ Identify architectural decisions made on this branch that are worth preserving a
 
 Read the full diff and all changed files, deleted ones included. Also read the review tracking file if one exists (typically `*-review.md` alongside the branch's plan in `docs/plans/`) — read its current content now, rather than relying on what's already in context. Review resolutions often contain architectural decisions — a bug fix that required choosing between approaches, or a verification item whose resolution established a convention. These are easy to miss in the diff alone.
 
-If `.task/decisions.md` or `.task/corrections.md` exist, read them too, as extra evidence of decisions and of the alternatives that were rejected. Treat them as read-only: never edit or delete anything in `.task/`, because the `consolidate-docs` skill owns it.
+The session's own conversation, and the transcripts `consolidate-docs` read, are evidence of decisions and of the alternatives that were rejected.
 
 Deletions deserve the same attention as additions. For each deleted or rewritten document, check that it was removed for the right reason, and that the documents that remain still support each other. What it carried (a decision, a rationale, a constraint) should be recorded somewhere that lasts or knowingly dropped, and nothing that remains should rely on it, whether through a reference or through an assumption that no longer holds.
 

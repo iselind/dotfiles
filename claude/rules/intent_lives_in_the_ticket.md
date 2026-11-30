@@ -4,6 +4,6 @@ Keep the why, the what and the fence of a task in its ticket, not in a `docs/pla
 
 **How to apply:**
 - When starting or continuing work on a ticket, check that it holds the why, what, scope, must have, must avoid, good to have, conventions and sources, and fix what is missing before anything else (the `shape-ticket` skill defines this shape).
-- Do not create a plan file to hold intent. Scratch that disappears with the task belongs in `.task/`, and what survives goes to the repository's docs through `consolidate-docs`.
+- Do not create a plan file to hold intent. What the sessions teach goes to the repository's docs through `consolidate-docs`.
 - After a merge, update the ticket description or add a comment that says what the pull request contributed and what remains (see [[branch_never_crosses_the_pr_boundary]]).
 - Whether a ticket can fully replace plan files is still an open question in the doc, so an existing plan file stays until the user decides.

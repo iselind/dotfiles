@@ -1,6 +1,0 @@
-{
-  "name": "knowledge-extraction",
-  "version": "0.1.0",
-  "description": "Indexes the sessions that worked on a branch in the repo's .task/sessions, and blocks PR creation and pushes to open PRs until .task/ is consolidated.",
-  "author": { "name": "Patrik Iselind" }
-}

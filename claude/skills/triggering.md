@@ -113,9 +113,7 @@ without those is a hypothesis.
 
 ## Outcome for `correction`, `choose`, `reconcile`, `act`
 
-The hook idea was implemented as a plugin instead of a `settings.json` entry:
-[knowledge-extraction](../plugins/knowledge-extraction/README.md). Its
-`UserPromptSubmit` hook lists each session in `.task/sessions`, and the
-`extract-sessions` agent later extracts corrections, clarifications, decisions and
-discrepancies from those sessions' transcripts into `.task/`. That sidesteps
-skill matching entirely, and no model runs at turn end.
+The hook idea was first implemented as a plugin (`knowledge-extraction`, since removed), which ran a
+hook at every turn end. It was replaced by the `consolidate-docs` agent, which reads the
+transcripts of the branch's sessions before a PR and promotes corrections, clarifications, decisions
+and discrepancies into the docs. That sidesteps skill matching entirely, and nothing runs at turn end.

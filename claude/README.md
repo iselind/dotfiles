@@ -25,8 +25,9 @@ short form:
 4. **Iterate.** Each branch closes part of the gap between today and the goal,
    and stops at a PR boundary. When the gap is empty, the task is done.
 5. **Consolidate.** Corrections and clarifications from the work are promoted
-   into the repo's docs, and `.task/` is deleted before the PR is created.
-6. **Open the PR.** It never contains `.task/`.
+   into the repo's docs before the PR is created, and the transcripts that
+   taught them are deleted.
+6. **Open the PR.**
 
 Four stances run through all of it:
 
@@ -36,7 +37,8 @@ Four stances run through all of it:
   deployed before work can continue.
 - A change is supported by a test or by authoritative documentation findable
   through the repo's docs, even if that is just a URL.
-- `.task/` is disposable scratch. What survives goes to the ticket or the repo.
+- Session transcripts are the record of what the work taught. What survives
+  goes to the ticket or the repo's docs, and the transcripts are then deleted.
 
 ## What supports each step
 
@@ -46,8 +48,8 @@ Four stances run through all of it:
 | Understand | skills `task-master`, `shape-ticket`, `refine` | |
 | Confirm | step 3 of `task-master`, rules: [separate_why_what_and_how](rules/separate_why_what_and_how.md), [confirm_understanding_before_work](rules/confirm_understanding_before_work.md) | a hook that enforces the gate, if a rule proves too weak |
 | Iterate | `task-master` (finds the gap, scopes the branch), rules: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md), [intent_lives_in_the_ticket](rules/intent_lives_in_the_ticket.md), [change_support_evidence](rules/change_support_evidence.md) | |
-| Consolidate | skill `consolidate-docs`, plugin [knowledge-extraction](plugins/knowledge-extraction/README.md) | consolidation at `SessionEnd` |
-| Open the PR | the plugin's push guard, rule: [task_dir_stays_out_of_prs](rules/task_dir_stays_out_of_prs.md) | the `gh` shim and the required CI check |
+| Consolidate | skills `prepare-pr`, `consolidate-docs` | |
+| Open the PR | | a check that `prepare-pr` ran |
 | Review | skills `review`, `fix-pr-comments` | |
 
 The split follows one idea. Rules hold stances that are always true, skills hold
@@ -80,10 +82,11 @@ Changed: the files and commits
 
 The orchestrating session puts what I decide into the next phase. Where this is
 heading, and what is still unverified, is in the doc's "Phase agents" section.
-Before a PR is created the `prepare-pr` skill chains two agents:
-`agents/extract-sessions.md` extracts the knowledge of the sessions listed in
-`.task/sessions` into `.task/`, and `agents/consolidate-docs.md` then promotes it
-and deletes `.task/`.
+Before a PR is created the `prepare-pr` skill runs `agents/consolidate-docs.md`.
+It reads the transcripts in `~/.claude/projects/<this directory>/` that are newer
+than where the branch left the default branch (all of them on the default
+branch, never the active session's), promotes what deserves it into the repo's
+docs, and `prepare-pr` then deletes those transcripts.
 
 ## Where a change goes
 
@@ -119,7 +122,6 @@ script that was deleted shows as `not found` at every event that fires it.
 rules/      always-on stances, one per file, each with a Why and a How to apply
 skills/     procedures; see skills/README.md
 agents/     phase agents that run without asking and end with a phase report
-plugins/    hooks and scripts, e.g. knowledge-extraction
 concerns.md open concerns about how Claude is set up to work
 ```
 

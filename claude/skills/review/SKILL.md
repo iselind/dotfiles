@@ -18,7 +18,7 @@ assessment. If you are unsure which phase you are in, read the plan and the revi
 find out. Decide inside the branch's purpose and the repository's conventions, and say what you
 decided; ask the user only when a finding needs a behaviour rule nobody specified, a choice between
 options, or a clarification. Before a pull request is created, tell the user to run
-`consolidate-docs`, which owns `.task/` and deletes it.
+`prepare-pr`, which promotes what the sessions taught.
 
 Current branch: !`git branch --show-current`
 
@@ -47,7 +47,7 @@ If `$ARGUMENTS` is provided, use that path as the plan file. Confirm the file co
 
 Otherwise search for a tracking plan in `.github/`, `docs/plans/`, and the repo root — look for files named `*readiness*.md`, `*review*.md`, `*plan*.md`, `*tracker*.md`.
 
-If no plan exists, create a review tracking file. Preferred pattern: `<plan-name>-review.md` alongside the plan (e.g. `helm-chart-migration-review.md`). This file is ephemeral — deleted when all items are resolved. Derive the name from the branch's plan file (present or recently deleted in git history). If the repository keeps scratch space in `.task/` (see the `consolidate-docs` skill), put the file there, so it never reaches a pull request. If the right location is still unclear, ask before creating.
+If no plan exists, create a review tracking file. Preferred pattern: `<plan-name>-review.md` alongside the plan (e.g. `helm-chart-migration-review.md`). This file is ephemeral — deleted when all items are resolved. Derive the name from the branch's plan file (present or recently deleted in git history). Do not commit it into a pull request. If the right location is still unclear, ask before creating.
 
 **Step 2 — Read the plan**
 
@@ -61,7 +61,7 @@ State the branch's purpose, as briefly as it can be said clearly. A clear purpos
 
 Spawn an agent in parallel using the Agent tool. The agent has no session context — it reads the diff cold — and it does not use the purpose from Step 2b, so you may launch it while you wait for the user to confirm that purpose. Use this prompt:
 
-> You are reviewing a branch. Run `git diff origin/main...HEAD` to read the diff, then read the changed files in full. If a `.task/` directory is present, ignore it: it is scratch space and not part of the change.
+> You are reviewing a branch. Run `git diff origin/main...HEAD` to read the diff, then read the changed files in full.
 >
 > **Environmental anchoring:** Review by traversing outward through the codebase graph: start from the branch changes, understand context by examining related patterns/resources, and stop when signal-to-noise drops (typically within 2-3 steps). Do the changes make sense in the context of the codebase? Are they anchored in existing patterns and infrastructure?
 >

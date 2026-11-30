@@ -10,7 +10,7 @@ user-invocable: true
 
 Nothing is built until the user has confirmed the understanding of the task. The ticket holds the why, the what and the fence, so each branch starts by finding the gap between the ticket and the repos as they are now, and ends at a PR boundary. `refine` may or may not have touched the ticket; this skill does not assume it did.
 
-State lives in three places. The ticket holds durable intent and progress across branches. `.task/` holds disposable corrections and clarifications until consolidation. The repo's docs hold what survives, in the PR. Do not write the understanding or the gap to `.task/`.
+State lives in three places. The ticket holds durable intent and progress across branches. The session transcripts hold the corrections and clarifications until consolidation. The repo's docs hold what survives, in the PR. Do not write the understanding or the gap to a file.
 
 ---
 
