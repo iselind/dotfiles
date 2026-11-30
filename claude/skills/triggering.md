@@ -114,8 +114,8 @@ without those is a hypothesis.
 ## Outcome for `correction`, `choose`, `reconcile`, `act`
 
 The hook idea was implemented as a plugin instead of a `settings.json` entry:
-[knowledge-extraction](../plugins/knowledge-extraction/README.md). Its Stop hook
-fires at every turn end and re-prompts the main agent to record corrections,
-clarifications, decisions and discrepancies in `.task/`. That sidesteps skill
-matching entirely, at the cost of one extra model turn per turn. Whether Haiku
-follows the re-prompt reliably is not yet measured.
+[knowledge-extraction](../plugins/knowledge-extraction/README.md). Its
+`UserPromptSubmit` hook lists each session in `.task/sessions`, and the
+`prepare-pr` agent later extracts corrections, clarifications, decisions and
+discrepancies from those sessions' transcripts into `.task/`. That sidesteps
+skill matching entirely, and no model runs at turn end.

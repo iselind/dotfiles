@@ -23,7 +23,8 @@ Read the contents of `.task/`:
 
 - `.task/corrections.md` — corrections and investigations (if present)
 - `.task/clarifications.md`, `.task/decisions.md`, `.task/discrepancies.md` —
-  recorded automatically by the `knowledge-extraction` plugin at each turn end
+  extracted by the `prepare-pr` agent from the sessions the `knowledge-extraction`
+  plugin lists
   (if present)
 - Any other notes accumulated during the task
 

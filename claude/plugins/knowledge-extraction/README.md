@@ -6,10 +6,8 @@ worked on a branch, so that the
 and [`consolidate-docs`](../../skills/consolidate-docs/SKILL.md) can promote it
 into the repository's docs. It replaces the `correction`, `choose` and
 `reconcile` skills, which never got invoked (see
-[triggering.md](../../skills/triggering.md)), and the turn-end Stop hook that
-made Claude record entries itself (a Stop block is labelled "Stop hook error"
-and shows its whole prompt in the CLI; see "Phase agents" in the doc "Ways of
-Working with AI").
+[triggering.md](../../skills/triggering.md)). See "Phase agents" in the doc "Ways
+of Working with AI" for the design.
 
 ## What it does
 
