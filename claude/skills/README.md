@@ -95,6 +95,7 @@ idea are in [triggering.md](triggering.md).
 | `shape-ticket` | Understand: verifies and fixes the why, what, fence and sources in a ticket |
 | `task-master` | Understand, confirm, iterate: builds context, confirms the understanding, finds the gap, scopes the branch |
 | `refine` | Understand, ahead of time: gap analysis, reshape through `shape-ticket`, place under an epic |
+| `prepare-pr` | Consolidate: runs the `extract-sessions` agent, then the `consolidate-docs` agent, before a PR is created |
 | `consolidate-docs` | Consolidate: promotes `.task/` into repo docs, then deletes it |
 | `extract-adr` | Consolidate: records a decision a new team member would benefit from reading |
 | `review` | Review: reviews a branch against its confirmed purpose |

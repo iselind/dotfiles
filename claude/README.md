@@ -78,13 +78,12 @@ Discrepancies: expected against found, and how it was resolved
 Changed: the files and commits
 ```
 
-The orchestrating session puts what I decide into the next phase and records the
-decisions and discrepancies, since a subagent has no turns of mine for the
-knowledge-extraction hook to read. Where this is heading, and what is still
-unverified, is in the doc's "Phase agents" section. `agents/prepare-pr.md`
-extracts the knowledge of the sessions listed in `.task/sessions` into `.task/`,
-and `agents/consolidate-docs.md` then promotes it; run them in that order before a
-PR is created.
+The orchestrating session puts what I decide into the next phase. Where this is
+heading, and what is still unverified, is in the doc's "Phase agents" section.
+Before a PR is created the `prepare-pr` skill chains two agents:
+`agents/extract-sessions.md` extracts the knowledge of the sessions listed in
+`.task/sessions` into `.task/`, and `agents/consolidate-docs.md` then promotes it
+and deletes `.task/`.
 
 ## Where a change goes
 

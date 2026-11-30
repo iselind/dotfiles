@@ -1,6 +1,6 @@
 ---
-name: prepare-pr
-description: Use when the corrections, clarifications, decisions and discrepancies of the sessions that worked on a branch have to be extracted into .task/ before a pull request is created, so that consolidate-docs can promote them. Runs without asking questions and ends with a phase report.
+name: extract-sessions
+description: Use when the corrections, clarifications, decisions and discrepancies of the sessions listed in .task/sessions have to be extracted into .task/ so that consolidate-docs can promote them, normally as the first phase of preparing a pull request. Runs without asking questions and ends with a phase report.
 tools: Read, Grep, Glob, Bash, Write
 ---
 

@@ -116,6 +116,6 @@ without those is a hypothesis.
 The hook idea was implemented as a plugin instead of a `settings.json` entry:
 [knowledge-extraction](../plugins/knowledge-extraction/README.md). Its
 `UserPromptSubmit` hook lists each session in `.task/sessions`, and the
-`prepare-pr` agent later extracts corrections, clarifications, decisions and
+`extract-sessions` agent later extracts corrections, clarifications, decisions and
 discrepancies from those sessions' transcripts into `.task/`. That sidesteps
 skill matching entirely, and no model runs at turn end.

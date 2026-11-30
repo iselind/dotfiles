@@ -19,7 +19,7 @@ than prescriptive PRD structure. Adapts to task at hand rather than forcing temp
 ### `correction`, `choose`, `reconcile`, `act`
 - **Status:** Replaced by the `knowledge-extraction` plugin (`claude/plugins/knowledge-extraction/`)
 - **Rationale:** They describe reasoning the model does unaided, so they never got invoked (see `triggering.md`)
-- **Replacement:** A `UserPromptSubmit` hook lists each session in `.task/sessions`; the `prepare-pr` agent extracts corrections, clarifications, decisions and discrepancies from those sessions into `.task/`; `consolidate-docs` promotes them. `act` was not migrated: recording every action is noise.
+- **Replacement:** A `UserPromptSubmit` hook lists each session in `.task/sessions`; the `extract-sessions` agent extracts corrections, clarifications, decisions and discrepancies from those sessions into `.task/`; `consolidate-docs` promotes them. `act` was not migrated: recording every action is noise.
 
 ### `create-prd` and `prd-to-issues`
 - **Status:** Candidate for deprecation
