@@ -81,8 +81,10 @@ Changed: the files and commits
 The orchestrating session puts what I decide into the next phase and records the
 decisions and discrepancies, since a subagent has no turns of mine for the
 knowledge-extraction hook to read. Where this is heading, and what is still
-unverified, is in the doc's "Phase agents" section. `agents/consolidate-docs.md`
-is the first.
+unverified, is in the doc's "Phase agents" section. `agents/prepare-pr.md`
+extracts the knowledge of the sessions listed in `.task/sessions` into `.task/`,
+and `agents/consolidate-docs.md` then promotes it; run them in that order before a
+PR is created.
 
 ## Where a change goes
 
