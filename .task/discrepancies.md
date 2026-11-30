@@ -19,3 +19,6 @@ User's hypotheses: the knowledge-extraction Stop hook ("Stop hook reported a pro
 
 ## 2026-11-30 — `.task/` existed when the Edit was skipped, and the hook commits it on master
 User's hypothesis: "no verdict" suggests there was no `.task/` at the time. Observed: the agent ran `ls -la .task` and read all four files before its Edit, so `.task/` existed and was readable. Also observed: `master` is 7 commits ahead of `origin/master`, all "record task knowledge" commits by the hook, although the plugin README says the hook does not commit on main. Unresolved: why the Edit is skipped, and whether the hook commits on `master` because it is not named `main`.
+
+## 2026-11-30 — A user-typed /consolidate-docs did not avoid the blocked Edit either
+Expected: the user running `/consolidate-docs` themselves might behave differently from a model-invoked skill or a subagent. Observed: the same Edit to `claude/plugins/knowledge-extraction/README.md` was skipped by auto mode's classifier again (no verdict), the fourth attempt across the subagent, the main session, the Skill tool and the slash command. Nothing was changed; the skill's cleanup rule kept `.task/` in place since one promotion (the Stop-hook limit) is blocked. Cause still unknown.
