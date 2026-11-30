@@ -38,3 +38,6 @@ User: "Nothing in the knowledge extraction plugin has changed since Nov 17, so n
 
 ## 2026-11-30 — The user took the consolidate-docs agent out of claude/agents to test for interference
 User: "I've fiddled in ~/code/dotfiles/claude/agents, sort of 'destroying the agent part. Hopefully to see if that part interferes." State seen afterwards: `claude/agents/consolidate-docs.md` deleted (uncommitted) and an untracked `claude/agents/foo.fd` of similar size; `~/.claude/agents` still links to that directory.
+
+## 2026-11-30 — The user sees nothing odd about the plugin directory and suspects "claude" in the path
+User pasted `ls -la claude/plugins/knowledge-extraction/` (README.md, .claude-plugin/, hooks/, prompts/, scripts/, tests/, nothing unusual) and said: "I see nothing odd about that directory ... The only thing I can think of is the fact that there is 'claude' in the path. Try editing /home/patrik/code/dotfiles/README.md, adding a word or something".
