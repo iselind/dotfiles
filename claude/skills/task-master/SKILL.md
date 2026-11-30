@@ -1,12 +1,12 @@
 ---
 name: task-master
 description: >
-  Use when starting or continuing work on a Jira ticket: understanding the task, confirming that understanding, and finding how much of the remaining gap can be done on the next branch before it reaches a PR boundary.
+  Use when starting or continuing work on a Jira ticket: understanding the task, confirming that understanding, and finding how much of the remaining gap can be done on the next branch before it reaches a PR boundary, implementing it, and preparing the pull request.
 argument-hint: "[CORE-NNN]"
 user-invocable: true
 ---
 
-# Start or continue work on a ticket
+# Work a ticket, one branch at a time
 
 Nothing is built until the user has confirmed the understanding of the task. The ticket holds the why, the what and the fence, so each branch starts by finding the gap between the ticket and the repos as they are now, and ends at a PR boundary. `refine` may or may not have touched the ticket; this skill does not assume it did.
 
@@ -36,7 +36,7 @@ Do not edit files or create branches before this confirmation. Reading is fine.
 
 ## 4. Find the gap
 
-The gap is the difference between today and the goal. When it is empty, the task is done: say so and stop.
+The gap is the difference between today and the goal. The ticket's "Done when" says how to tell it is empty: check each item it lists, and where it says the user judges, ask them. When the gap is empty, the task is done: say so and stop.
 
 Compare what the ticket asks for with what the repos contain at the fetched `origin/main`, and with the open PRs found in step 1. An earlier analysis comment is stale if `git log <sha>..origin/main -- <paths>` is non-empty for any path it recorded. Do not use the Jira `updated` field, since our own writes change it.
 
@@ -44,10 +44,24 @@ Compare what the ticket asks for with what the repos contain at the fetched `ori
 
 Find the PR boundary in each repo: the earliest point where changes have to be deployed before work can continue, or where the implementation is complete. A repo may document where its boundary falls; follow that. The branch covers the gap up to that boundary and no further.
 
-Say what the branch will do, what is left for later branches and what they wait for. Ask the user to confirm the scope. Then propose a comment for the ticket that says what this branch contributes and what remains, and post it after approval.
+Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that says what this branch contributes and what remains; it is shown and posted in step 6.
 
 Show the proposed change and wait for approval before every Jira write. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
 
-## 6. Stop
+## 6. Confirm and give leave
 
-Report the confirmed scope of the branch and where the work will happen. Implementation, review and the PR are separate steps. When the branch is merged and deployed, running this skill again starts the next one from the updated ticket.
+Ask the user to confirm the scope of the branch, the repo's worktree it is done in, and that implementation may start. This is the go-ahead. Until it is given, nothing is implemented. Once it is given, the work inside the confirmed scope proceeds without further checkpoints, and the user is asked again only for what falls outside it.
+
+After the go-ahead, propose the ticket comment from step 5, show it, and post it on approval.
+
+## 7. Implement
+
+Start the `implement-branch` agent in the repo's worktree, so that the implementation stays out of this conversation's context. Its brief is all it has, so write it to stand alone: the ticket's why, what, done-when and fence, the confirmed scope of this branch, what is left for later branches and what they wait for, the PR boundary, and the ticket key.
+
+It cannot ask anything while it runs and ends with a phase report. When its status is `stopped`, put what it needs to the user, in the report's words, and continue the same agent with the answers (`SendMessage`). Repeat until the status is `done`. Check the report's verification: if the supporting evidence for a change is missing, send it back.
+
+## 8. Prepare the pull request
+
+Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's docs, reviews the branch and reports it ready. Creating the pull request, and pushing to a branch that already has one, still need the user's approval, and the push and the creation are separate commands.
+
+When the branch is merged and deployed, running this skill again starts the next one from the updated ticket.

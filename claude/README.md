@@ -47,7 +47,7 @@ Four stances run through all of it:
 | Start | rule: [worktrees_outside_repos](rules/worktrees_outside_repos.md) | the script that creates worktrees and launches Claude |
 | Understand | skills `task-master`, `shape-ticket`, `refine` | |
 | Confirm | step 3 of `task-master`, rules: [separate_why_what_and_how](rules/separate_why_what_and_how.md), [confirm_understanding_before_work](rules/confirm_understanding_before_work.md) | a hook that enforces the gate, if a rule proves too weak |
-| Iterate | `task-master` (finds the gap, scopes the branch), rules: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md), [intent_lives_in_the_ticket](rules/intent_lives_in_the_ticket.md), [change_support_evidence](rules/change_support_evidence.md) | |
+| Iterate | `task-master` (finds the gap, scopes the branch, runs the `implement-branch` agent), rules: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md), [intent_lives_in_the_ticket](rules/intent_lives_in_the_ticket.md), [change_support_evidence](rules/change_support_evidence.md) | |
 | Consolidate | skills `prepare-pr`, `consolidate-docs` | |
 | Open the PR | | a check that `prepare-pr` ran |
 | Review | skills `review`, `fix-pr-comments` | |
@@ -82,7 +82,9 @@ Changed: the files and commits
 
 The orchestrating session puts what I decide into the next phase. Where this is
 heading, and what is still unverified, is in the doc's "Phase agents" section.
-Before a PR is created the `prepare-pr` skill runs `agents/consolidate-docs.md`.
+`task-master` runs `agents/implement-branch.md` once the user has confirmed a
+branch's scope. Before a PR is created the `prepare-pr` skill runs
+`agents/consolidate-docs.md`, then the `review` skill.
 It reads the transcripts in `~/.claude/projects/<this directory>/` that are newer
 than where the branch left the default branch (all of them on the default
 branch, the active session's too), promotes what deserves it into the repo's

@@ -17,8 +17,7 @@ user-invocable: true
 assessment. If you are unsure which phase you are in, read the plan and the review tracking file to
 find out. Decide inside the branch's purpose and the repository's conventions, and say what you
 decided; ask the user only when a finding needs a behaviour rule nobody specified, a choice between
-options, or a clarification. Before a pull request is created, tell the user to run
-`prepare-pr`, which promotes what the sessions taught.
+options, or a clarification. The `prepare-pr` skill runs this skill after it has consolidated the docs, before a pull request is created.
 
 Current branch: !`git branch --show-current`
 
