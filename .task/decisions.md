@@ -37,3 +37,6 @@ User: "let's try consolidate-docs on this repo". Run as a subagent of this sessi
 
 ## 2026-11-30 — Answers to the consolidate-docs report
 User: "allow the edit, keep the loosening, skip both ADRs". Decided: the loosening in `claude/skills/README.md` (citing another skill's `SKILL.md` path) stays; no ADR for the ticket-as-contract and `shape-ticket` decision, none for the worktree layout. The `extract-adr` acknowledgement stop was not answered and stays as it is. Easy to undo: nothing here changes files.
+
+## 2026-11-30 — Stop-hook limit and the master finding recorded in claude/concerns.md
+User: "record it in concerns.md". Decided (committed locally, 40f03b5, not pushed): two new entries in `claude/concerns.md` (the Stop hook's "error" label and full-prompt flood, and the hook committing `.task/` on `master`), and removal of the 2026-11-17 concern now answered by `claude/README.md` and the `shape-ticket` and `task-master` skills. Rejected: adding the limit to the plugin README (edits under `claude/plugins/knowledge-extraction/` are not judged by auto mode) and leaving it out. Not pushed because `master` carries the hook's `.task/` commits. Easy to undo: one commit.
