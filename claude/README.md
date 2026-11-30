@@ -44,7 +44,7 @@ Four stances run through all of it:
 
 | Step | In place | Not built yet |
 |---|---|---|
-| Start | rule: [worktrees_outside_repos](rules/worktrees_outside_repos.md) | the script that creates worktrees and launches Claude |
+| Start | rule: [worktrees_outside_repos](rules/worktrees_outside_repos.md), script `shell/bin/worktree add <ticket> <repo>` | launching Claude in the new worktree |
 | Understand | skills `task-master`, `shape-ticket`, `refine` | |
 | Confirm | step 3 of `task-master`, rules: [separate_why_what_and_how](rules/separate_why_what_and_how.md), [confirm_understanding_before_work](rules/confirm_understanding_before_work.md) | a hook that enforces the gate, if a rule proves too weak |
 | Iterate | `task-master` (finds the gap, scopes the branch, runs the `implement-branch` agent), rules: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md), [intent_lives_in_the_ticket](rules/intent_lives_in_the_ticket.md), [change_support_evidence](rules/change_support_evidence.md) | |

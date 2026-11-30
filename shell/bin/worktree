@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Manage the worktrees of a ticket: ~/code/worktrees/<ticket>/<repo>/
+#
+#   worktree add <ticket> <repo>
+#
+# Creates the worktree from the checkout ~/code/<repo>, detached at the SHA of
+# origin's default branch. The branch is created later, when its name is known.
+# <repo> is a repository under corero-eng/ on GitHub; if ~/code/<repo> does not
+# exist it is cloned there first. <ticket> is a Jira ticket key, or a
+# descriptive name for work without a ticket.
+set -euo pipefail
+
+CODE_DIR="$HOME/code"
+GITHUB_ORG="corero-eng"
+
+usage() {
+    echo "Usage: worktree add <ticket> <repo>" >&2
+    exit 2
+}
+
+add() {
+    [ "$#" -eq 2 ] || usage
+    local ticket=$1 repo=$2
+    case "$ticket" in
+        ''|*/*|.*) echo "worktree: '$ticket' is not usable as a folder name" >&2; exit 2 ;;
+    esac
+    case "$repo" in
+        ''|*/*|.*) echo "worktree: '$repo' is not a repository name" >&2; exit 2 ;;
+    esac
+
+    local checkout="$CODE_DIR/$repo"
+    local target="$CODE_DIR/worktrees/$ticket/$repo"
+
+    if [ -e "$target" ]; then
+        echo "$target already exists"
+        return 0
+    fi
+
+    if [ ! -d "$checkout" ]; then
+        mkdir -p "$CODE_DIR"
+        (cd "$CODE_DIR" && gh repo clone "$GITHUB_ORG/$repo")
+    fi
+
+    git -C "$checkout" fetch origin
+    git -C "$checkout" remote set-head origin --auto >/dev/null
+
+    local default_ref default_branch
+    default_ref=$(git -C "$checkout" symbolic-ref --quiet refs/remotes/origin/HEAD) || {
+        echo "worktree: could not determine origin's default branch in $checkout" >&2
+        exit 1
+    }
+    default_branch=${default_ref#refs/remotes/origin/}
+
+    mkdir -p "$(dirname "$target")"
+    git -C "$checkout" worktree add --detach "$target" "origin/$default_branch"
+    echo "$target"
+}
+
+[ "$#" -ge 1 ] || usage
+cmd=$1
+shift
+case "$cmd" in
+    add) add "$@" ;;
+    *) usage ;;
+esac
