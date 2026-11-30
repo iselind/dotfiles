@@ -2,16 +2,20 @@
 
 Open concerns about how Claude is set up to work: things felt to be missing or wrong that are not yet a rule, a skill change or a plan. Each entry says what the concern is and what has been tried, so that it can be picked up as a piece of work later. When one is resolved, remove it and point to where the resolution lives.
 
-## No stated ways of working that starts with understanding the task (2026-11-17)
+## The knowledge-extraction Stop hook shows as an error and floods the CLI (2026-11-12)
 
-**Concern:** The ways of working are not described as a whole. Skills and rules cover individual phases (review, refine, commit points), but nothing says how a task starts. LLMs tend to jump into solving rather than first understanding the task and breaking it down.
+**Concern:** The turn-end re-prompt of the knowledge-extraction plugin is a Stop block. Claude Code labels any Stop block "Stop hook error", which the hook cannot change, and the whole prompt is sent as the `reason`, so the CLI shows it in full and pushes the useful output off the screen.
 
-User, 2026-11-17: "I have been feeling quite a lack in how to express a proper ways of working. LLMs tend to just jump into solving rather than trying to understand and decomposing the problem first."
+User, 2026-11-12: "the hook having executed and found stuff in .task/ would show up as a stop hook error. Calling it an error seem strange to me" and "the prompt produced on that 'error' is displayed in full in the CLI UI, which kind of obscures the UI's 'useful' output forcing me to scroll to see it."
 
-**Idea:** Starting any task, whether it comes from Jira or not, would begin by establishing an understanding of it and recording that in something like `.task/description.md`. Later work would test itself against it: the `review` skill would take the purpose from there, and `consolidate-docs` would know what the task was.
+**Idea:** Send a short `reason` that points at `prompts/extract.md`, so the CLI shows a line instead of the whole prompt. In `claude/plugins/knowledge-extraction/scripts/extract-on-stop.sh` the whole prompt file is passed to `jq` as the `reason`.
 
-User, 2026-11-17: "It's conceivable that starting a new task, regardless if coming from Jira or not, would begin by establishing an understanding for the task, and get that into something like `.task/description.md`. But doing such rework is not suitable here."
+**Why it is here and not in the plugin's README:** Auto mode's classifier gave no verdict on any edit under `claude/plugins/knowledge-extraction/`, for a subagent, the main session and a user-typed skill alike, so the limit could not be added to the plugin's own "Known limits". Edits elsewhere in the repo went through. Move this into that README when edits there work.
 
-**Why it came up:** While reviewing CORE-1039, review findings misjudged what the branch was for twice, and the purpose had no stable place to be read from (tickets vary in quality, and there was no plan file). The `review` skill got a local fix, Step 2b, which establishes and confirms the purpose, and the `refine` skill now asks for a purpose in ticket descriptions. Both are patches around the missing standing step, not a replacement for it.
+**Not decided:** whether a short `reason` is enough, and whether the label can be avoided some other way, such as moving extraction to `SessionEnd` (see the "Phase agents" section of the doc "Ways of Working with AI").
 
-**Not decided:** where the description lives and who writes it, whether it replaces or sits beside the knowledge-extraction `.task/` files, and which skills would read it. Whether `.task/description.md` suits a directory that `consolidate-docs` deletes at the end is also open.
+## The knowledge-extraction hook commits `.task/` on `master` (2026-11-30)
+
+**Concern:** `scripts/extract-on-stop.sh` skips committing `.task/` only when the branch is named `main`. This repository's default branch is `master`, so the hook commits `.task/` there at every turn end. Pushes of `master` then carry those commits to `origin/master`: on 2026-11-30 `origin/master` held 11 "record task knowledge" commits and a tracked `.task/` with four files. The way of working says `.task/` must never reach `origin/{main,master}`.
+
+**Not decided:** whether the check should cover `master` too or the repository's actual default branch, whether `.task/` should be cleaned out of `origin/master` with a normal commit (history stays, as the doc's caveat says), and what to do about the commits that carry it. Merging dotfiles straight to `master` is the standing flow here, so pushes will keep carrying them until this is settled.
