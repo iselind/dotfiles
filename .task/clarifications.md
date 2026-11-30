@@ -35,3 +35,6 @@ User: "Let's leave the branch's contents untouched until we figure this out. Tha
 
 ## 2026-11-30 — The plugin has not changed since Nov 17
 User: "Nothing in the knowledge extraction plugin has changed since Nov 17, so nothing in this session has altered it. Confirm". Confirmed from git: the plugin's last commits are all dated 2026-11-17 and nothing under `claude/plugins` changed in this session.
+
+## 2026-11-30 — The user took the consolidate-docs agent out of claude/agents to test for interference
+User: "I've fiddled in ~/code/dotfiles/claude/agents, sort of 'destroying the agent part. Hopefully to see if that part interferes." State seen afterwards: `claude/agents/consolidate-docs.md` deleted (uncommitted) and an untracked `claude/agents/foo.fd` of similar size; `~/.claude/agents` still links to that directory.

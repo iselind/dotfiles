@@ -22,3 +22,6 @@ User's hypothesis: "no verdict" suggests there was no `.task/` at the time. Obse
 
 ## 2026-11-30 — A user-typed /consolidate-docs did not avoid the blocked Edit either
 Expected: the user running `/consolidate-docs` themselves might behave differently from a model-invoked skill or a subagent. Observed: the same Edit to `claude/plugins/knowledge-extraction/README.md` was skipped by auto mode's classifier again (no verdict), the fourth attempt across the subagent, the main session, the Skill tool and the slash command. Nothing was changed; the skill's cleanup rule kept `.task/` in place since one promotion (the Stop-hook limit) is blocked. Cause still unknown.
+
+## 2026-11-30 — Removing the agent did not avoid the blocked Edit
+Expected: with the `consolidate-docs` agent type gone from the session, the Edit to `claude/plugins/knowledge-extraction/README.md` might get through. Observed: auto mode's classifier again gave no verdict (fifth attempt). The agent shape, the agents directory, the CLI version, a missing `.task/` and the plugin hook are all ruled out; what is left is that particular edit (path or wording). Untested: a different small edit to the same file, offered to the user as a probe.
