@@ -23,3 +23,9 @@ When creating tickets related to the user or their work, always set:
 CORE has no `Task` issue type. The valid types are Epic, Story, Bug, Sub-task, Docs Story and Vulnerability; use Story for ordinary work and cleanup tickets. A Bug also requires Severity (`customfield_10033`), Where Found (`customfield_10039`) and Affects versions, and the field-options call returns no options for the first two, so their values cannot be looked up. When those values are unknown, create a Story. User: "just do a story if it's tricky with a bug".
 
 **How to apply:** When listing CORE tickets, default to `assignee = currentUser()` unless asked for a broader view. When creating tickets, pre-fill project=CORE and component=Platform unless told otherwise. When planning a branch, check whether the ticket scope fits in one branch or needs scoping down first.
+
+**Progress reports on a ticket** say what is true and what was found, not where the work sits in a branch or pull request. Shape them as "X is done", "Y turned out to be Z", or "while doing Z I found Y strange or in need of work". Do not write "this branch contributes" or similar: that framing goes stale quickly, and the GitHub–Jira integration already links the work. Leave out facts that do not live long, such as whether a resource is currently suspended, unless the report is a dated snapshot and says so.
+
+**Why:** User said, about a draft comment that said what "this branch" contributes: "The 'this branch' framing will get outdated quickly", and later: "I stand by that being the wrong framing. That does not mean we shouldn't update Jira with progress reports." Before keeping a fact in a ticket or a doc, ask how long it stays true and valuable; a suspension status, in the user's words, "is just not long-lived enough".
+
+**How to apply:** Write progress comments as a dated list of facts, findings and what each remaining item waits for. See [[intent_lives_in_the_ticket]] for what a ticket holds.
