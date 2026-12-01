@@ -40,11 +40,15 @@ The gap is the difference between today and the goal. The ticket's "Done when" s
 
 Compare what the ticket asks for with what the repos contain at the fetched `origin/main`, and with the open PRs found in step 1. An earlier analysis comment is stale if `git log <sha>..origin/main -- <paths>` is non-empty for any path it recorded. Do not use the Jira `updated` field, since our own writes change it.
 
+Check each Done-when item with the method it names, and use only read-only access. Where the repos cannot answer it (state outside them, another team's system, a deployed result), say that the repos cannot settle it and either check the named source or say what was not checked. When something you observe is attributed to a component, take its owner from its own metadata (labels, annotations, source reference), not from a similar name. A partial or failed read is reported as partial and is not used to conclude.
+
+When the gap includes removing or changing something that others may depend on, follow `~/.claude/rules/inventory_before_removing.md`. Include consumers that do not follow the default branch: per-engineer deployments, repositories that are not checked out, and anything built from an older revision. Say which kinds you could not check, and put that in the ticket comment so that the next branch starts from it.
+
 ## 5. Scope the branch
 
 Find the PR boundary in each repo: the earliest point where changes have to be deployed before work can continue, or where the implementation is complete. A repo may document where its boundary falls; follow that. The branch covers the gap up to that boundary and no further.
 
-Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that says what this branch contributes and what remains; it is shown and posted in step 6.
+Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that reports facts and findings, such as "X is done" or "while doing Z I found Y": what is true now, what was found, and what each remaining item waits for. Do not frame it around the branch. Leave out facts that will not stay true for long, unless the comment is a dated snapshot and says so. It is shown and posted in step 6.
 
 Show the proposed change and wait for approval before every Jira write. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
 
