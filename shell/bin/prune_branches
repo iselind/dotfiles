@@ -5,22 +5,17 @@ get_main_worktree() {
     git worktree list --porcelain | head -1 | cut -d' ' -f2-
 }
 
-# If the main worktree's branch upstream is gone, switch to main so it can be deleted below.
-# Skips with a message if main is already checked out in a linked worktree.
+# If the main worktree's branch upstream is gone, detach at origin/main so the branch is
+# released and can be deleted below. Detaching, unlike checking out main, works even when
+# a linked worktree already has main checked out.
 handle_main_wt_branch() {
     local branch upstream
     branch=$(git branch --show-current)
     upstream=$(git for-each-ref --format='%(upstream:track)' "refs/heads/$branch")
     if [[ "$upstream" != "[gone]" ]]; then return 0; fi
 
-    local main_linked_wt
-    main_linked_wt=$(git for-each-ref --format='%(worktreepath)' refs/heads/main)
-    if [[ -n "$main_linked_wt" ]]; then
-        echo "Main worktree branch '$branch' upstream is gone but main is checked out at $main_linked_wt — cannot switch; '$branch' will not be deleted."
-    else
-        echo "Main worktree branch '$branch' upstream is gone; switching to main."
-        git checkout main && git pull
-    fi
+    echo "Main worktree branch '$branch' upstream is gone; detaching at origin/main."
+    git checkout --detach origin/main
 }
 
 # Delete all local branches whose upstream is gone.
@@ -54,6 +49,9 @@ prune_gone_branches "$main_wt"
 if [[ ! -d "$original_dir" ]]; then
     echo "Warning: your current worktree $original_dir was removed."
     echo "Run: cd $main_wt"
+elif git rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
+    # Only a branch with an upstream can be pulled; a detached HEAD has none.
+    git pull
 fi
 
 git b
