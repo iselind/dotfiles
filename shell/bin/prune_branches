@@ -46,12 +46,15 @@ git fetch --prune
 handle_main_wt_branch
 prune_gone_branches "$main_wt"
 
-if [[ ! -d "$original_dir" ]]; then
-    echo "Warning: your current worktree $original_dir was removed."
-    echo "Run: cd $main_wt"
-elif git rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
+if git rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
     # Only a branch with an upstream can be pulled; a detached HEAD has none.
     git pull
 fi
 
 git b
+
+if [[ ! -d "$original_dir" ]]; then
+    echo
+    echo
+    echo "WARNING: your current worktree $original_dir was removed."
+fi
