@@ -45,6 +45,8 @@ cd "$main_wt"
 git fetch --prune
 handle_main_wt_branch
 prune_gone_branches "$main_wt"
+# Removing a linked worktree can leave its ticket folder empty.
+worktree clean
 
 if git rev-parse --abbrev-ref '@{upstream}' >/dev/null 2>&1; then
     # Only a branch with an upstream can be pulled; a detached HEAD has none.

@@ -2,19 +2,23 @@
 # Manage the worktrees of a ticket: ~/code/worktrees/<ticket>/<repo>/
 #
 #   worktree add <ticket> <repo>
+#   worktree clean
 #
 # Creates the worktree from the checkout ~/code/<repo>, detached at the SHA of
 # origin's default branch. The branch is created later, when its name is known.
 # <repo> is a repository under corero-eng/ on GitHub; if ~/code/<repo> does not
 # exist it is cloned there first. <ticket> is a Jira ticket key, or a
 # descriptive name for work without a ticket.
+#
+# clean deletes the <ticket>/ folders that no worktree is left in, which is what
+# removing the last worktree of a ticket leaves behind.
 set -euo pipefail
 
 CODE_DIR="$HOME/code"
 GITHUB_ORG="corero-eng"
 
 usage() {
-    echo "Usage: worktree add <ticket> <repo>" >&2
+    echo "Usage: worktree add <ticket> <repo> | worktree clean" >&2
     exit 2
 }
 
@@ -56,11 +60,11 @@ add() {
     echo "$target"
 }
 
-# Removing a worktree leaves its ticket folder behind, so sweep up folders with
-# nothing in them. The worktrees folder itself stays.
-remove_empty_dirs() {
+# The depth limit keeps find out of the checkouts.
+clean() {
+    [ "$#" -eq 0 ] || usage
     [ -d "$CODE_DIR/worktrees" ] || return 0
-    find "$CODE_DIR/worktrees" -mindepth 1 -type d -empty -delete
+    find "$CODE_DIR/worktrees" -mindepth 1 -maxdepth 1 -type d -empty -delete
 }
 
 [ "$#" -ge 1 ] || usage
@@ -68,7 +72,6 @@ cmd=$1
 shift
 case "$cmd" in
     add) add "$@" ;;
+    clean) clean "$@" ;;
     *) usage ;;
 esac
-
-remove_empty_dirs
