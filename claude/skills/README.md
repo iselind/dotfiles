@@ -98,7 +98,7 @@ idea are in [triggering.md](triggering.md).
 
 | Skill | Step of the way of working |
 |---|---|
-| `shape-ticket` | Understand: verifies and fixes the why, what, done-when, fence and sources in a ticket |
+| `shape-ticket` | Understand: verifies and fixes the why (peeling it when it is a means), what, done-when, fence and sources in a ticket |
 | `task-master` | Understand, confirm, iterate: builds context, confirms the understanding, finds the gap, scopes the branch, implements it in the `implement-branch` agent, then runs `prepare-pr` |
 | `refine` | Understand, ahead of time: gap analysis, reshape through `shape-ticket`, place under an epic |
 | `prepare-pr` | Consolidate: runs the `consolidate-docs` agent on the branch's transcripts, runs `review`, then deletes the transcripts, before a PR is created |
@@ -106,7 +106,6 @@ idea are in [triggering.md](triggering.md).
 | `extract-adr` | Consolidate: records a decision a new team member would benefit from reading |
 | `review` | Review: reviews a branch against its confirmed purpose |
 | `fix-pr-comments` | Review: works through PR review comments inside the fence |
-| `first-principles` | Rethinking a design before committing to it |
 | `retro` | Retrospective after a skill session; slated for deprecation in [notes.md](notes.md) |
 
 `review` still takes the branch's purpose from free text in the ticket. It could

@@ -22,7 +22,7 @@ Name the repos the ticket concerns from its text and the Jira development info. 
 
 ## 2. Verify
 
-Check each part and give a verdict of present, vague or missing, with the ticket text that backs it.
+Check each part and give a verdict of present, vague or missing, with the ticket text that backs it. The Why can also be a means (see the checks below).
 
 | Part | Present when |
 |---|---|
@@ -36,17 +36,35 @@ Check each part and give a verdict of present, vague or missing, with the ticket
 | Task-specific conventions | States the shape any valid solution must follow, beyond the repo's own conventions. |
 | Sources | Links the documentation the work rests on and names the related repositories. |
 
-Two checks cut across the table:
+Four checks cut across the table:
 
+- **Why as a means.** A stated why can itself be a way of serving a higher purpose, such as "so we can migrate X". Ask "what is that for?" of it. If the ticket, its epic or the linked sources answer with something other than the stated why, the Why is a means, and step 3 peels it.
 - **How as conventions.** A how in the ticket (a named file, a chosen mechanism, a step list) is one way of meeting the what. Keep it as a convention only if every valid solution must follow it. Otherwise it is an example, and is marked as one.
 - **Done when is not Must have.** Must have is what the result requires. Done when is how to tell that all of it is there. Do not invent a measure: when none exists, write "judged by the user" (or whoever decides) and mark it as such.
 - **Facts and assumptions.** A statement that is known to be true is a fact. One that is not may be an artificial or unwarranted constraint. Assumptions are marked as assumptions in the ticket.
 
-If every part is present, report that and stop. Do not rewrite a ticket that is already in shape.
+If every part is present and the Why is not a means, report that and stop. Do not rewrite a ticket that is already in shape.
 
-## 3. Fix
+## 3. Peel the why
 
-Draft only the parts that are vague or missing, from the ticket, its comments and the repos. Do not invent requirements. Ask one question at a time for what the ticket and repos cannot answer, and when a part cannot be drafted without guessing.
+Only when the Why is vague, missing or a means. Skip it otherwise. Reading and asking are all it does; nothing is written until step 4.
+
+1. Start from the stated why, or from the what if there is no why.
+2. Ask "what is that for?". Answer it from the sources first: the ticket's comments, the epic and its goal, linked documents, ADRs in the repos. Record each rung with its source.
+3. When the sources run out, ask the user, one question at a time.
+4. Stop at the first of these, and say which one it was:
+   - the answer is the user's own call, or outside this ticket's authority;
+   - the answer is a fact that needs no justification;
+   - the answer repeats an earlier rung;
+   - five rungs. Five is a guide, not a quota.
+5. Classify each rung as a fact (it has a source) or an assumption (it rests on someone's word or on inference), and mark assumptions as assumptions.
+6. Check the What against the deepest rung that is inside the ticket's fence. Give each structurally different What that would serve the same why in one line, without evaluating them. If the What looks wrong, too big or too small for the why, put that to the user. Never change the scope silently. If a deeper why appears than the one the ticket states, ask which level the ticket should serve before going on.
+
+What goes into the ticket's Why is the rungs that tell a valid solution from one that defeats the purpose, usually the nearest purpose and the one above it, with assumptions marked. The rest of the chain stays in the session.
+
+## 4. Fix
+
+Draft only the parts that are vague, missing or a means, from the ticket, its comments, the repos and the result of step 3. Do not invent requirements. Ask one question at a time for what the ticket and repos cannot answer, and when a part cannot be drafted without guessing.
 
 Write the result into the description under these headings, and keep any text that already holds a part:
 
@@ -67,6 +85,6 @@ Show the proposed description change and wait for approval before each Jira writ
 
 Intent belongs in the ticket and not in a `docs/plans/*.md` file. If a plan file already holds the why, what or fence for this ticket, say so, and offer to move it into the ticket.
 
-## 4. Stop
+## 5. Stop
 
 Report which parts were present, which were fixed, and which are still open, with the open questions. Do not start the gap analysis or any implementation; those are separate steps.
