@@ -56,6 +56,13 @@ add() {
     echo "$target"
 }
 
+# Removing a worktree leaves its ticket folder behind, so sweep up folders with
+# nothing in them. The worktrees folder itself stays.
+remove_empty_dirs() {
+    [ -d "$CODE_DIR/worktrees" ] || return 0
+    find "$CODE_DIR/worktrees" -mindepth 1 -type d -empty -delete
+}
+
 [ "$#" -ge 1 ] || usage
 cmd=$1
 shift
@@ -63,3 +70,5 @@ case "$cmd" in
     add) add "$@" ;;
     *) usage ;;
 esac
+
+remove_empty_dirs
