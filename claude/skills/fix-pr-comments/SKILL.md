@@ -147,11 +147,7 @@ Work through comments in ascending order. Skip any the user asked to skip.
    already used on this branch (check `git log --oneline -10`). The message
    should indicate what was changed; a reference to the comment is optional
    but useful (e.g. `fix: <what changed>, per review comment`).
-6. **Reflect: what type of feedback surfaced in the PR review?** After committing, consider whether that feedback was on style, prose, or context — name any gaps (e.g. wrong scope, missing heuristic, project-specific invariant, prose or comment quality, etc.).
-
-Keep the gaps for Phase 3 and tell the user about them in the final report.
-
-7. **Move to the next.**
+6. **Move to the next.**
 
 **When a comment is not actionable** (question already answered, superseded by
 other changes, or applies to code that no longer exists) — say so, describe
@@ -180,36 +176,7 @@ are in place.
 
 ---
 
-## Phase 3 — Close review skill gaps
-
-First, check whether a review was actually run on this branch before the PR was created. If not, surface that as a process gap in the invoking workflow rather than proposing heuristic changes — the issue is that the gate was skipped.
-
-Collect all step-6 gap findings from this session — every comment where the
-verdict was **"No — gap identified"** (including any discussion that refined
-or expanded the gap). If none were identified, skip directly to Phase 4.
-
-For each identified gap, propose a targeted change to
-`~/.claude/skills/review/SKILL.md` to address that gap when appropriate. Work through them one at a time:
-
-1. **Propose the change.** Describe what to add or modify in the review skill
-   and why it addresses the gap. Wait for the user to confirm or redirect.
-
-2. **Implement it.** Read the review skill file, make the minimal focused edit.
-
-3. **Assess coverage.** Before asking for review: would this change actually
-   surface the issue if the reviewer had run the skill on this branch? Be
-   honest — if it only partially addresses the gap, say so and refine.
-
-4. **Stop for review.** Wait for the user to approve the change.
-
-5. **Commit.** Resolve `~/.claude/skills` to the dotfiles repo path and commit
-   from there. Use a message like `review: catch <gap-description>, per PR review`.
-
-After all gaps are addressed, move directly to Phase 4.
-
----
-
-## Phase 4 — Retrospective
+## Phase 3 — Retrospective
 
 Next: run retro fix-pr-comments. Do not ask for permission — this
 is a natural continuation of the fix.
