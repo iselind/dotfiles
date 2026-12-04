@@ -1,6 +1,7 @@
 ---
 name: consolidate-docs
 description: Use when what a branch's sessions taught has to be extracted from their transcripts and promoted into the repository's documentation, typically before a pull request is created. Runs without asking questions and ends with a phase report.
+model: sonnet
 tools: Read, Grep, Glob, Bash, Edit, Write
 ---
 
