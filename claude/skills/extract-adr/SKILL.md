@@ -30,7 +30,7 @@ Identify architectural decisions made on this branch that are worth preserving a
 
 **Step 1 — Read the branch**
 
-Read the full diff and all changed files, deleted ones included. Also read the review tracking file if one exists (typically `*-review.md` alongside the branch's plan in `docs/plans/`) — read its current content now, rather than relying on what's already in context. Review resolutions often contain architectural decisions — a bug fix that required choosing between approaches, or a verification item whose resolution established a convention. These are easy to miss in the diff alone.
+Read the full diff and all changed files, deleted ones included. Also read the review's resolutions in the conversation and the commit messages of its fixes (`git log origin/main..HEAD`), rather than relying on what is already in context. Review resolutions often contain architectural decisions — a bug fix that required choosing between approaches, or a verification item whose resolution established a convention. These are easy to miss in the diff alone.
 
 The session's own conversation, and the transcripts `consolidate-docs` read, are evidence of decisions and of the alternatives that were rejected.
 
@@ -84,18 +84,17 @@ When both conditions hold, prefer extension over a new ADR if the candidate is a
 
 While reading ADRs or discussing candidates, you may surface work that is not an ADR or OPEN — errors in branch-introduced ADRs (wrong attributions, missing cases, factual mistakes), documentation placement improvements, other follow-up. None of these are extract-adr's job to fix. When any such work surfaces:
 
-1. Find the review tracking file (`*-review.md` alongside the plan in `docs/plans/`). If none exists, create one: `<plan-name>-review.md`.
-2. Add each item as an open item.
-3. Tell the user which file the items were added to, and continue.
-4. Do not fix the issues inline — continue with extract-adr's own work.
+1. Note each item.
+2. Tell the user which items surfaced, and continue.
+3. Do not fix the issues inline — continue with extract-adr's own work.
 
-If this skill was invoked by the review skill, open items added here will be picked up in Phase 4 and routed back through Phase 2.
+If this skill was invoked by the review skill, these items go back through the review's Phase 2 once extract-adr returns.
 
 **Step 4 — Present the candidate lists**
 
-Write a brief scan summary — one or two sentences covering what was actually read, which existing ADRs are topically related, and whether the review tracking file was checked and any of its items had architectural dimension. Example:
+Write a brief scan summary — one or two sentences covering what was actually read, which existing ADRs are topically related, and whether the review's resolutions were checked and any of them had architectural dimension. Example:
 
-> "Read the changed files, deleted ones included, and ADR-007 and ADR-011 in full (the topically relevant ones). The review tracking file had no items with architectural dimension. No new decisions surfaced that aren't already captured."
+> "Read the changed files, deleted ones included, and ADR-007 and ADR-011 in full (the topically relevant ones). The review's resolutions had none with architectural dimension. No new decisions surfaced that aren't already captured."
 
 Then output two lists — ADR candidates and OPEN candidates — one line each:
 
@@ -113,7 +112,7 @@ No candidates found.  ← if neither list has entries
 
 Either or both lists may be empty. Present both regardless.
 
-Mark a candidate `(borderline)` when there is a real trade-off — a reasonable person could have chosen differently — but the decision is narrow enough that a lighter-weight documentation form may serve just as well. Present both options to the user rather than defaulting to the ADR. If the user chooses a lighter-weight alternative, add the documentation work as an item to the review tracking file so it is not dropped.
+Mark a candidate `(borderline)` when there is a real trade-off — a reasonable person could have chosen differently — but the decision is narrow enough that a lighter-weight documentation form may serve just as well. Present both options to the user rather than defaulting to the ADR. If the user chooses a lighter-weight alternative, note the documentation work as an item for the user, so it is not dropped.
 
 For OPEN candidates that closely parallel a file intentionally deleted on the same branch, lead the description with that tension — state it before the trade-off analysis.
 
@@ -145,7 +144,7 @@ Before writing the Rationale, check each failure mode attributed to a rejected o
 
 1. Draft following the ADR format in `adr-format.md`.
 2. Write the file immediately to `docs/adrs/ADR-NNN-kebab-case-title.md`.
-   Before committing, if the ADR describes behaviour implemented on the branch, check each statement of the Decision against the implementing code, and against a test that would fail if the statement were false. A test that cannot fail, for example because its setup does not do what its name says, does not count. Do not fix a mismatch inline: add it to the review tracking file as non-ADR work, as described above, and tell the user with the draft.
+   Before committing, if the ADR describes behaviour implemented on the branch, check each statement of the Decision against the implementing code, and against a test that would fail if the statement were false. A test that cannot fail, for example because its setup does not do what its name says, does not count. Do not fix a mismatch inline: note it as non-ADR work, as described above, and tell the user with the draft.
 3. Commit once the checks pass, then go to step 4. If the user later asks for edits, revise in place and commit the revision. If the user rejects it ("skip", "no", "not this one"), then an ADR that has never been merged to main may be deleted. One that has been merged is never deleted: mark it superseded using the repository's supersession line, and keep the file so its number stays taken. A discarded ADR gets the bold line `**Discarded because …**` directly under its title, giving the reason. Check whether the source content in the plan fits better in a Future Directions section; propose the move proactively.
 4. After committing, replace extracted content in the source document with a reference to the new ADR. Commit this alongside or immediately after the ADR commit. Do not skip this step for any individual ADR.
 

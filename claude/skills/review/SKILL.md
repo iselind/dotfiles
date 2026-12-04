@@ -1,21 +1,19 @@
 ---
 name: review
 description: >
-  Review the current branch and populate a tracking plan with found issues,
-  then work through open issues. Use when the user asks to
-  review a branch, review a plan, add review findings to a plan, or work
-  through issues in a plan. Also use it before creating a pull request for
+  Review the current branch, fix the findings that need no decision and put
+  the rest to the user. Use when the user asks to review a branch, or to work
+  through review findings. Also use it before creating a pull request for
   the branch, and before pushing commits to update an open pull request.
-argument-hint: "[plan-file-path]"
 user-invocable: true
 ---
 
 # Review skill
 
-**Keep this in mind throughout, and after any interruption.** The phases are: 1 find and record,
-2 fix, 3 `extract-adr`, 4 delete the finished documents, 5 conventions audit and retro, 6 round
-assessment. If you are unsure which phase you are in, read the plan and the review tracking file to
-find out. Decide inside the branch's purpose and the repository's conventions, and say what you
+**Keep this in mind throughout, and after any interruption.** The phases are: 1 find,
+2 fix, 3 `extract-adr`, 4 hand skipped items to the ticket, 5 conventions audit and retro, 6 round
+assessment. If you are unsure which phase you are in, read the conversation and the branch's commits
+to find out. Decide inside the branch's purpose and the repository's conventions, and say what you
 decided; ask the user only when a finding needs a behaviour rule nobody specified, a choice between
 options, or a clarification. The `prepare-pr` skill runs this skill after it has consolidated the docs, before a pull request is created.
 
@@ -32,33 +30,21 @@ Changed files: !`git diff origin/main...HEAD --stat`
 
 ## Your job
 
-Review the branch, find issues, and fix them. Fixes go everywhere: code, comments, tests, documentation, README.md, CLAUDE.md, CONVENTIONS.md, or plan files. The skill also maintains a learning loop through conventions: patterns discovered during review may become conventions, and conventions are audited to stay accurate.
+Review the branch, find issues, and fix them. Fixes go everywhere: code, comments, tests, documentation, README.md, CLAUDE.md, or CONVENTIONS.md. The skill also maintains a learning loop through conventions: patterns discovered during review may become conventions, and conventions are audited to stay accurate.
 
 Complete the phases below in order.
 
 ---
 
-## Phase 1 — Review & populate the plan
+## Phase 1 — Review
 
-**Step 1 — Find the plan**
+**Step 1 — Establish the purpose**
 
-If `$ARGUMENTS` is provided, use that path as the plan file. Confirm the file contains a status table and detailed sections. If it doesn't look right, ask the user. Also look through the branch's changes for any added or modified plan files that might be relevant; if multiple candidates exist, ask the user which plan found issues should go into.
+State the branch's purpose, as briefly as it can be said clearly. A clear purpose matters more than a single sentence. Take it from the ticket named in the branch name or the pull request description. If none of these gives a clear purpose, stop and ask the user for it rather than inferring it from the diff: a review without a clear purpose produces findings that are off. If the user already confirmed the purpose earlier in this session, state it and continue; otherwise show the statement to the user, wait for confirmation or a correction, and only then continue. Step 3 tests findings against it.
 
-Otherwise search for a tracking plan in `.github/`, `docs/plans/`, and the repo root — look for files named `*readiness*.md`, `*review*.md`, `*plan*.md`, `*tracker*.md`.
+**Step 2a — Unbiased environmental anchoring**
 
-If no plan exists, create a review tracking file. Preferred pattern: `<plan-name>-review.md` alongside the plan (e.g. `helm-chart-migration-review.md`). This file is ephemeral — deleted when all items are resolved. Derive the name from the branch's plan file (present or recently deleted in git history). Do not commit it into a pull request. If the right location is still unclear, ask before creating.
-
-**Step 2 — Read the plan**
-
-Understand: the status table format (columns, emoji conventions, item numbering), the format of detailed sections (how each item is written below the table), and all existing work items and their content.
-
-**Step 2b — Establish the purpose**
-
-State the branch's purpose, as briefly as it can be said clearly. A clear purpose matters more than a single sentence. Take it from the ticket named in the branch name, the plan file, or the pull request description. If none of these gives a clear purpose, stop and ask the user for it rather than inferring it from the diff: a review without a clear purpose produces findings that are off. If the user already confirmed the purpose earlier in this session, state it and continue; otherwise show the statement to the user, wait for confirmation or a correction, and only then continue. Write the confirmed purpose at the top of the review tracking file (or the plan). Step 4 tests findings against it.
-
-**Step 3a — Unbiased environmental anchoring**
-
-Spawn an agent in parallel using the Agent tool. The agent has no session context — it reads the diff cold — and it does not use the purpose from Step 2b, so you may launch it while you wait for the user to confirm that purpose. Use this prompt:
+Spawn an agent in parallel using the Agent tool. The agent has no session context — it reads the diff cold — and it does not use the purpose from Step 1, so you may launch it while you wait for the user to confirm that purpose. Use this prompt:
 
 > You are reviewing a branch. Run `git diff origin/main...HEAD` to read the diff, then read the changed files in full.
 >
@@ -72,7 +58,7 @@ Spawn an agent in parallel using the Agent tool. The agent has no session contex
 >
 > Report ONLY issues that need attention — do not comment on code that is working correctly. Return a plain list of findings, with no cap on the count. For each: one-line description, file and approximate location, why it matters, a severity (high / medium / low), and a short theme label (for example "terminology", "cross-repo scope", "convention placement") so related findings can be grouped later.
 
-**Step 3b — Convention verification**
+**Step 2b — Convention verification**
 
 Load `CONVENTIONS.md` from the repo root and any directory-specific `CONVENTIONS.md` files that apply to the changed code. Read the full diff and all changed files yourself. Verify the changed code against the patterns documented in those files.
 
@@ -89,20 +75,20 @@ When a finding exceeds review scope, stop accumulating review items. Signs:
 - Resolving it would require changes significant enough to invalidate already-resolved review items
 - It is iteration work on the architecture, not a bounded quality issue
 
-The review tracking file is for bounded quality findings. Iteration work that reshapes the architecture belongs in the plan.
+A review is for bounded quality findings. Iteration work that reshapes the architecture belongs in the ticket.
 
 Present the finding to the user and ask how to proceed. Typical handling:
-- Move the finding to the plan's Issues section (create one if needed)
-- Mark related review items as postponed in the review file, pointing to the Issues section
+- Put the finding in a comment on the ticket, once the user has approved the Jira write
+- Set aside the review items that depend on it, and say so in the report
 - Continue with independent items that do not depend on the scope-exceeding issue
 
-**Step 4 — Add new items to the plan**
+**Step 3 — Record the findings**
 
-Wait for the Step 3a agent to complete. Combine its findings with your Step 3b findings — deduplicate where they overlap, and classify each into the tracking file categories above.
+Wait for the Step 2a agent to complete. Combine its findings with your Step 2b findings — deduplicate where they overlap, and classify each into the categories in `CONVENTIONS.md`.
 
 **Settled-decision check.** Before recording a finding, check it against decisions already made: the repo's ADRs, OPEN documents and plans, and any decision the user has made in this session. A finding that restates a settled decision is dropped, or rewritten as a confirmation that the decision holds. Do not record it as an open item. The 3a agent has no session context by design, so this check belongs to the orchestrator.
 
-**Purpose check.** Check each finding against the purpose from Step 2b. A finding that argues for something the purpose rules out, such as an opt-out for a check whose point is to fail early, is dropped, or rewritten as a confirmation that the purpose holds. A finding that asks whether the branch achieves its purpose stays.
+**Purpose check.** Check each finding against the purpose from Step 1. A finding that argues for something the purpose rules out, such as an opt-out for a check whose point is to fail early, is dropped, or rewritten as a confirmation that the purpose holds. A finding that asks whether the branch achieves its purpose stays.
 
 **Unspecified-behavior check.** A finding whose fix would pin down, test or document a behavior rule that no ticket, plan, document or user statement specified is a decision for the user, not a mechanical fix, even when the fix itself is small. Typical cases are what happens on update, removal, collision or deletion, and what the code does with data it did not create. The rule may be one the author chose silently while implementing. Record such a finding as a question about the rule, put the behavior before the branch next to it (look at the base branch, not at memory), and write no test or prose for the rule until the user has settled it.
 
@@ -111,22 +97,20 @@ Wait for the Step 3a agent to complete. Combine its findings with your Step 3b f
 **Use the repository's terms.** Name things in a finding with the words the repository's documents give them. Before using a word that has an established sense there, such as "placeholder", "fallback" or "condition", check how the documents use it, and do not apply it to something else. If a finding needs a distinction the documents do not draw, say so in the finding and propose the word, instead of borrowing one that means something different.
 
 **Group, do not cap.** Do not drop findings to keep the list short. Cluster the verified findings into groups:
-- Each group is a theme, with one tracking item per group and one sub-bullet per finding.
-- Rank groups by impact (Pareto): the few groups that remove most of the risk come first. Lower-ranked groups stay tracked and are deferred, not dropped.
+- Each group is a theme, with one item per group and one sub-bullet per finding.
+- Rank groups by impact (Pareto): the few groups that remove most of the risk come first. Lower-ranked groups stay on the list and are deferred, not dropped.
 - A group is well-sized when its resolution is one decision: it can be stated in one sentence and needs one question to the user. If a group needs two independent decisions, split it.
-- What a group's section says depends on whether it needs a decision. A section never contains a "Decision:" line, options, or a recommended fix: those belong to Phase 2, after the user has engaged with the problem.
-  - A mechanical group needs no decision. Its section states the problem and stops: no stand-in sentence such as "No decision needed".
+- What a group's entry says depends on whether it needs a decision. An entry never contains a "Decision:" line, options, or a recommended fix: those belong to Phase 2, after the user has engaged with the problem.
+  - A mechanical group needs no decision. Its entry states the problem and stops: no stand-in sentence such as "No decision needed".
   - A group that needs the user to decide states the question and the behavior before the branch. A fix that pins down a behavior rule nobody specified is never mechanical (see the unspecified-behavior check above), so it is this kind.
 - Items that change the same concept belong in one group. Items that only share a file do not.
 - Soft limit: about five sub-bullets is a prompt to check the decision test above, not a rule. A group with more sub-bullets that all serve one decision stays whole.
 
-In one edit: append a table row per group `| N | Theme: short description | Type | ⬜ Open |` and append a detailed section for the group, with a lettered sub-bullet for each finding, following the exact heading, paragraph, and code-block style already used in the document.
+List the groups for the user, numbered, with a lettered sub-bullet for each finding.
 
 If no new issues were found, run a secondary pass: explicitly identify the top 3 worst findings you can locate (even if minor — test gaps, brittleness, usability concerns, design inflexibilities). Present them ranked by severity with context about why they're not blocking. This gives the user visibility into what's present even in a clean review, and demonstrates the review actually looked critically. If there are existing open items, skip to Phase 2. If there are no open items at all, skip to Phase 3.
 
-Commit the tracking file (or the updated plan) before waiting for the user's confirmation. This ensures findings survive a context reset between Phase 1 and Phase 2.
-
-Tell the user which items were added (N–M), then go on to Phase 2.
+Tell the user which items were found (N–M), then go on to Phase 2.
 
 ---
 
@@ -134,15 +118,15 @@ Tell the user which items were added (N–M), then go on to Phase 2.
 
 **Before starting Phase 2, read `CONVENTIONS.md` from the repo root (and any directory-specific ones that apply) — do not skip this step.**
 
-**Work inside the fence** (see `~/.claude/rules/work_inside_the_fence.md`). Record every item as ⬜ Open in the tracking file first, and mark an item ✅ Done only after its fix is made and verified. Resolve the items that need no decision from the user without stopping between them, and commit after verification passes, one commit per group or per kind of change. Ask the user about any group that needs a decision (see the unspecified-behavior check in Phase 1): set those aside, and put their questions to the user together, one per group, once the other items are done.
+**Work inside the fence** (see `~/.claude/rules/work_inside_the_fence.md`). Treat every item as open until its fix is made and verified. Resolve the items that need no decision from the user without stopping between them, and commit after verification passes, one commit per group or per kind of change. Ask the user about any group that needs a decision (see the unspecified-behavior check in Phase 1): set those aside, and put their questions to the user together, one per group, once the other items are done.
 
-Work through open (⬜) items in ascending order. An item is a group: work through its sub-bullets together, and ask one question per group, not one per sub-bullet. If a sub-bullet turns out to need a separate decision while you work through the group, split it into its own item before going on.
+Work through the open items in ascending order. An item is a group: work through its sub-bullets together, and ask one question per group, not one per sub-bullet. If a sub-bullet turns out to need a separate decision while you work through the group, split it into its own item before going on.
 
 **For each item:**
 
 1. State the item number and describe the problem: what is wrong, where it is, and why it matters. For a group, name each sub-bullet briefly. A group that needs the user to decide ends with the one question the decision comes down to, and is set aside for the batch of questions. A mechanical group goes straight to step 3, and nothing says whether a decision is needed: not "No decision needed", and not a rewording of it.
 
-2. Choose the fix. For a group the user decided, start from their answer. Prefer structural fixes over scattered per-instance changes — if a single change point (e.g. a shared function, a global redirect, a convention) can replace many individual changes, choose that first. If there are alternatives and the fence settles the choice, take that one and say why in the item's resolution line; if the fence does not settle it, ask.
+2. Choose the fix. For a group the user decided, start from their answer. Prefer structural fixes over scattered per-instance changes — if a single change point (e.g. a shared function, a global redirect, a convention) can replace many individual changes, choose that first. If there are alternatives and the fence settles the choice, take that one and say why in the commit message; if the fence does not settle it, ask.
 
 For collision or uniqueness bugs (two items competing for the same key, filename, or slot), consider both the disambiguation approach (make the key more specific) and the consolidation approach (merge into a shared container with a separator or composite) before proposing. One is not always better than the other.
 
@@ -150,15 +134,13 @@ For collision or uniqueness bugs (two items competing for the same key, filename
 
    If the fix writes prose that states what code covers or does, such as a scope, an "every" or "all", or a rule, verify each such claim against the code before writing it. When the prose states a rule, check it against every code path that implements it, so its exceptions are in the text from the start.
 
-   If the fix writes a comment or prose that states why code is written a certain way, the reason must come from somewhere other than your own guess. If it is evident from the code or its surroundings, state it. If it is not, look for a record (commit history, a document), then ask the user, who may know it. If nobody knows it, the text states only what the code does, and the missing reason is added to the review tracking file as an open question, so it is not lost and not invented.
+   If the fix writes a comment or prose that states why code is written a certain way, the reason must come from somewhere other than your own guess. If it is evident from the code or its surroundings, state it. If it is not, look for a record (commit history, a document), then ask the user, who may know it. If nobody knows it, the text states only what the code does, and the missing reason is reported to the user as an open question, so it is not lost and not invented.
 
-   If the fix writes new prose, comments or names, check them against the purpose from Step 2b as well, not only against the finding. A purpose can rule out wording that the surrounding text still uses: a purpose of environment-neutrality, for example, rules out new text that names a provider's mechanism, even when the sentence it replaces did. Existing text outside the fix stays as it is, unless cleaning it up is the purpose.
+   If the fix writes new prose, comments or names, check them against the purpose from Step 1 as well, not only against the finding. A purpose can rule out wording that the surrounding text still uses: a purpose of environment-neutrality, for example, rules out new text that names a provider's mechanism, even when the sentence it replaces did. Existing text outside the fix stays as it is, unless cleaning it up is the purpose.
 
-4. Update the plan: change `⬜ Open` to `✅ Done — <one-line resolution>`. For a group, mark each sub-bullet done and the group row done once all are resolved.
+4. Verify the fix with the tests or checks that apply to the change.
 
-5. Verify the fix with the tests or checks that apply to the change.
-
-6. Commit in the branch's style (look at recent commits for the pattern) once verification passes. Then go on to the next item.
+5. Commit in the branch's style (look at recent commits for the pattern) once verification passes. Then go on to the next item.
 
    Do not add a "what type of feedback surfaced in the PR review?" reflection after each item — you are already running the review skill; the question is circular.
 
@@ -166,7 +148,7 @@ When the open items are done, report how each was resolved, and put the question
 
 **After all items — second pass**
 
-Re-read every document edited during Phase 2. Check whether fixes introduced new issues. If found, add them to the tracking file and work through them the same way, repeating the pass after each round until it is clean. An issue that needs a decision goes to the user with the other questions; one that is not worth fixing is recorded as `⏭ Skipped — <reason>`.
+Re-read every document edited during Phase 2. Check whether fixes introduced new issues. If found, add them to the list and work through them the same way, repeating the pass after each round until it is clean. An issue that needs a decision goes to the user with the other questions; one that is not worth fixing is reported as skipped, with the reason.
 
 When the pass is clean, say so and go on to Phase 3 (extract-adr).
 
@@ -176,25 +158,23 @@ When the pass is clean, say so and go on to Phase 3 (extract-adr).
 
 Move directly into `/extract-adr`. Do not ask for permission — this is a natural continuation of the review.
 
-**Important:** Phase 3 runs before Phase 4 deliberately. Both the review tracking file and the plan may contain ADR-worthy material — the review file for its resolutions, the plan for its design rationale and work items. Do not delete either before extract-adr runs.
+**Important:** Phase 3 runs before Phase 4 deliberately. The review's resolutions and the commit messages of its fixes may contain ADR-worthy material, and extract-adr may add findings that go back through Phase 2.
 
 extract-adr runs its own mandatory retrospective before returning.
 
 ---
 
-## Phase 4 — Delete completed documents
+## Phase 4 — Hand skipped items to the ticket
 
-**Before deleting the tracking file**, read it and note internally:
+Before closing the review, note internally:
 - How many findings fall into each category: Bug, Security, Gap (heavyweight) vs Suggestion, Cleanup, Overlap, Premature design, Minor, Verification (lightweight).
 - For each heavyweight finding, whether its fix was self-contained or disturbed shared infrastructure, a convention, or a load-bearing abstraction.
 
 You will need both in Phase 6.
 
-**Review tracking file:** If open items remain (extract-adr may have added new ones), return to Phase 2 and work through them using the normal review workflow. There is no need to re-run extract-adr afterward. Once all items are resolved, delete the file and commit the deletion. Deleting it discards the record of any item marked skipped, so first move each skipped item to a comment on the ticket, or to a plan item, and tell the user where it went. Do not ask for confirmation before deleting.
+If open items remain (extract-adr may have added new ones), return to Phase 2 and work through them using the normal review workflow. There is no need to re-run extract-adr afterward.
 
-**Plan file:** If all work items are complete and no open questions remain, the plan is ready to delete. Any "plan ready for deletion" cleanup item identified in Phase 1 belongs here; if it was deferred, handle it now.
-
-The two checks are independent. Report each file's readiness separately. Ask for confirmation on each, then delete and commit. Do not bundle deletions of unrelated files.
+The conversation ends, and with it the record of any item reported as skipped or postponed. Move each of them to a comment on the ticket, shown to the user for approval as for every Jira write, and tell the user where it went.
 
 ---
 

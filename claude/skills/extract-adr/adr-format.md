@@ -36,6 +36,6 @@ Why the decision is right given the context. Focus on reasoning a future reader 
 
 Test every candidate against: *would a new team member benefit from reading this in a year?* If they would figure it out from the code, skip it. If they would wonder why it was done this way, write it.
 
-Before treating a candidate as undocumented, check durable documentation (integration guides, workflow header comments, other ADRs). A rationale that lives only in a plan is undocumented, because the plan will be deleted. If durable documentation has the reasoning but poorly placed, improve the placement and route that to the review tracking file; do not write an ADR for it.
+Before treating a candidate as undocumented, check durable documentation (integration guides, workflow header comments, other ADRs). A rationale that lives only in a plan is undocumented, because the plan will be deleted. If durable documentation has the reasoning but poorly placed, improve the placement and report it to the user as non-ADR work; do not write an ADR for it.
 
 If the rationale depends on an unresolved question, propose an OPEN instead. If the decision depends on work that may never be built, the ADR is premature: the rationale belongs with that future work.
