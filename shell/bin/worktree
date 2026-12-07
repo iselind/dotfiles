@@ -2,6 +2,8 @@
 # Manage the worktrees of a ticket: ~/code/worktrees/<ticket>/<repo>/
 #
 #   worktree add <ticket> <repo>
+#   worktree claude <ticket> <repo> [prompt]
+#   worktree rm <ticket> <repo>
 #   worktree clean
 #
 # Creates the worktree from the checkout ~/code/<repo>, detached at the SHA of
@@ -9,6 +11,16 @@
 # <repo> is a repository under corero-eng/ on GitHub; if ~/code/<repo> does not
 # exist it is cloned there first. <ticket> is a Jira ticket key, or a
 # descriptive name for work without a ticket.
+#
+# claude adds the worktree if it is missing and starts a background Claude
+# session in it (claude --bg), named <ticket>-<repo>, with the optional prompt
+# as its first message. It refuses when a session of that name is running, so
+# running it twice does not start a duplicate.
+#
+# rm removes the worktree and, if it was the ticket's last, the ticket folder.
+# It refuses when the worktree has uncommitted changes or commits that no
+# remote has, or when a session named <ticket>-<repo> is running, since
+# removing it would destroy work or pull the folder out from under a session.
 #
 # clean deletes the <ticket>/ folders that no worktree is left in, which is what
 # removing the last worktree of a ticket leaves behind.
@@ -18,7 +30,7 @@ CODE_DIR="$HOME/code"
 GITHUB_ORG="corero-eng"
 
 usage() {
-    echo "Usage: worktree add <ticket> <repo> | worktree clean" >&2
+    echo "Usage: worktree add <ticket> <repo> | worktree claude <ticket> <repo> [prompt] | worktree rm <ticket> <repo> | worktree clean" >&2
     exit 2
 }
 
@@ -60,6 +72,68 @@ add() {
     echo "$target"
 }
 
+# Prints the ids of the background sessions named $1 that are still running.
+running_sessions() {
+    claude agents --json | python3 -c '
+import json, sys
+name = sys.argv[1]
+for a in json.load(sys.stdin):
+    if a.get("name") == name and a.get("status") != "done":
+        print(a.get("sessionId", ""))
+' "$1"
+}
+
+check_names() {
+    case "$1" in
+        ''|*/*|.*) echo "worktree: '$1' is not usable as a folder name" >&2; exit 2 ;;
+    esac
+    case "$2" in
+        ''|*/*|.*) echo "worktree: '$2' is not a repository name" >&2; exit 2 ;;
+    esac
+}
+
+start_claude() {
+    [ "$#" -ge 2 ] && [ "$#" -le 3 ] || usage
+    local ticket=$1 repo=$2 prompt=${3-}
+    check_names "$ticket" "$repo"
+    local name="$ticket-$repo" target="$CODE_DIR/worktrees/$ticket/$repo"
+
+    if [ -n "$(running_sessions "$name")" ]; then
+        echo "worktree: a session named $name is already running" >&2
+        exit 1
+    fi
+    add "$ticket" "$repo" >/dev/null
+    if [ -n "$prompt" ]; then
+        (cd "$target" && claude --bg --name "$name" "$prompt")
+    else
+        (cd "$target" && claude --bg --name "$name")
+    fi
+}
+
+remove() {
+    [ "$#" -eq 2 ] || usage
+    local ticket=$1 repo=$2
+    check_names "$ticket" "$repo"
+    local name="$ticket-$repo" target="$CODE_DIR/worktrees/$ticket/$repo"
+    local checkout="$CODE_DIR/$repo"
+
+    [ -e "$target" ] || { echo "$target does not exist"; return 0; }
+    if [ -n "$(running_sessions "$name")" ]; then
+        echo "worktree: a session named $name is still running; stop it first" >&2
+        exit 1
+    fi
+    if [ -n "$(git -C "$target" status --porcelain)" ]; then
+        echo "worktree: $target has uncommitted changes" >&2
+        exit 1
+    fi
+    if [ -n "$(git -C "$target" rev-list HEAD --not --remotes | head -n 1)" ]; then
+        echo "worktree: $target has commits that no remote has" >&2
+        exit 1
+    fi
+    git -C "$checkout" worktree remove "$target"
+    rmdir "$CODE_DIR/worktrees/$ticket" 2>/dev/null || true
+}
+
 # The depth limit keeps find out of the checkouts.
 clean() {
     [ "$#" -eq 0 ] || usage
@@ -72,6 +146,8 @@ cmd=$1
 shift
 case "$cmd" in
     add) add "$@" ;;
+    claude) start_claude "$@" ;;
+    rm) remove "$@" ;;
     clean) clean "$@" ;;
     *) usage ;;
 esac
