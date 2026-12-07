@@ -15,7 +15,7 @@ With the argument `plan`, do steps 1 to 4 and show the plan from step 5, then st
 ## Gotchas
 
 - **The posts are Alertmanager bot messages.** Each reads `FIRING|RESOLVED (severity) [env] | AlertName`, then one `*Summary:*` line per container or node. The `[env]` part is `dev`, `md-dev`, `pm-dev` or `pi-dev` in the dev channel, and `core` or nothing in stage and production.
-- **`slack_read_channel` and `slack_read_thread` cut a long message after about six `*Summary:*` lines, ending in `...`.** Use `slack_search_public_and_private` with `in:#<channel>` instead: it returns far more of each message, but still cuts the largest ones, ending in `…` (the alphabetically last containers are the ones lost). Say which messages are cut and never reconstruct the missing lines.
+- **`slack_read_channel` and `slack_read_thread` cut a long message after about six `*Summary:*` lines, ending in `...`.** Use `slack_search_public_and_private` with `in:#<channel>` instead: it returns far more of each message, but still cuts the largest ones, ending in `…` (the alphabetically last containers are the ones lost). Work from the rows that come through intact and do not chase the rest: there is no point in covering every alert, since the tickets are capped anyway. Never reconstruct a cut line, and say in one line that the plan covers the readable rows only.
 - **Search results carry `Context before:` and `Context after:` blocks** holding neighbouring messages, which are other alerts. Drop everything from those markers on, or their lines get credited to the wrong alert. Pass `include_context: false` where the tool allows it.
 - **`after:YYYY-MM-DD` in a search excludes that day.** For everything since the 7th, use `after:` the 6th.
 - **Search for both `FIRING` and `RESOLVED`.** Throttling alerts flap, firing and resolving every 5 to 20 minutes for hours; reading only the firing ones reports a resolved alert as open. An alert that flaps is reported as recurring, with how long it has been doing so.
@@ -46,7 +46,7 @@ Anything else, meaning `managed-by` is `gitops` but there is no usable `source-r
 
 ## 3. Merge across tiers
 
-Two alerts are the same issue when they agree on repository, workload, container, resource (CPU or memory) and direction (over or under), and their percentages are within 5 percentage points of each other.
+Two alerts are the same issue when they agree on repository, workload, container, resource (CPU or memory) and direction (over or under), and their percentages are within 1 percentage point of each other: 10.0% and 10.1% are the same issue, 5.4% and 15.5% are not.
 
 - Same issue in several tiers: one row, with each tier's value.
 - A tier with no alert is "no alert", never zero.
@@ -56,8 +56,8 @@ Two alerts are the same issue when they agree on repository, workload, container
 ## 4. Keep the number of tickets small
 
 - **One ticket per repository, never per alert, container or tier.** The rows go in a table in that ticket.
-- **At most 10 new tickets per run.** If more repositories qualify, order them critical first, then under before over, create the first 10 and list the rest in the plan as not created.
-- **No duplicate for an alert that already has a ticket.** Find the open ticket for the repository by label: every ticket this skill creates carries `platform-alerts` and `alerts-repo-<repository name without the organisation>`. Search for open tickets with both labels in any sprint. If one exists, create nothing: add a comment with only the rows that are new or have moved outside the tolerance, and when there are none, post nothing and say so in the report. An existing ticket outside NOW is reported, not moved.
+- **At most 5 open tickets from this skill at any time, counting the ones that already exist.** Count the open tickets that carry the label below, whatever their number of rows. The number of tickets to create is 5 minus that count, and zero when it is already 5 or more. If more repositories qualify, order them critical first, then under before over, then by number of rows, create that many and list the rest in the plan as not created.
+- **No duplicate for an alert that already has a ticket.** Find the open ticket for the repository by label. The labels are this skill's own mechanism for finding its tickets again, not something the CORE project already uses: every ticket this skill creates carries `platform-alerts` and `alerts-repo-<repository name without the organisation>`. Search for open tickets with both labels in any sprint. If one exists, create nothing: add a comment with only the rows that are new or have moved outside the tolerance, and when there are none, post nothing and say so in the report. An existing ticket outside NOW is reported, not moved.
 - A ticket that is finished does not suppress a new one: the alert still firing means the fix did not hold. Create a new ticket and link it to the old one with `Relates to`. Finished means Done, Closed, Resolved or Complete by status name: `Resolved` sits in the status category In Progress, so a `statusCategory != Done` filter counts it as open.
 - **Tickets made by hand are not found by the label.** Also search the open CORE tickets for the repository and the words of the alert, and list what turns up in the plan as related, so the user decides. Do not link or comment on them.
 - **Preview deployments (`-pr-NNN-`) are transient.** Leave them out of the tickets and list how many were left out per repository, since they vanish when the pull request merges.
