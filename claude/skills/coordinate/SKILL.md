@@ -36,11 +36,12 @@ For each ticket that can start now, find:
 - **Shaped or not.** Read the ticket's comments for the marker comment "Shaped by <owner> shape-ticket" (written by `shape-ticket`). A ticket with the marker is shaped. A ticket without it is not, whatever its description looks like.
 - **Already running.** A session named `<ticket>-<repo>` in `claude agents --json` that is not done. Leave it alone.
 - **Waiting on a pull request.** An earlier branch of the ticket with an open pull request, or a worktree for the ticket and repository that already exists with no running session. Report it; do not start a second worktree.
+- **Repository busy.** One session per repository: while a session of any ticket is running in a repository, including one the user started by hand, no other ticket starts in that repository, whatever its size. Sessions in one repository edit the same files and meet at merge, and most tickets in `core-platform` also deploy. Such a ticket waits, and the plan says what it waits for. The user may allow an exception when confirming the plan, for example for a ticket that only changes documentation.
 - **Deploying.** One at a time: when a pull request that deploys to the dev cluster is open, no other deploying pull request starts until the user says so (see the next section). The deploy paths are those listed in `deploy-pr-to-dev.yml` in core-platform. Nothing reports yet whether a ticket's diff touches them, so ask the user when the ticket plausibly changes cluster state.
 
 ## 4. Present the plan, then start
 
-Show the plan and change nothing before the user confirms it: the tickets in order, and for each the repository, the session it would start (`shape-ticket` or `task-master`), what it waits for, and any deploy conflict. At most three sessions are active at once, counting the ones already running; the rest wait in the list.
+Show the plan and change nothing before the user confirms it: the tickets in order, and for each the repository, the session it would start (`shape-ticket` or `task-master`), what it waits for, and any deploy conflict. At most three sessions are active at once, counting the ones already running, and at most one per repository; the rest wait in the list.
 
 On confirmation, start each session with `worktree claude <ticket> <repo> "<prompt>"`, the prompt being `/shape-ticket <ticket>` or `/task-master <ticket>`. A shaping session runs ahead as a background session that waits for the user, so shaping can finish before its ticket is reached. When a ticket is shaped, its `task-master` session is the next one for that ticket, started the same way.
 
