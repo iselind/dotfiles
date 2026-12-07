@@ -81,7 +81,7 @@ Write the result into the description under these headings, and keep any text th
 ## Sources
 ```
 
-Show the proposed description change and wait for approval before each Jira write. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
+Show the proposed description change and wait for approval before each write to the description. A comment is posted without showing it first, and what was posted is reported afterwards. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
 
 Intent belongs in the ticket and not in a `docs/plans/*.md` file. If a plan file already holds the why, what or fence for this ticket, say so, and offer to move it into the ticket.
 
@@ -93,7 +93,7 @@ When every part of the shape is present, either because it already was or becaus
 Shaped by <owner> shape-ticket
 ```
 
-`<owner>` is the display name of the user running the skill (from `atlassianUserInfo`). Nothing else goes in the comment: Jira records who wrote it and when, there is no label, and no commit or repo state is recorded, since the shape is about the ticket and not the repos. Show the comment and wait for approval before posting it, like every Jira write.
+`<owner>` is the display name of the user running the skill (from `atlassianUserInfo`). Nothing else goes in the comment: Jira records who wrote it and when, there is no label, and no commit or repo state is recorded, since the shape is about the ticket and not the repos. Post it without showing it first, and say that it was posted.
 
 Before posting, look for an earlier comment that starts with "Shaped by". If one exists, do not post another, even when the description has changed since: a marker that has gone stale is left alone, and the next time the ticket is shaped is when it matters. A ticket with parts still open gets no marker.
 

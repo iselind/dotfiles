@@ -45,7 +45,7 @@ Do not use the Jira `updated` field. Our own writes change it.
 
 ## 4. Refinement steps
 
-Work through these in order (an obsolete or done verdict takes the shorter path after 4.1). Jira descriptions and comments are Markdown, not wiki markup, and ADR-style names go in backticks; read the Jira quirks memory before the first write. Before each Jira write (edit, comment, link, epic change), show the proposed change and wait for approval. Ask one question at a time.
+Work through these in order (an obsolete or done verdict takes the shorter path after 4.1). Jira descriptions and comments are Markdown, not wiki markup, and ADR-style names go in backticks; read the Jira quirks memory before the first write. Before each Jira write that changes a description, a link or an epic, show the proposed change and wait for approval. A comment is posted without showing it first, and what was posted is reported afterwards. Ask one question at a time.
 
 **4.1 Gap analysis.** Compare what the ticket asks for with what the repos contain. Give one verdict: done, partly done, obsolete, or open. Back it with evidence: file paths, commit SHAs, and the relevant lines. Derive the paths you examine from the analysis itself, not from ticket text. Tickets often name files that have since moved or been removed.
 
@@ -89,5 +89,5 @@ Do not put branch names in ticket descriptions or comments. The Jira–GitHub in
 Do this once the analysis comment is posted and the user has no more changes to the ticket:
 
 1. Distil what a later reader of the ticket needs from this session: constraints and facts the user stated, decisions with the rejected alternatives and why, and discrepancies between ticket and reality that affect the work (resolved or not). Drop what only mattered during this session: tool quirks, progress narration, and anything already in the description or the analysis comment. Group by theme.
-2. Show the proposed comment and wait for approval, as for every Jira write. If nothing is worth keeping, say so and skip the comment.
+2. Post the comment, and say afterwards what it says. If nothing is worth keeping, say so and skip the comment.
 3. Post it as a separate comment, titled as a refinement note, after the analysis comment.

@@ -8,7 +8,7 @@ user-invocable: true
 
 # Coordinate parallel sessions
 
-This session chooses tickets and starts and watches the sessions that work them. It does not work a ticket itself, and it does not answer a session's questions for the user: the sessions it starts hold the gates (understanding, branch scope, Jira writes, pull request creation), and those stay with the user.
+This session chooses tickets and starts and watches the sessions that work them. It does not work a ticket itself, and it does not answer a session's questions for the user: the sessions it starts hold the gates (understanding, branch scope, changes to a ticket's description, pull request creation), and those stay with the user.
 
 One session works one ticket in one repository, in that ticket's worktree (`~/code/worktrees/<ticket>/<repo>/`), so its transcript lands in that worktree's project folder for `prepare-pr` and `consolidate-docs`. Parallelism is separate sessions, not subagents.
 

@@ -48,15 +48,15 @@ When the gap includes removing or changing something that others may depend on, 
 
 Find the PR boundary in each repo: the earliest point where changes have to be deployed before work can continue, or where the implementation is complete. A repo may document where its boundary falls; follow that. The branch covers the gap up to that boundary and no further.
 
-Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that reports facts and findings, such as "X is done" or "while doing Z I found Y": what is true now, what was found, and what each remaining item waits for. Do not frame it around the branch. Leave out facts that will not stay true for long, unless the comment is a dated snapshot and says so. It is shown and posted in step 6.
+Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that reports facts and findings, such as "X is done" or "while doing Z I found Y": what is true now, what was found, and what each remaining item waits for. Do not frame it around the branch. Leave out facts that will not stay true for long, unless the comment is a dated snapshot and says so. It is posted in step 6.
 
-Show the proposed change and wait for approval before every Jira write. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
+Show the proposed change and wait for approval before every change to a ticket's description. A comment is posted without showing it first, and what was posted is reported afterwards. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
 
 ## 6. Confirm and give leave
 
 Ask the user to confirm the scope of the branch, the repo's worktree it is done in, and that implementation may start. This is the go-ahead. Until it is given, nothing is implemented. Once it is given, the work inside the confirmed scope proceeds without further checkpoints, and the user is asked again only for what falls outside it.
 
-After the go-ahead, propose the ticket comment from step 5, show it, and post it on approval.
+After the go-ahead, post the ticket comment from step 5, and say afterwards what it says.
 
 ## 7. Implement
 

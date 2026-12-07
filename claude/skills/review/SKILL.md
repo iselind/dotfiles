@@ -80,7 +80,7 @@ When a finding exceeds review scope, stop accumulating review items. Signs:
 A review is for bounded quality findings. Iteration work that reshapes the architecture belongs in the ticket.
 
 Present the finding to the user and ask how to proceed. Typical handling:
-- Put the finding in a comment on the ticket, once the user has approved the Jira write
+- Put the finding in a comment on the ticket, and say afterwards what it says
 - Set aside the review items that depend on it, and say so in the report
 - Continue with independent items that do not depend on the scope-exceeding issue
 
@@ -178,7 +178,7 @@ You will need both in Phase 6.
 
 If open items remain (extract-adr may have added new ones), return to Phase 2 and work through them using the normal review workflow. There is no need to re-run extract-adr afterward.
 
-The conversation ends, and with it the record of any item reported as skipped or postponed. Move each of them to a comment on the ticket, shown to the user for approval as for every Jira write, and tell the user where it went.
+The conversation ends, and with it the record of any item reported as skipped or postponed. Move each of them to a comment on the ticket, and tell the user where it went and what it says.
 
 ---
 
