@@ -32,12 +32,12 @@ Read each unfinished ticket's issue links, using both link types named `Block` a
 
 For each ticket that can start now, find:
 
-- **Repository.** From the ticket's text and its Jira development info. Most tickets are in `core-platform`, so that is the default when nothing points elsewhere. A ticket that clearly concerns several repositories is one session per repository, and the user links them by hand.
+- **Repository.** From the ticket's latest comment beginning "Assessment as of" (written by `shape-ticket`), else from the ticket's text and its Jira development info. Most tickets are in `core-platform`, so that is the default when nothing points elsewhere. Repositories listed as sources are not repositories the work changes. A ticket that clearly concerns several repositories is one session per repository, and the user links them by hand.
 - **Shaped or not.** Read the ticket's comments for the marker comment "Shaped by <owner> shape-ticket" (written by `shape-ticket`). A ticket with the marker is shaped. A ticket without it is not, whatever its description looks like.
 - **Already running.** A session named `<ticket>-<repo>` in `claude agents --json` that is not done. Leave it alone.
 - **Waiting on a pull request.** An earlier branch of the ticket with an open pull request, or a worktree for the ticket and repository that already exists with no running session. Report it; do not start a second worktree.
 - **Repository busy.** One session per repository: while a session of any ticket is running in a repository, including one the user started by hand, no other ticket starts in that repository, whatever its size. Sessions in one repository edit the same files and meet at merge, and most tickets in `core-platform` also deploy. Such a ticket waits, and the plan says what it waits for. The user may allow an exception when confirming the plan, for example for a ticket that only changes documentation.
-- **Deploying.** One at a time: when a pull request that deploys to the dev cluster is open, no other deploying pull request starts until the user says so (see the next section). The deploy paths are those listed in `deploy-pr-to-dev.yml` in core-platform. Nothing reports yet whether a ticket's diff touches them, so ask the user when the ticket plausibly changes cluster state.
+- **Deploying.** One at a time: when a pull request that deploys to the dev cluster is open, no other deploying pull request starts until the user says so (see the next section). The deploy paths are those listed in `deploy-pr-to-dev.yml` in core-platform. The assessment comment says whether a cluster-affecting change is expected; without one, ask the user when the ticket plausibly changes cluster state. Nothing reports yet whether a branch's diff touches the paths.
 
 ## 4. Present the plan, then start
 

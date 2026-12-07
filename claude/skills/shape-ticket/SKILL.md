@@ -34,7 +34,7 @@ Check each part and give a verdict of present, vague or missing, with the ticket
 | Must avoid | Lists what the result must not do, each item checkable. |
 | Good to have | Lists what is welcome but optional, or says there is none. |
 | Task-specific conventions | States the shape any valid solution must follow, beyond the repo's own conventions. |
-| Sources | Links the documentation the work rests on and names the related repositories. |
+| Sources | Links the reference material the work rests on, such as documentation and repositories to read from. A repository listed here is not one the work changes; step 5 says where it does. |
 
 Four checks cut across the table:
 
@@ -85,7 +85,19 @@ Show the proposed description change and wait for approval before each write to 
 
 Intent belongs in the ticket and not in a `docs/plans/*.md` file. If a plan file already holds the why, what or fence for this ticket, say so, and offer to move it into the ticket.
 
-## 5. Mark the ticket as shaped
+## 5. Assess where the work lands
+
+Only when the ticket has no comment whose first line begins "Assessment as of" (the heading may be bold). An existing assessment is a dated snapshot and is left alone, even when it is old.
+
+Post one comment with that heading and the date, saying in short prose:
+
+- which repositories the work is likely to change, as far as the ticket and the repos tell, and which of them are not known yet. A repository the ticket only links as reference material is not one the work changes;
+- whether a cluster-affecting change is expected: whether what runs in a cluster, or what Terraform or GitOps manages for one, changes. Say "expected", "probable" or "none expected", with the reason;
+- anything that has to be settled first and decides either answer.
+
+Base it on the ticket and the repos at `origin/main`, and say what was not checked. Do not frame it around a branch, and write it as text, not as labels or fields. Post it without showing it first, and say that it was posted.
+
+## 6. Mark the ticket as shaped
 
 When every part of the shape is present, either because it already was or because step 4 fixed it, and nothing is left open, the ticket gets one comment so that later readers, such as the `coordinate` skill, can tell it is shaped without re-reading it:
 
@@ -97,6 +109,6 @@ Shaped by <owner> shape-ticket
 
 Before posting, look for an earlier comment that starts with "Shaped by". If one exists, do not post another, even when the description has changed since: a marker that has gone stale is left alone, and the next time the ticket is shaped is when it matters. A ticket with parts still open gets no marker.
 
-## 6. Stop
+## 7. Stop
 
-Report which parts were present, which were fixed, whether the marker was posted, and which are still open, with the open questions. Do not start the gap analysis or any implementation; those are separate steps.
+Report which parts were present, which were fixed, whether the assessment and the marker were posted, and which are still open, with the open questions. Do not start the gap analysis or any implementation; those are separate steps.
