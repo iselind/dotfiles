@@ -10,6 +10,8 @@ user-invocable: true
 
 The input is the three channels, the output is a small number of CORE tickets in the user's NOW sprint, one per owning repository. Show the plan first and write to Jira only after the user confirms it.
 
+With the argument `plan`, do steps 1 to 4 and show the plan from step 5, then stop: a dry run that writes nothing and does not ask for confirmation. It still reads Slack, the clusters and Jira (the search for existing tickets), so the plan shows which tickets would be created, which would only get a comment, and which would be skipped as duplicates.
+
 ## Gotchas
 
 - **The posts are Alertmanager bot messages.** Each reads `FIRING|RESOLVED (severity) [env] | AlertName`, then one `*Summary:*` line per container or node. The `[env]` part is `dev`, `md-dev`, `pm-dev` or `pi-dev` in the dev channel, and `core` or nothing in stage and production.
