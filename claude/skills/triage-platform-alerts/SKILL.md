@@ -46,6 +46,8 @@ Anything else, meaning `managed-by` is `gitops` but there is no usable `source-r
 
 ## 3. Merge across tiers
 
+A tier is one or more environments: dev is `dev`, `md-dev`, `pm-dev` and `pi-dev`, and stage and production have one each today but may get more. A tier's value for a row is the highest value among its environments and pods. Do not report the spread inside a tier.
+
 Two alerts are the same issue when they agree on repository, workload, container, resource (CPU or memory) and direction (over or under), and their percentages are within 1 percentage point of each other: 10.0% and 10.1% are the same issue, 5.4% and 15.5% are not.
 
 - Same issue in several tiers: one row, with each tier's value.
@@ -56,7 +58,7 @@ Two alerts are the same issue when they agree on repository, workload, container
 ## 4. Keep the number of tickets small
 
 - **One ticket per repository, never per alert, container or tier.** The rows go in a table in that ticket.
-- **At most 5 open tickets from this skill at any time, counting the ones that already exist.** Count the open tickets that carry the label below, whatever their number of rows. The number of tickets to create is 5 minus that count, and zero when it is already 5 or more. If more repositories qualify, order them critical first, then under before over, then by number of rows, create that many and list the rest in the plan as not created.
+- **At most 5 open tickets from this skill at any time, counting the ones that already exist.** Count the open tickets that carry the label below, whatever their number of rows. The number of tickets to create is 5 minus that count, and zero when it is already 5 or more. If more repositories qualify, order them critical first, then under before over, then by number of rows, then alphabetically by repository name, create that many and list the rest in the plan as not created.
 - **No duplicate for an alert that already has a ticket.** Find the open ticket for the repository by label. The labels are this skill's own mechanism for finding its tickets again, not something the CORE project already uses: every ticket this skill creates carries `platform-alerts` and `alerts-repo-<repository name without the organisation>`. Search for open tickets with both labels in any sprint. If one exists, create nothing: add a comment with only the rows that are new or have moved outside the tolerance, and when there are none, post nothing and say so in the report. An existing ticket outside NOW is reported, not moved.
 - A ticket that is finished does not suppress a new one: the alert still firing means the fix did not hold. Create a new ticket and link it to the old one with `Relates to`. Finished means Done, Closed, Resolved or Complete by status name: `Resolved` sits in the status category In Progress, so a `statusCategory != Done` filter counts it as open.
 - **Tickets made by hand are not found by the label.** Also search the open CORE tickets for the repository and the words of the alert, and list what turns up in the plan as related, so the user decides. Do not link or comment on them.
