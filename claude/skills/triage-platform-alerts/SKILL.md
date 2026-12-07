@@ -22,7 +22,7 @@ With the argument `plan`, do steps 1 to 4 and show the plan from step 5, then st
 - **Pod names carry a rollout hash, and dev has preview deployments** (`-pr-NNN-` in the name). Strip the hash to get the workload. A preview deployment is its own workload and is never merged with the main one.
 - **A RESOLVED message lists only some of the containers.** A container's state is its latest mention in its channel and alert name, not the latest message as a whole.
 - **Percentages are of the limit, over a window that depends on the alert** (the text says which). Compare only values from the same alert name.
-- **`kubectl` is read-only here.** Only `get` and `describe`. The tier-to-context mapping is `dev`, `md-dev`, `pm-dev` and `pi-dev` to the contexts of the same name, stage to `stage`, and production to `production`. A context that is refused is reported and skipped, never worked around.
+- **`kubectl` is read-only here, and only against the dev tier.** Only `get` and `describe`, in the contexts `dev`, `md-dev`, `pm-dev` and `pi-dev`, the contexts of the same name as the `[env]` labels. Never query the `stage` or `production` contexts. A context that is refused is reported and skipped, never worked around.
 
 ## 1. Collect
 
@@ -38,7 +38,7 @@ Read each channel back far enough to see the latest mention of every alert still
 
 Follow the pod up through whatever owns it until something carries a `source-repo` annotation; that is the repository. The path varies, since not everything is a Helm chart, so do not assume one. Most objects on the way carry no annotation: it is mostly on the pod itself or on the Flux object that deployed the workload, which the workload's `helm.toolkit.fluxcd.io/*` or `kustomize.toolkit.fluxcd.io/*` labels point to. Resolve all pods of a cluster in one pass (a script over `kubectl get ... -o json`) instead of one call per alert.
 
-Resolve in the cluster the alert came from. A workload that only exists in a cluster you cannot read is reported as unchecked, and gets the fallback below only as a stated assumption.
+Resolve every workload against the dev tier's clusters, whichever tier the alert came from: what a repository deploys in stage and production is reflected in dev. A workload found in none of the dev clusters, which happens for a few that exist only in stage or production, is reported as not found in dev and gets the fallback below as a stated assumption.
 
 If nothing on the way up has `source-repo` and `app.kubernetes.io/managed-by`, read on the object where the walk stops, is not `gitops`, the repository is `corero-eng/core-platform`.
 
