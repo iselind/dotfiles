@@ -15,7 +15,10 @@ With the argument `plan`, do steps 1 to 4 and show the plan from step 5, then st
 ## Gotchas
 
 - **The posts are Alertmanager bot messages.** Each reads `FIRING|RESOLVED (severity) [env] | AlertName`, then one `*Summary:*` line per container or node. The `[env]` part is `dev`, `md-dev`, `pm-dev` or `pi-dev` in the dev channel, and `core` or nothing in stage and production.
-- **`slack_read_channel` truncates long messages with `...`.** Read the full text through the thread or a search before counting anything. If a message stays truncated, say which one and do not reconstruct the missing lines.
+- **`slack_read_channel` and `slack_read_thread` cut a long message after about six `*Summary:*` lines, ending in `...`.** Use `slack_search_public_and_private` with `in:#<channel>` instead: it returns far more of each message, but still cuts the largest ones, ending in `…` (the alphabetically last containers are the ones lost). Say which messages are cut and never reconstruct the missing lines.
+- **Search results carry `Context before:` and `Context after:` blocks** holding neighbouring messages, which are other alerts. Drop everything from those markers on, or their lines get credited to the wrong alert. Pass `include_context: false` where the tool allows it.
+- **`after:YYYY-MM-DD` in a search excludes that day.** For everything since the 7th, use `after:` the 6th.
+- **Search for both `FIRING` and `RESOLVED`.** Throttling alerts flap, firing and resolving every 5 to 20 minutes for hours; reading only the firing ones reports a resolved alert as open. An alert that flaps is reported as recurring, with how long it has been doing so.
 - **Pod names carry a rollout hash, and dev has preview deployments** (`-pr-NNN-` in the name). Strip the hash to get the workload. A preview deployment is its own workload and is never merged with the main one.
 - **A RESOLVED message lists only some of the containers.** A container's state is its latest mention in its channel and alert name, not the latest message as a whole.
 - **Percentages are of the limit, over a window that depends on the alert** (the text says which). Compare only values from the same alert name.
@@ -33,9 +36,11 @@ Read each channel back far enough to see the latest mention of every alert still
 
 ## 2. Find the repository
 
-Follow the pod up through whatever owns it until something carries a `source-repo` annotation; that is the repository. The path varies, since not everything is a Helm chart, so do not assume one. For a pod that no longer exists, start from its workload in the cluster the alert came from.
+Follow the pod up through whatever owns it until something carries a `source-repo` annotation; that is the repository. The path varies, since not everything is a Helm chart, so do not assume one. Most objects on the way carry no annotation: it is mostly on the pod itself or on the Flux object that deployed the workload, which the workload's `helm.toolkit.fluxcd.io/*` or `kustomize.toolkit.fluxcd.io/*` labels point to. Resolve all pods of a cluster in one pass (a script over `kubectl get ... -o json`) instead of one call per alert.
 
-If nothing on the way up has `source-repo` and `app.kubernetes.io/managed-by` is not `gitops`, the repository is `corero-eng/core-platform`.
+Resolve in the cluster the alert came from. A workload that only exists in a cluster you cannot read is reported as unchecked, and gets the fallback below only as a stated assumption.
+
+If nothing on the way up has `source-repo` and `app.kubernetes.io/managed-by`, read on the object where the walk stops, is not `gitops`, the repository is `corero-eng/core-platform`.
 
 Anything else, meaning `managed-by` is `gitops` but there is no usable `source-repo` (absent or `unknown`), goes in an **unresolved** group. That group should never exist: its presence is the finding, so it gets its own ticket that says the annotation or the ownership chain is broken and names the workloads.
 
@@ -53,7 +58,9 @@ Two alerts are the same issue when they agree on repository, workload, container
 - **One ticket per repository, never per alert, container or tier.** The rows go in a table in that ticket.
 - **At most 10 new tickets per run.** If more repositories qualify, order them critical first, then under before over, create the first 10 and list the rest in the plan as not created.
 - **No duplicate for an alert that already has a ticket.** Find the open ticket for the repository by label: every ticket this skill creates carries `platform-alerts` and `alerts-repo-<repository name without the organisation>`. Search for open tickets with both labels in any sprint. If one exists, create nothing: add a comment with only the rows that are new or have moved outside the tolerance, and when there are none, post nothing and say so in the report. An existing ticket outside NOW is reported, not moved.
-- A ticket that is Done does not suppress a new one: the alert still firing means the fix did not hold. Create a new ticket and link it to the old one with `Relates to`.
+- A ticket that is finished does not suppress a new one: the alert still firing means the fix did not hold. Create a new ticket and link it to the old one with `Relates to`. Finished means Done, Closed, Resolved or Complete by status name: `Resolved` sits in the status category In Progress, so a `statusCategory != Done` filter counts it as open.
+- **Tickets made by hand are not found by the label.** Also search the open CORE tickets for the repository and the words of the alert, and list what turns up in the plan as related, so the user decides. Do not link or comment on them.
+- **Preview deployments (`-pr-NNN-`) are transient.** Leave them out of the tickets and list how many were left out per repository, since they vanish when the pull request merges.
 
 ## 5. Plan, confirm, create
 
