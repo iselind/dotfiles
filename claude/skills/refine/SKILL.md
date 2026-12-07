@@ -61,7 +61,7 @@ Then continue with step 6 and step 7.
 
 **4.2 Reshape.** Update the summary and description so they describe what remains, not what was originally asked. If the ticket covers several goals, consider splitting it, or cloning it and linking the clones, but only when the parts can land independently. Otherwise keep it as one ticket.
 
-The description must also hold the ticket's shape: the why, the what, the fence and the sources. The shape, how to verify it and how to fix it are defined in `~/.claude/skills/shape-ticket/SKILL.md`; follow its steps 2 to 4 for the reshaped ticket, using the gap analysis from 4.1 as input. Later work, including the `review` skill, tests the branch against the why. A ticket already in that shape is left as it is.
+The description must also hold the ticket's shape: the why, the what, the fence and the sources. The shape, how to verify it and how to fix it are defined in `~/.claude/skills/shape-ticket/SKILL.md`; follow its steps 2 to 5 for the reshaped ticket, marker included, using the gap analysis from 4.1 as input. Later work, including the `review` skill, tests the branch against the why. A ticket already in that shape is left as it is.
 
 **4.3 Place.** Choose an existing epic that fits, or propose a new one. Every work ticket ends up under an epic, so "unassigned" is a `parent is EMPTY` query. Epics may be small. A one-story epic is fine.
 

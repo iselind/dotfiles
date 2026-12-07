@@ -85,6 +85,18 @@ Show the proposed description change and wait for approval before each Jira writ
 
 Intent belongs in the ticket and not in a `docs/plans/*.md` file. If a plan file already holds the why, what or fence for this ticket, say so, and offer to move it into the ticket.
 
-## 5. Stop
+## 5. Mark the ticket as shaped
 
-Report which parts were present, which were fixed, and which are still open, with the open questions. Do not start the gap analysis or any implementation; those are separate steps.
+When every part of the shape is present, either because it already was or because step 4 fixed it, and nothing is left open, the ticket gets one comment so that later readers, such as the `coordinate` skill, can tell it is shaped without re-reading it:
+
+```
+Shaped by <owner> shape-ticket
+```
+
+`<owner>` is the display name of the user running the skill (from `atlassianUserInfo`). Nothing else goes in the comment: Jira records who wrote it and when, there is no label, and no commit or repo state is recorded, since the shape is about the ticket and not the repos. Show the comment and wait for approval before posting it, like every Jira write.
+
+Before posting, look for an earlier comment that starts with "Shaped by". If one exists, do not post another, even when the description has changed since: a marker that has gone stale is left alone, and the next time the ticket is shaped is when it matters. A ticket with parts still open gets no marker.
+
+## 6. Stop
+
+Report which parts were present, which were fixed, whether the marker was posted, and which are still open, with the open questions. Do not start the gap analysis or any implementation; those are separate steps.
