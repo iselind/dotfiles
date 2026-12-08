@@ -64,6 +64,8 @@ It cannot ask anything while it runs and ends with a phase report. When its stat
 
 ## 8. Prepare the pull request
 
-Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's docs, reviews the branch and reports it ready. Creating the pull request, and pushing to a branch that already has one, still need the user's approval, and the push and the creation are separate commands.
+Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's docs, reviews the branch and reports it ready. Push the working branch to origin.
+
+Creating the pull request, and pushing to a branch that already has one, still need the user's approval.
 
 When the branch is merged and deployed, running this skill again starts the next one from the updated ticket.
