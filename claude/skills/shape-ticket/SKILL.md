@@ -57,8 +57,9 @@ Four checks cut across the table:
 - **How as conventions.** A how in the ticket (a named file, a chosen mechanism, a step list) is one way of meeting the what. Keep it as a convention only if every valid solution must follow it. Otherwise it is an example, and is marked as one.
 - **Done when is not Must have.** Must have is what the result requires. Done when is how to tell that all of it is there. Do not invent a measure: when none exists, write "judged by the user" (or whoever decides) and mark it as such.
 - **Facts and assumptions.** A statement that is known to be true is a fact. One that is not may be an artificial or unwarranted constraint. Assumptions are marked as assumptions in the ticket.
+- **Marked assumptions are re-checked.** Each time, check every statement the ticket marks as an assumption against the repos at `origin/main` and their docs, since a guess written in an earlier run would otherwise stay unquestioned. When the sources now settle it, replace it with the fact and name the source. When they contradict it, correct it. When they still do not settle it, leave it marked. Say in the report which assumptions were settled, corrected or left.
 
-If every part is present and the Why is not a means, report that and stop. Do not rewrite a ticket that is already in shape.
+If every part is present, the Why is not a means and no marked assumption was settled or contradicted, report that and stop. Do not rewrite a ticket that is already in shape.
 
 ## 3. Peel the why
 
