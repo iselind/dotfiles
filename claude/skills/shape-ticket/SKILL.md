@@ -14,6 +14,21 @@ The shape is about the ticket as it stands, not about the repos at a commit. The
 
 ---
 
+## When to ask
+
+Both this skill and `task-master` ask the user as little as possible. Before asking anything, look in the repos' docs at `origin/main` (README, `CONVENTIONS.md`, ADRs, `docs/`, and the repo's `CLAUDE.md`) for guidance on the question. When they answer it, follow them and name the document in the ticket as a source; when they bear on it without settling it, let them pick the most plausible answer. Only then apply the test.
+
+A question is scope-changing, and so worth asking, when the plausible answers differ in at least one of these:
+
+- which repositories the work changes;
+- whether anything running in a cluster, or managed for one by Terraform or GitOps, changes;
+- which items "Done when" would list, or the method one of them uses;
+- whether something that others may depend on is removed or changed.
+
+If the answers differ in none of them, pick the most plausible, mark it as an assumption in the ticket, and go on. If they differ in one, ask a single question, with the options, once the docs have been checked.
+
+---
+
 ## 1. Read the ticket
 
 Use the ticket key from the argument or the conversation. Read the ticket in full, including comments, and the epic if one is attached. Tickets were often written before this shape existed, so the shape may be present under other words, or spread over comments.
@@ -51,20 +66,20 @@ Only when the Why is vague, missing or a means. Skip it otherwise. It only reads
 
 1. Start from the stated why, or from the what if there is no why.
 2. Ask "what is that for?". Answer it from the sources first: the ticket's comments, the epic and its goal, linked documents, ADRs in the repos. Record each rung with its source.
-3. When the sources run out, do not ask. Take the most plausible answer, mark the rung as an assumption, and go on. Ask only when different answers would change the scope and nothing else can settle it.
+3. When the sources run out, do not ask. Take the most plausible answer, mark the rung as an assumption, and go on. Ask only when the test in "When to ask" says so.
 4. Stop at the first of these, and say which one it was:
    - the answer is the user's own call, or outside this ticket's authority (record it as an assumption);
    - the answer is a fact that needs no justification;
    - the answer repeats an earlier rung;
    - five rungs. Five is a guide, not a quota.
 5. Classify each rung as a fact (it has a source) or an assumption (it rests on someone's word or on inference), and mark assumptions as assumptions.
-6. Check the What against the deepest rung that is inside the ticket's fence. Give each structurally different What that would serve the same why in one line, without evaluating them. If the What looks wrong, too big or too small for the why, say so in the ticket as a finding, and do not change the scope silently. If a deeper why appears than the one the ticket states, keep the stated level, note the deeper one as a finding, and ask only when serving one level instead of the other would change the scope.
+6. Check the What against the deepest rung that is inside the ticket's fence. Give each structurally different What that would serve the same why in one line, without evaluating them. If the What looks wrong, too big or too small for the why, say so in the ticket as a finding, and do not change the scope silently. If a deeper why appears than the one the ticket states, keep the stated level, note the deeper one as a finding, and ask only when the test in "When to ask" says so.
 
 What goes into the ticket's Why is the rungs that tell a valid solution from one that defeats the purpose, usually the nearest purpose and the one above it, with assumptions marked. The rest of the chain stays in the session.
 
 ## 4. Fix
 
-Draft only the parts that are vague, missing or a means, from the ticket, its comments, the repos and the result of step 3. Do not invent requirements. Where the ticket and repos cannot answer, write the most plausible content and mark it as an assumption. Ask, one question at a time, only when a part cannot be drafted without a guess that would change the scope.
+Draft only the parts that are vague, missing or a means, from the ticket, its comments, the repos and the result of step 3. Do not invent requirements. Where the ticket and repos cannot answer, write the most plausible content and mark it as an assumption. Ask, one question at a time, only when a part cannot be drafted without a guess that the test in "When to ask" calls scope-changing.
 
 Write the result into the description under these headings, and keep any text that already holds a part:
 

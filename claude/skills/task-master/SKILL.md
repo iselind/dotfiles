@@ -26,13 +26,13 @@ Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`
 
 Verify the ticket against its shape, and fix what is missing, as `~/.claude/skills/shape-ticket/SKILL.md` describes in steps 2 to 4, and post the assessment and the marker as its steps 5 and 6 describe, the marker once nothing is open. A ticket already in shape is left as it is, but still gets whichever of the two it lacks. Convert any how in the ticket into conventions, and mark assumptions as assumptions.
 
-Answer what the repos can answer before asking the user. Ask only where an assumption still needs resolving, or where the answer cannot be found in the repos and different answers would change the scope.
+Answer what the repos can answer before asking the user, their docs (README, `CONVENTIONS.md`, ADRs, `docs/`) included. Ask only as the "When to ask" section of `~/.claude/skills/shape-ticket/SKILL.md` allows.
 
 ## 3. State the understanding
 
 State, briefly: the why, the what, the fence, the assumptions still standing, and the open questions. This is the check that the task is understood before anything is built; it is not a gate on the user. Do not wait for a reply. Carry on, and put the statement into the ticket comment of step 5 so a correction can be made there.
 
-Stop and ask only when an assumption still standing would change the scope and neither the ticket nor the repos can settle it, or when the next step falls outside the fence. Edits and branches still come only after steps 4 and 5, which are read-only.
+Stop and ask only when an assumption still standing passes the test in the "When to ask" section of `~/.claude/skills/shape-ticket/SKILL.md` and neither the ticket nor the repos' docs can settle it, or when the next step falls outside the fence. A repo's documented guidance, such as where its PR boundary falls, is followed and cited, not asked about. Edits and branches still come only after steps 4 and 5, which are read-only.
 
 ## 4. Find the gap
 
