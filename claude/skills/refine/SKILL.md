@@ -57,7 +57,7 @@ Work through these in order (an obsolete or done verdict takes the shorter path 
 4. Ask before deleting a remote branch, and delete it only on approval.
 5. Ask before closing the ticket. Closing needs a required Development Resolution field (`customfield_10047`). `jira_get_field_options` returns no values for it, so read the values used on other closed CORE tickets (e.g. `Do Not Fix` for superseded work, not `Done/Fixed`) and propose one. The user may close the ticket themselves.
 
-Then continue with step 6 and step 7.
+Then continue with step 6.
 
 **4.2 Reshape.** Update the summary and description so they describe what remains, not what was originally asked. If the ticket covers several goals, consider splitting it, or cloning it and linking the clones, but only when the parts can land independently. Otherwise keep it as one ticket.
 
