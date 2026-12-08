@@ -20,7 +20,7 @@ Use the ticket key from the argument, the conversation, or the branch name (`{fe
 
 Name the repos the ticket concerns, from its text and the Jira development info, and ask if the choice is unclear. For each, `git fetch origin`, then read at `origin/main` (`git show origin/main:<path>`, `git log origin/main -- <paths>`), never the working tree. Look at the open PRs and ongoing workflows that touch the same paths: part of the ticket may already be on its way in.
 
-Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`. If the session is not in one, say so before going further and ask whether to create them; `worktree add <ticket> <repo>` creates one, detached at the default branch.
+Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`. If the session is not in one, create them without asking: `worktree add <ticket> <repo>` creates one, detached at the default branch.
 
 ## 2. Shape the ticket
 

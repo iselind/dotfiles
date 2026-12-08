@@ -47,24 +47,24 @@ If every part is present and the Why is not a means, report that and stop. Do no
 
 ## 3. Peel the why
 
-Only when the Why is vague, missing or a means. Skip it otherwise. Reading and asking are all it does; nothing is written until step 4.
+Only when the Why is vague, missing or a means. Skip it otherwise. It only reads; nothing is written until step 4.
 
 1. Start from the stated why, or from the what if there is no why.
 2. Ask "what is that for?". Answer it from the sources first: the ticket's comments, the epic and its goal, linked documents, ADRs in the repos. Record each rung with its source.
-3. When the sources run out, ask the user, one question at a time.
+3. When the sources run out, do not ask. Take the most plausible answer, mark the rung as an assumption, and go on. Ask only when different answers would change the scope and nothing else can settle it.
 4. Stop at the first of these, and say which one it was:
-   - the answer is the user's own call, or outside this ticket's authority;
+   - the answer is the user's own call, or outside this ticket's authority (record it as an assumption);
    - the answer is a fact that needs no justification;
    - the answer repeats an earlier rung;
    - five rungs. Five is a guide, not a quota.
 5. Classify each rung as a fact (it has a source) or an assumption (it rests on someone's word or on inference), and mark assumptions as assumptions.
-6. Check the What against the deepest rung that is inside the ticket's fence. Give each structurally different What that would serve the same why in one line, without evaluating them. If the What looks wrong, too big or too small for the why, put that to the user. Never change the scope silently. If a deeper why appears than the one the ticket states, ask which level the ticket should serve before going on.
+6. Check the What against the deepest rung that is inside the ticket's fence. Give each structurally different What that would serve the same why in one line, without evaluating them. If the What looks wrong, too big or too small for the why, say so in the ticket as a finding, and do not change the scope silently. If a deeper why appears than the one the ticket states, keep the stated level, note the deeper one as a finding, and ask only when serving one level instead of the other would change the scope.
 
 What goes into the ticket's Why is the rungs that tell a valid solution from one that defeats the purpose, usually the nearest purpose and the one above it, with assumptions marked. The rest of the chain stays in the session.
 
 ## 4. Fix
 
-Draft only the parts that are vague, missing or a means, from the ticket, its comments, the repos and the result of step 3. Do not invent requirements. Ask one question at a time for what the ticket and repos cannot answer, and when a part cannot be drafted without guessing.
+Draft only the parts that are vague, missing or a means, from the ticket, its comments, the repos and the result of step 3. Do not invent requirements. Where the ticket and repos cannot answer, write the most plausible content and mark it as an assumption. Ask, one question at a time, only when a part cannot be drafted without a guess that would change the scope.
 
 Write the result into the description under these headings, and keep any text that already holds a part:
 
