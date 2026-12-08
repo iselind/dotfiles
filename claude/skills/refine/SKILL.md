@@ -45,7 +45,7 @@ Do not use the Jira `updated` field. Our own writes change it.
 
 ## 4. Refinement steps
 
-Work through these in order (an obsolete or done verdict takes the shorter path after 4.1). Jira descriptions and comments are Markdown, not wiki markup, and ADR-style names go in backticks; read the Jira quirks memory before the first write. Before each Jira write that changes a description, a link or an epic, show the proposed change and wait for approval. A comment is posted without showing it first, and what was posted is reported afterwards. Ask one question at a time.
+Work through these in order (an obsolete or done verdict takes the shorter path after 4.1). Jira descriptions and comments are Markdown, not wiki markup, and ADR-style names go in backticks; read the Jira quirks memory before the first write. A change to a description, a link or a comment, and placing the ticket under an existing epic, is written without showing it first, and what was written is reported afterwards. Creating a new epic is shown first, and waits for approval. Ask one question at a time, and only where the test in the "When to ask" section of `~/.claude/skills/shape-ticket/SKILL.md` says so.
 
 **4.1 Gap analysis.** Compare what the ticket asks for with what the repos contain. Give one verdict: done, partly done, obsolete, or open. Back it with evidence: file paths, commit SHAs, and the relevant lines. Derive the paths you examine from the analysis itself, not from ticket text. Tickets often name files that have since moved or been removed.
 
@@ -61,7 +61,7 @@ Then continue with step 6 and step 7.
 
 **4.2 Reshape.** Update the summary and description so they describe what remains, not what was originally asked. If the ticket covers several goals, consider splitting it, or cloning it and linking the clones, but only when the parts can land independently. Otherwise keep it as one ticket.
 
-The description must also hold the ticket's shape: the why, the what, the fence and the sources. The shape, how to verify it and how to fix it are defined in `~/.claude/skills/shape-ticket/SKILL.md`; follow its steps 2 to 6 for the reshaped ticket, assessment and marker included, using the gap analysis from 4.1 as input. Later work, including the `review` skill, tests the branch against the why. A ticket already in that shape is left as it is.
+Giving the ticket its shape (the why, the what, the fence and the sources) is not part of this skill: `task-master` does it when work on the ticket starts.
 
 **4.3 Place.** Choose an existing epic that fits, or propose a new one. Every work ticket ends up under an epic, so "unassigned" is a `parent is EMPTY` query. Epics may be small. A one-story epic is fine.
 

@@ -99,9 +99,9 @@ idea are in [triggering.md](triggering.md).
 | Skill | Step of the way of working |
 |---|---|
 | `shape-ticket` | Understand: verifies and fixes the why (peeling it when it is a means), what, done-when, fence and sources in a ticket |
-| `task-master` | Understand, confirm, iterate: builds context, confirms the understanding, finds the gap, scopes the branch, implements it in the `implement-branch` agent, then runs `prepare-pr` |
+| `task-master` | Understand, iterate: builds context, states the understanding in the ticket without waiting, finds the gap, scopes the branch, implements it in the `implement-branch` agent, then runs `prepare-pr` |
 | `triage-platform-alerts` | Intake: turns the resource alerts in the three core-platform Slack channels into a few CORE tickets in the NOW sprint, grouped by repository |
-| `refine` | Understand, ahead of time: gap analysis, reshape through `shape-ticket`, place under an epic |
+| `refine` | Understand, ahead of time: gap analysis, reshape to what remains, place under an epic |
 | `prepare-pr` | Consolidate: runs the `consolidate-docs` agent on the branch's transcripts, runs `review`, then deletes the transcripts, before a PR is created |
 | `consolidate-docs` | Consolidate: promotes what the branch's session transcripts taught into repo docs, then deletes them |
 | `extract-adr` | Consolidate: records a decision a new team member would benefit from reading |

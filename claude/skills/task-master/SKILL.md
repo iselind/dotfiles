@@ -24,7 +24,7 @@ Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`
 
 ## 2. Shape the ticket
 
-Verify the ticket against its shape, and fix what is missing, as `~/.claude/skills/shape-ticket/SKILL.md` describes in steps 2 to 4, and post the assessment and the marker as its steps 5 and 6 describe, the marker once nothing is open. A ticket already in shape is left as it is, but still gets whichever of the two it lacks. Convert any how in the ticket into conventions, and mark assumptions as assumptions.
+Verify the ticket against its shape, and fix what is missing, as `~/.claude/skills/shape-ticket/SKILL.md` describes in steps 2 to 4. A ticket already in shape is left as it is. Convert any how in the ticket into conventions, and mark assumptions as assumptions.
 
 Answer what the repos can answer before asking the user, their docs (README, `CONVENTIONS.md`, ADRs, `docs/`) included. Ask only as the "When to ask" section of `~/.claude/skills/shape-ticket/SKILL.md` allows.
 
