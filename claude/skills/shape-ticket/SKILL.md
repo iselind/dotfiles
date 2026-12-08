@@ -81,7 +81,7 @@ Write the result into the description under these headings, and keep any text th
 ## Sources
 ```
 
-Show the proposed description change and wait for approval before each write to the description. A comment is posted without showing it first, and what was posted is reported afterwards. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
+Write the description change without showing it first, and report afterwards what was written. A comment is posted the same way. The ticket stays editable, so a correction is made there. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
 
 Intent belongs in the ticket and not in a `docs/plans/*.md` file. If a plan file already holds the why, what or fence for this ticket, say so, and offer to move it into the ticket.
 

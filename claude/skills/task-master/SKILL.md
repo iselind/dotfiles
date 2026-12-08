@@ -1,14 +1,14 @@
 ---
 name: task-master
 description: >
-  Use when starting or continuing work on a Jira ticket: understanding the task, confirming that understanding, and finding how much of the remaining gap can be done on the next branch before it reaches a PR boundary, implementing it, and preparing the pull request.
+  Use when starting or continuing work on a Jira ticket: understanding the task, stating that understanding, and finding how much of the remaining gap can be done on the next branch before it reaches a PR boundary, implementing it, and preparing the pull request.
 argument-hint: "[CORE-NNN]"
 user-invocable: true
 ---
 
 # Work a ticket, one branch at a time
 
-Nothing is built until the user has confirmed the understanding of the task. The ticket holds the why, the what and the fence, so each branch starts by finding the gap between the ticket and the repos as they are now, and ends at a PR boundary. `refine` may or may not have touched the ticket; this skill does not assume it did.
+Nothing is built until the understanding of the task has been stated and checked against the ticket and the repos. The skill does not wait for the user: the understanding is put on record in the ticket, where the user can correct it, and the skill runs on. The ticket holds the why, the what and the fence, so each branch starts by finding the gap between the ticket and the repos as they are now, and ends at a PR boundary. `refine` may or may not have touched the ticket; this skill does not assume it did.
 
 State lives in three places. The ticket holds durable intent and progress across branches. The session transcripts hold the corrections and clarifications until consolidation. The repo's docs hold what survives, in the PR. Do not write the understanding or the gap to a file.
 
@@ -28,11 +28,11 @@ Verify the ticket against its shape, and fix what is missing, as `~/.claude/skil
 
 Answer what the repos can answer before asking the user. Ask only where an assumption still needs resolving, or where the answer cannot be found in the repos and different answers would change the scope.
 
-## 3. Confirm the understanding
+## 3. State the understanding
 
-Present, briefly: the why, the what, the fence, the assumptions still standing, and the open questions. Wait for the user to confirm, correct or clarify. If the user does not confirm, rework the understanding and present it again.
+State, briefly: the why, the what, the fence, the assumptions still standing, and the open questions. This is the check that the task is understood before anything is built; it is not a gate on the user. Do not wait for a reply. Carry on, and put the statement into the ticket comment of step 5 so a correction can be made there.
 
-Do not edit files or create branches before this confirmation. Reading is fine.
+Stop and ask only when an assumption still standing would change the scope and neither the ticket nor the repos can settle it, or when the next step falls outside the fence. Edits and branches still come only after steps 4 and 5, which are read-only.
 
 ## 4. Find the gap
 
@@ -48,15 +48,13 @@ When the gap includes removing or changing something that others may depend on, 
 
 Find the PR boundary in each repo: the earliest point where changes have to be deployed before work can continue, or where the implementation is complete. A repo may document where its boundary falls; follow that. The branch covers the gap up to that boundary and no further.
 
-Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that reports facts and findings, such as "X is done" or "while doing Z I found Y": what is true now, what was found, and what each remaining item waits for. Do not frame it around the branch. Leave out facts that will not stay true for long, unless the comment is a dated snapshot and says so. It is posted in step 6.
+Say what the branch will do, what is left for later branches and what they wait for. Draft a comment for the ticket that holds the understanding from step 3 and reports facts and findings, such as "X is done" or "while doing Z I found Y": what is true now, what was found, and what each remaining item waits for. Do not frame it around the branch. Leave out facts that will not stay true for long, unless the comment is a dated snapshot and says so. It is posted in step 6.
 
-Show the proposed change and wait for approval before every change to a ticket's description. A comment is posted without showing it first, and what was posted is reported afterwards. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
+A change to the ticket's description or a comment is written without showing it first, and what was written is reported afterwards. Jira descriptions and comments are Markdown, not wiki markup. Do not put branch names in the ticket; the GitHub integration links them.
 
-## 6. Confirm and give leave
+## 6. Record and go on
 
-Ask the user to confirm the scope of the branch, the repo's worktree it is done in, and that implementation may start. This is the go-ahead. Until it is given, nothing is implemented. Once it is given, the work inside the confirmed scope proceeds without further checkpoints, and the user is asked again only for what falls outside it.
-
-After the go-ahead, post the ticket comment from step 5, and say afterwards what it says.
+Post the ticket comment from step 5, say afterwards what it says, and start implementing. There is no go-ahead to wait for. The work inside the scope stated in step 5 proceeds without checkpoints, and the user is asked only for what falls outside it. Creating the pull request and pushing to a branch that has one stay with the user (step 8).
 
 ## 7. Implement
 
