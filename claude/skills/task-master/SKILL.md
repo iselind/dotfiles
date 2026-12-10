@@ -36,7 +36,7 @@ Stop and ask only when an assumption still standing passes the test in the "When
 
 ## 4. Find the gap
 
-The gap is the difference between today and the goal. The ticket's "Done when" says how to tell it is empty: check each item it lists, and where it says the user judges, ask them. When the gap is empty, the task is done: say so and stop. Do not move the ticket to "Done" (see "Ticket status" below).
+The gap is the difference between today and the goal. The ticket's "Done when" says how to tell it is empty: check each item it lists, and where it says the user judges, ask them. When the gap is empty, the task is done: say so and stop. Do not move the ticket to "Complete" (see "Ticket status" below).
 
 Compare what the ticket asks for with what the repos contain at the fetched `origin/main`, and with the open PRs found in step 1. An earlier analysis comment is stale if `git log <sha>..origin/main -- <paths>` is non-empty for any path it recorded. Do not use the Jira `updated` field, since our own writes change it.
 
@@ -78,4 +78,4 @@ The ticket's status follows the work. It moves to "In Progress" when work starts
 
 - Move it with `getTransitionsForJiraIssue` and `transitionJiraIssue`: look up the transition whose target is the wanted status, and do not guess its id. A ticket already in the wanted status is left as it is. If the workflow offers no such transition from the current status, say so in the report and carry on; do not work around it.
 - Like a Jira comment, a transition needs no approval first: do it and report it.
-- The skill never moves a ticket to "Done". Whether the ticket is done is the user's judgment, since the gap can be empty in the repos while state outside them, such as a deployed result or another team's work, is not. Say when the gap looks empty and leave the status to the user.
+- The skill never moves a ticket to "Complete" (the final status of the CORE workflow). Whether the ticket is done is the user's judgment, since the gap can be empty in the repos while state outside them, such as a deployed result or another team's work, is not. Say when the gap looks empty and leave the status to the user.
