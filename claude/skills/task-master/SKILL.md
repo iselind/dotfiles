@@ -36,7 +36,7 @@ Stop and ask only when an assumption still standing passes the test in the "When
 
 ## 4. Find the gap
 
-The gap is the difference between today and the goal. The ticket's "Done when" says how to tell it is empty: check each item it lists, and where it says the user judges, ask them. When the gap is empty, the task is done: say so and stop.
+The gap is the difference between today and the goal. The ticket's "Done when" says how to tell it is empty: check each item it lists, and where it says the user judges, ask them. When the gap is empty, the task is done: say so and stop. Do not move the ticket to "Done" (see "Ticket status" below).
 
 Compare what the ticket asks for with what the repos contain at the fetched `origin/main`, and with the open PRs found in step 1. An earlier analysis comment is stale if `git log <sha>..origin/main -- <paths>` is non-empty for any path it recorded. Do not use the Jira `updated` field, since our own writes change it.
 
@@ -54,7 +54,7 @@ A change to the ticket's description or a comment is written without showing it 
 
 ## 6. Record and go on
 
-Post the ticket comment from step 5, say afterwards what it says, and start implementing. There is no go-ahead to wait for. The work inside the scope stated in step 5 proceeds without checkpoints, and the user is asked only for what falls outside it. Creating the pull request and pushing to a branch that has one stay with the user (step 8).
+Post the ticket comment from step 5, say afterwards what it says, move the ticket to "In Progress" (see "Ticket status" below), and start implementing. There is no go-ahead to wait for. The work inside the scope stated in step 5 proceeds without checkpoints, and the user is asked only for what falls outside it. Creating the pull request and pushing to a branch that has one stay with the user (step 8).
 
 ## 7. Implement
 
@@ -66,6 +66,16 @@ It cannot ask anything while it runs and ends with a phase report. When its stat
 
 Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's docs, reviews the branch and reports it ready. Push the working branch to origin.
 
-Creating the pull request, and pushing to a branch that already has one, still need the user's approval.
+Creating the pull request, and pushing to a branch that already has one, still need the user's approval. Once the pull request exists, whether the user had it created in this session or it was already open, move the ticket to "In Review" (see "Ticket status" below).
 
 When the branch is merged and deployed, running this skill again starts the next one from the updated ticket.
+
+---
+
+## Ticket status
+
+The ticket's status follows the work. It moves to "In Progress" when work starts on a branch (step 6) and to "In Review" when a pull request for it exists (step 8). A ticket that spans several branches because of PR boundaries moves back and forth between the two, once per branch. That is expected, not a sign of something wrong.
+
+- Move it with `getTransitionsForJiraIssue` and `transitionJiraIssue`: look up the transition whose target is the wanted status, and do not guess its id. A ticket already in the wanted status is left as it is. If the workflow offers no such transition from the current status, say so in the report and carry on; do not work around it.
+- Like a Jira comment, a transition needs no approval first: do it and report it.
+- The skill never moves a ticket to "Done". Whether the ticket is done is the user's judgment, since the gap can be empty in the repos while state outside them, such as a deployed result or another team's work, is not. Say when the gap looks empty and leave the status to the user.
