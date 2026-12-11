@@ -8,6 +8,8 @@ user-invocable: true
 
 # Work a ticket, one branch at a time
 
+This skill starts on a fresh context: `/clear`, then `/task-master <ticket>`. The `guards` plugin blocks the command in a session that already has history, and the skill reads the ticket and the repos itself, so nothing from earlier conversation is needed.
+
 Nothing is built until the understanding of the task has been stated and checked against the ticket and the repos. The skill does not wait for the user: the understanding is put on record in the ticket, where the user can correct it, and the skill runs on. The ticket holds the why, the what and the fence, so each branch starts by finding the gap between the ticket and the repos as they are now, and ends at a PR boundary. `refine` may or may not have touched the ticket; this skill does not assume it did.
 
 State lives in three places. The ticket holds durable intent and progress across branches. The session transcripts hold the corrections and clarifications until consolidation. The repo's docs hold what survives, in the PR. Do not write the understanding or the gap to a file.

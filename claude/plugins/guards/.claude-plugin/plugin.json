@@ -1,0 +1,5 @@
+{
+  "name": "guards",
+  "version": "0.1.0",
+  "description": "Hooks that enforce parts of the way of working that a rule or a skill can only advise."
+}
