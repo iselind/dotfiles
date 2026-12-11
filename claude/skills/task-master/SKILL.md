@@ -68,7 +68,13 @@ Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's
 
 Creating the pull request, and pushing to a branch that already has one, still need the user's approval. Once the pull request exists, whether the user had it created in this session or it was already open, move the ticket to "In Review" (see "Ticket status" below).
 
-When the branch is merged and deployed, running this skill again starts the next one from the updated ticket.
+## 9. After the merge: deploy and verify
+
+A merged pull request deploys in three tiers, one after the other: the dev tier (the environments whose `tier` in `env/*.tfvars` is `dev`, the `*dev` environments), then the stage tier, then the production tier. The stage and production deploys wait for the user's approval. The user says when each tier has deployed; until then do not poll the workflows or check the clusters, and do not start the next branch's work in that repository.
+
+- When the user says a tier is done, run the deployment checks for it, read-only: the checks the ticket's Done-when and the pull request description name, in every environment of that tier. If a cluster login has expired, ask the user to run it (`! aws sso login ...`) instead of working around it. Production needs the `production` AWS profile. Say what was checked, what was not, and anything odd (for example a pod restart), as a message to the user.
+- Do not post to the ticket per tier. Hold what each tier showed in the conversation, and post one comment when all three tiers have been checked: a dated snapshot of what is done, what was found, what was not checked, and what each remaining item waits for (see step 5). Post it without asking first, and report what it says. Leave the ticket's status to the user.
+- When the three tiers are checked, running this skill again starts the next branch from the updated ticket.
 
 ---
 
