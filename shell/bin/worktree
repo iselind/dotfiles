@@ -3,6 +3,7 @@
 #
 #   worktree add <ticket> <repo>
 #   worktree claude <ticket> <repo> [prompt]
+#   worktree task <ticket> <repo>
 #   worktree rm <ticket> <repo>
 #   worktree clean
 #
@@ -17,6 +18,8 @@
 # as its first message. It refuses when a session of that name is running, so
 # running it twice does not start a duplicate.
 #
+# task is a shortcut to `worktree claude <ticket> <repo> '/task-master <ticket>'`.
+#
 # rm removes the worktree and, if it was the ticket's last, the ticket folder.
 # It refuses when the worktree has uncommitted changes or commits that no
 # remote has, or when a session named <ticket>-<repo> is running, since
@@ -30,7 +33,7 @@ CODE_DIR="$HOME/code"
 GITHUB_ORG="corero-eng"
 
 usage() {
-    echo "Usage: worktree add <ticket> <repo> | worktree claude <ticket> <repo> [prompt] | worktree rm <ticket> <repo> | worktree clean" >&2
+    echo "Usage: worktree add <ticket> <repo> | worktree task <ticket> <repo> | worktree claude <ticket> <repo> [prompt] | worktree rm <ticket> <repo> | worktree clean" >&2
     exit 2
 }
 
@@ -147,6 +150,7 @@ shift
 case "$cmd" in
     add) add "$@" ;;
     claude) start_claude "$@" ;;
+    task) start_claude "$1" "$2" "/task-master $1" ;;
     rm) remove "$@" ;;
     clean) clean "$@" ;;
     *) usage ;;
