@@ -42,5 +42,9 @@
       "initializationOptions": {},
       "settings": {}
     }
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://opencode.ai": true,
+    "https://models.dev": true
   }
 }
