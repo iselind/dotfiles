@@ -12,32 +12,24 @@
           "name": "Ornith 9B",
           "limit": {
             "context": 240000,
-            "input": 40960,
-            "output": 8192
           }
         },
         "qwen2.5-coder:7b": {
           "name": "Qwen2.5 Coder 7B",
           "limit": {
             "context": 32768,
-            "input": 8192,
-            "output": 8192
           }
         },
         "openbmb/minicpm5:latest": {
           "name": "minicpm5",
           "limit": {
             "context": 131072,
-            "input": 40960,
-            "output": 8192
           }
         },
         "qwen3.5:9b": {
           "name": "Qwen3.5 9B",
           "limit": {
             "context": 200000,
-            "input": 40960,
-            "output": 8192
           }
         }
       }
