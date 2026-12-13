@@ -7,10 +7,20 @@
   "session": {
     "sidebar": "auto",
     "scrollbar": false,
-    "thinking": "hide"
+    "thinking": "hide",
+    "permissions": "autoaccept"
   },
   "animations": true,
   "tabs": {
-    "indicators": "status"
+    "indicators": "status",
+    "mode": "off",
+    "scope": "cwd"
+  },
+  "terminal": {
+    "copy": "manual"
+  },
+  "theme": {
+    "name": "opencode",
+    "mode": "dark"
   }
 }
