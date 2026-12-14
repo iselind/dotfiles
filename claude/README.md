@@ -1,6 +1,23 @@
 # Claude configuration
 
-The rules, skills and plugins that steer how Claude works for me. `setup.sh`
+## How to install Claude Code
+
+Claude Code is installed separately. The dotfiles repo only manages the
+config files — not the binary itself.
+
+### Install Claude Code
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+### Verify
+
+```bash
+claude --version
+```
+
+## The rules, skills and plugins that steer how Claude works for me. `setup.sh`
 symlinks them into `~/.claude/`, so they are version-controlled and follow me
 between machines. Skills have their own guide: [skills/README.md](skills/README.md).
 
