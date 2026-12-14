@@ -1,0 +1,20 @@
+{
+  "providers": {
+    "ollama": {
+      "modelOverrides": {
+        "ornith:9b": {
+          "contextWindow": 240000
+        },
+        "qwen2.5-coder:7b": {
+          "contextWindow": 32768
+        },
+        "openbmb/minicpm5:latest": {
+          "contextWindow": 131072
+        },
+        "qwen3.5:9b": {
+          "contextWindow": 200000
+        }
+      }
+    }
+  }
+}

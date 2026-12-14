@@ -44,6 +44,11 @@ link_dotfile "${DOT_FILES}/claude/agents" ~/.claude/agents
 mkdir -p ~/.config
 link_dotfile "${DOT_FILES}/opencode" ~/.config/opencode
 
+mkdir -p ~/.pi/agent
+link_dotfile "${DOT_FILES}/pi/settings.json" ~/.pi/agent/settings.json
+link_dotfile "${DOT_FILES}/pi/models.json" ~/.pi/agent/models.json
+link_dotfile "${DOT_FILES}/pi/models-store.json" ~/.pi/agent/models-store.json
+
 # Install shell configuration files by sourcing them from the dotfiles repo.
 # We can't just symlink them because the user might have customizations.
 # Instead, we append a source line to the user's existing config if not already there.

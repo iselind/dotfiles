@@ -1,0 +1,8 @@
+{
+  "packages": [
+    "npm:pi-ollama"
+  ],
+  "lastChangelogVersion": "1.10.0",
+  "defaultProvider": "ollama",
+  "defaultModel": "ornith:9b"
+}
