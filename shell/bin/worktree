@@ -31,6 +31,7 @@ set -euo pipefail
 
 CODE_DIR="$HOME/code"
 GITHUB_ORG="corero-eng"
+FARM_HOST="minerva"
 
 usage() {
     echo "Usage: worktree add <ticket> <repo> | worktree task <ticket> <repo> | worktree claude <ticket> <repo> [prompt] | worktree rm <ticket> <repo> | worktree clean" >&2
@@ -152,6 +153,7 @@ case "$cmd" in
     claude) start_claude "$@" ;;
     task) start_claude "$1" "$2" "/task-master $1" ;;
     rm) remove "$@" ;;
+    farm) ssh "$FARM_HOST" "worktree task $1 $2" ;;
     clean) clean "$@" ;;
     *) usage ;;
 esac
