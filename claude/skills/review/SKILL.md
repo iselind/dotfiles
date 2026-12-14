@@ -28,6 +28,8 @@ Branch commits (vs main): !`git log origin/main..HEAD --oneline`
 
 Changed files: !`git diff origin/main...HEAD --stat`
 
+The three lines above are computed in the session's working directory. If the work is in a git worktree elsewhere (see `~/.claude/rules/worktrees_outside_repos.md`), they show the main checkout's branch and an empty diff: say so, and run the same git commands in the worktree, with `git -C <worktree>`, before relying on them.
+
 ## Your job
 
 Review the branch, find issues, and fix them. Fixes go everywhere: code, comments, tests, documentation, README.md, CLAUDE.md, or CONVENTIONS.md. The skill also maintains a learning loop through conventions: patterns discovered during review may become conventions, and conventions are audited to stay accurate.
