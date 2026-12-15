@@ -4,5 +4,10 @@
   ],
   "lastChangelogVersion": "1.10.0",
   "defaultProvider": "ollama",
-  "defaultModel": "ornith:9b"
+  "defaultModel": "ornith:9b",
+  "hideThinkingBlock": true,
+  "modelThinkingLevels": {
+    "ollama/ornith:9b": "medium",
+    "qwen3.5:9b": "medium"
+  }
 }
