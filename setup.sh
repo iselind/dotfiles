@@ -49,6 +49,7 @@ link_dotfile "${DOT_FILES}/pi/settings.json" ~/.pi/agent/settings.json
 link_dotfile "${DOT_FILES}/pi/models.json" ~/.pi/agent/models.json
 link_dotfile "${DOT_FILES}/pi/models-store.json" ~/.pi/agent/models-store.json
 link_dotfile "${DOT_FILES}/pi/pi-ollama.json" ~/.pi/agent/pi-ollama.json
+link_dotfile "${DOT_FILES}/pi/APPEND_SYSTEM.md"  ~/.pi/agent/APPEND_SYSTEM.md
 
 # Install shell configuration files by sourcing them from the dotfiles repo.
 # We can't just symlink them because the user might have customizations.
