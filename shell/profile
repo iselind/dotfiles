@@ -9,6 +9,16 @@ case "$-" in
         ;;
 esac
 
+# Shared engineering tools (gh, helm, kubeseal, terraform, kubectl) that some
+# hosts provide under /opt/eng. They go last on PATH so tools installed by
+# provisioning/install.sh win, and absent directories are skipped. The glob
+# covers the version in gh's directory name.
+for _eng_dir in /opt/eng/github/gh_*/bin /opt/eng/helm/linux-amd64 \
+    /opt/eng/kubeseal /opt/eng/terraform /opt/eng/kubectl/bin; do
+    [ -d "$_eng_dir" ] && PATH="$PATH:$_eng_dir"
+done
+unset _eng_dir
+
 # Example: add session-wide exports below
 # export PATH="$HOME/.local/bin:$PATH"
 # export LANG=en_US.UTF-8

@@ -79,10 +79,52 @@ export PATH="$BIN:$LOCAL_BIN:$PATH"
 # --------------------------------------------------------------
 # Apt packages (WSL / Debian-based only)
 # --------------------------------------------------------------
-if command -v apt-get >/dev/null 2>&1; then
+if command -v apt-get >/dev/null 2>&1 && sudo -v; then
   echo "==> Installing apt packages"
   sudo apt-get update
   install_from_file "packages/apt.txt" sudo apt install -y
+else
+  # Without apt or without passwordless sudo, install the command-line tools
+  # from apt.txt that publish static binaries into ~/.local/bin instead.
+  echo "==> No apt/sudo available, installing tool binaries into $LOCAL_BIN"
+
+  # Usage: install_release_binary <binary-name> <url>
+  # Downloads a tarball, finds the named binary anywhere inside it and copies
+  # it to $LOCAL_BIN. Skipped when the binary is already on PATH.
+  install_release_binary() {
+    local name="$1" url="$2" tmp
+    if command -v "$name" >/dev/null 2>&1; then
+      echo "    -> $name already installed"
+      return
+    fi
+    echo "    -> $name"
+    tmp="$(mktemp -d)"
+    curl -fsSL -o "$tmp/archive" "$url"
+    tar -xf "$tmp/archive" -C "$tmp"
+    install -m 0755 "$(find "$tmp" -type f -name "$name" | head -n 1)" "$LOCAL_BIN/$name"
+    rm -rf "$tmp"
+  }
+
+  if [ "$(uname -m)" = "x86_64" ]; then
+    RG_VERSION=16.0.0
+    FD_VERSION=10.5.2
+    BAT_VERSION=0.27.0
+    FZF_VERSION=0.76.0
+    SHELLCHECK_VERSION=0.12.0
+
+    install_release_binary rg "https://github.com/BurntSushi/ripgrep/releases/download/${RG_VERSION}/ripgrep-${RG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+    install_release_binary fd "https://github.com/sharkdp/fd/releases/download/v${FD_VERSION}/fd-v${FD_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+    install_release_binary bat "https://github.com/sharkdp/bat/releases/download/v${BAT_VERSION}/bat-v${BAT_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+    install_release_binary fzf "https://github.com/junegunn/fzf/releases/download/v${FZF_VERSION}/fzf-${FZF_VERSION}-linux_amd64.tar.gz"
+    install_release_binary shellcheck "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+  else
+    echo "    (skipping: only x86_64 binaries are wired up, found $(uname -m))"
+  fi
+  # vim and screen have no official static binaries; install them with the
+  # system package manager if they are missing.
+  for tool in vim screen; do
+    command -v "$tool" >/dev/null 2>&1 || echo "    !! $tool not found and cannot be installed without sudo"
+  done
 fi
 
 # --------------------------------------------------------------
