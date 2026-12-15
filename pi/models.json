@@ -8,9 +8,6 @@
         "openbmb/minicpm5:latest": {
           "contextWindow": 131072
         },
-        "gemma4:e4b": {
-          "contextWindow": 131072
-        },
         "gemma4:12b": {
           "contextWindow": 262144
         },
