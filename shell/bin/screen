@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# screen -> tmux shim for hosts that only have tmux.
+#
+# If a real GNU Screen exists elsewhere on PATH it is used unchanged, so this
+# file is safe to have on every host. Otherwise the common invocations are
+# translated to tmux. Anything not translated is refused with a message
+# instead of being guessed at.
+#
+# Covered:
+#   screen                    new session
+#   screen -S name            new session called name
+#   screen -ls | -list        list sessions
+#   screen -r [name]          attach
+#   screen -d -r | -dr [name] attach, detaching it elsewhere first
+#   screen -x [name]          attach, sharing with other clients
+#   screen -R | -RR [name]    attach if it exists, else create
+#   screen -S name -X quit    kill that session
+#   screen -wipe              no-op (tmux has no stale sockets)
+
+set -u
+
+self_dir="$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)"
+
+# Prefer a real screen if there is one.
+IFS=: read -r -a path_dirs <<<"$PATH"
+for dir in "${path_dirs[@]}"; do
+    [ -z "$dir" ] && continue
+    [ "$(cd "$dir" 2>/dev/null && pwd)" = "$self_dir" ] && continue
+    if [ -x "$dir/screen" ]; then
+        exec "$dir/screen" "$@"
+    fi
+done
+
+command -v tmux >/dev/null 2>&1 || {
+    echo "screen: neither screen nor tmux is installed" >&2
+    exit 127
+}
+
+unsupported() {
+    echo "screen (tmux shim): '$*' is not translated. Use tmux directly." >&2
+    exit 2
+}
+
+has_session() { tmux has-session -t "=$1" 2>/dev/null; }
+
+list_sessions() {
+    if ! tmux list-sessions 2>/dev/null; then
+        echo "No Sockets found."
+        exit 1
+    fi
+}
+
+action=new      # new | attach | attach_or_new | list | quit
+detach=""
+name=""
+want_x=""
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -ls|-list)  action=list ;;
+        -wipe)      exit 0 ;;
+        -r)         action=attach; [ $# -gt 1 ] && [[ "$2" != -* ]] && { name="$2"; shift; } ;;
+        -R|-RR)     action=attach_or_new; [ $# -gt 1 ] && [[ "$2" != -* ]] && { name="$2"; shift; } ;;
+        -d)         detach="-d" ;;
+        -dr|-rd)    action=attach; detach="-d"; [ $# -gt 1 ] && [[ "$2" != -* ]] && { name="$2"; shift; } ;;
+        -dR|-dRR)   action=attach_or_new; detach="-d"; [ $# -gt 1 ] && [[ "$2" != -* ]] && { name="$2"; shift; } ;;
+        -x)         action=attach; want_x=1; [ $# -gt 1 ] && [[ "$2" != -* ]] && { name="$2"; shift; } ;;
+        -S)         [ $# -gt 1 ] || unsupported "$@"; name="$2"; shift ;;
+        -X)         [ "${2:-}" = quit ] || unsupported "$@"; action=quit; shift ;;
+        *)          unsupported "$@" ;;
+    esac
+    shift
+done
+
+# -d alone with -r/-R from separate flags (screen -d -r name)
+case "$action" in
+    list)
+        list_sessions
+        ;;
+    quit)
+        [ -n "$name" ] || unsupported "-X quit without -S name"
+        exec tmux kill-session -t "=$name"
+        ;;
+    attach)
+        if [ -z "$name" ]; then
+            exec tmux attach-session ${detach:+$detach}
+        fi
+        exec tmux attach-session ${detach:+$detach} -t "=$name"
+        ;;
+    attach_or_new)
+        if [ -z "$name" ]; then
+            tmux has-session 2>/dev/null \
+                && exec tmux attach-session ${detach:+$detach}
+            exec tmux new-session
+        fi
+        has_session "$name" \
+            && exec tmux attach-session ${detach:+$detach} -t "=$name"
+        exec tmux new-session -s "$name"
+        ;;
+    new)
+        if [ -n "$name" ]; then
+            exec tmux new-session -s "$name"
+        fi
+        exec tmux new-session
+        ;;
+esac
