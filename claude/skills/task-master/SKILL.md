@@ -24,6 +24,20 @@ Name the repos the ticket concerns, from its text and the Jira development info,
 
 Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`. If the session is not in one, create them without asking: `worktree add <ticket> <repo>` creates one, detached at the default branch.
 
+### Related signals
+
+When the ticket concerns something that runs (a workload, a container image, infrastructure), also look for what Aikido and the environments' alerts already say about it. They show concerns the ticket's author may not have seen, and they bear on the why, the what and the fence stated in step 3. Skip this for a ticket that concerns neither, such as documentation or tooling, since unscoped results are only noise. It is read-only, and what it finds is a dated snapshot for the ticket comment of step 5. It does not widen the fence: findings the ticket does not cover go in the comment as findings, and the user decides what to pull in.
+
+Scope both searches by what the ticket touches, taken from the manifests and images the repos show (image names, namespaces, workload names), after the ticket and repos are read.
+
+- **Aikido.** Use the plugin's issue list, in the CORE workspace (`workspace_name`), not the plugin's default one.
+  - A number in an `app.aikido.dev/issues/<id>/detail` link is an issue group id, not an issue id. Match it against `issue_group_id`; looking it up as an issue id returns "not found".
+  - Search every issue type, end-of-life findings included, and not only vulnerabilities (`docker_container`, `open_source`, `iac`, `sast`, `leaked_secret`, `eol`, `cloud`). Filter by `container_name` or `repo_name` where the ticket gives one, and by severity to keep a long list readable.
+  - If the sign-in fails, say so and carry on without it. Do not report the step as done.
+- **Alerts in Mimir.** The ruler writes every alert it evaluates to the `ALERTS` series, so a range query finds alerts that fired and resolved within the window, which a look at what is firing now would miss. Port-forward `monitoring/mimir-gateway` in each of `dev`, `stage` and `production` that the ticket concerns, query with `X-Scope-OrgID: corero-operations`, and look at the last hour: `sum by (alertname,namespace,severity) (count_over_time(ALERTS{alertstate="firing"}[1h]))`, narrowed to the ticket's namespaces and workloads. A rarely firing alert needs a longer window, so state the window used. Production needs the `production` AWS profile; if a cluster cannot be reached, say which and go on. Where an alert is already a ticket, link it, and leave turning alerts into tickets to `triage-platform-alerts`. Stop every port-forward you started.
+
+Report in the comment what was searched (workspace, environments, window) and what was not, besides what was found. The values of any secret that turns up are not copied into the ticket.
+
 ## 2. Shape the ticket
 
 Verify the ticket against its shape, and fix what is missing, as `~/.claude/skills/shape-ticket/SKILL.md` describes in steps 2 to 4. A ticket already in shape is left as it is. Convert any how in the ticket into conventions, and mark assumptions as assumptions.
