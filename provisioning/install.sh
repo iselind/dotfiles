@@ -142,6 +142,15 @@ echo "==> Installing Python tools"
 install_from_file "packages/python.txt" uv tool install --upgrade
 
 # --------------------------------------------------------------
+# AWS CLI
+# --------------------------------------------------------------
+# Install steps: https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+if ! command -v aws >/dev/null 2>&1; then
+  echo "==> Installing AWS CLI"
+  curl -fsSL https://awscli.amazonaws.com/v2/install.sh | bash
+fi
+
+# --------------------------------------------------------------
 # Node via fnm
 # --------------------------------------------------------------
 if ! command -v fnm >/dev/null 2>&1; then
