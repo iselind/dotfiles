@@ -105,8 +105,8 @@ branch's scope. Before a PR is created the `prepare-pr` skill runs
 It reads the transcripts in `~/.claude/projects/<this directory>/` that are newer
 than where the branch left the default branch (all of them on the default
 branch, the active session's too), promotes what deserves it into the repo's
-docs, and `prepare-pr` then deletes those transcripts, except the active
-session's.
+docs, and `prepare-pr` then deletes those transcripts, the active session's
+included.
 
 ## Where a change goes
 
