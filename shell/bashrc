@@ -33,7 +33,13 @@ eval "$(dircolors -b)"
 alias ls='ls -F'
 alias bt_battery="bluetooth_battery 34:75:63:DA:AA:C5"
 
-YARN_PATH=$(yarn global bin)
+# Only ask yarn when it exists. Where it is missing, the distro's
+# command-not-found handler prints an install prompt to stdout, and that text
+# would end up in PATH.
+YARN_PATH=""
+if command -v yarn >/dev/null 2>&1; then
+    YARN_PATH="$(yarn global bin 2>/dev/null)"
+fi
 
 # Environment
 export PYSPARK_PYTHON=python3
@@ -42,7 +48,21 @@ export LESS=dMQifRF
 export LESSCHARSET=utf-8
 export GOPATH="$HOME/go-packages"
 export GOROOT="$HOME/go"
-export PATH=$YARN_PATH:$HOME/.pipinstall/bin:$GOROOT/bin:$GOPATH/bin:/usr/local/go/bin:$HOME/.local/bin:$HOME/code/dotfiles/shell/bin:$PATH
+export PATH=${YARN_PATH:+$YARN_PATH:}$HOME/.pipinstall/bin:$GOROOT/bin:$GOPATH/bin:/usr/local/go/bin:$HOME/.local/bin:$HOME/code/dotfiles/shell/bin:$PATH
+
+# Drop duplicate and empty PATH entries, keeping the first occurrence, so nested
+# shells (tmux, screen, subshells) don't keep growing PATH.
+_dedupe_path() {
+    local out="" dir
+    local IFS=:
+    for dir in $PATH; do
+        [ -z "$dir" ] && continue
+        case ":$out:" in *":$dir:"*) continue ;; esac
+        out="${out:+$out:}$dir"
+    done
+    PATH="$out"
+}
+_dedupe_path
 
 export OLLAMA_API_BASE=http://$ASUS:11434
 export OLLAMA_MODEL='ollama_chat/qwen3.5:9b'
@@ -51,7 +71,9 @@ export OLLAMA_MODEL='ollama_chat/qwen3.5:9b'
 [ -f /var/run/reboot-required ] && echo "System needs to reboot!"
 
 # Kill the bell
-xset -b
+if [ -n "${DISPLAY:-}" ] && command -v xset >/dev/null 2>&1; then
+    xset -b
+fi
 
 # ripgrep->fzf->vim helper
 # For file contents searching

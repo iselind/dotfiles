@@ -1,13 +1,18 @@
 # Session/login-level environment and variables.
 # Put exports and PATH updates here so they apply once per login session.
 # Source interactive shell settings from ~/.bashrc when available.
-case "$-" in
-    *i*)
-        if [ -f "$HOME/.bashrc" ]; then
-            . "$HOME/.bashrc"
-        fi
-        ;;
-esac
+# Bash login shells already get ~/.bashrc from ~/.bash_profile, and this file is
+# sourced from there too, so sourcing it again here would run bashrc twice and
+# duplicate everything it adds to PATH. Only do it for non-bash shells.
+if [ -z "${BASH_VERSION:-}" ]; then
+    case "$-" in
+        *i*)
+            if [ -f "$HOME/.bashrc" ]; then
+                . "$HOME/.bashrc"
+            fi
+            ;;
+    esac
+fi
 
 # Shared engineering tools (gh, helm, kubeseal, terraform, kubectl) that some
 # hosts provide under /opt/eng. They go last on PATH so tools installed by
