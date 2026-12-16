@@ -1,3 +1,6 @@
+# NOTE: tmux.conf is a translation of this file. When you change one,
+# update the other to match (see tmux.conf).
+
 vbell off
 
 altscreen on

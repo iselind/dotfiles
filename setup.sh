@@ -35,6 +35,7 @@ link_dotfile() {
 
 link_dotfile "${DOT_FILES}/vim" ~/.vim
 link_dotfile "${DOT_FILES}/screenrc" ~/.screenrc
+link_dotfile "${DOT_FILES}/tmux.conf" ~/.tmux.conf
 
 mkdir -p ~/.claude
 link_dotfile "${DOT_FILES}/claude/skills" ~/.claude/skills
