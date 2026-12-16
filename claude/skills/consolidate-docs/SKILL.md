@@ -27,7 +27,8 @@ Pick the transcripts to consolidate:
   transcripts belong to earlier work and are ignored.
 - On the default branch, all of them.
 - The active session's transcript, the most recently modified one, is read too: it may hold what the
-  branch most needs. It is still being written, so it is read as far as it goes, and it is never deleted.
+  branch most needs. It is still being written, so it is read as far as it goes. It is consolidated and
+  deleted like the others.
 
 List them with their dates, oldest first. If there are none, say so and stop.
 
@@ -194,9 +195,12 @@ After all durable knowledge has been promoted:
    - Verify every important finding is promoted, dropped with a reason, or handed to the user
 
 2. **Delete the consolidated transcripts**
-   - Delete the files chosen in Phase 1, and only those. Never the active session's, which is the most
-     recently modified one: it is still being written, and the next run reads it again. Do this last,
-     once everything else is committed: a deleted transcript cannot be read again.
+   - Delete the files chosen in Phase 1, and only those, the active session's included. Deleting the
+     file of a running session breaks nothing: the session keeps its context in memory, and its next
+     write creates a new file that holds only what comes after. What the session says after the read
+     is therefore not in the docs yet and is read by the next run from that new file. A session
+     resumed from a deleted transcript lacks the history before it. Do this last, once everything
+     else is committed: a deleted transcript cannot be read again.
 
 3. **Verify promotion succeeded**
    - Run relevant linting and verification

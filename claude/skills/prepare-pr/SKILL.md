@@ -27,12 +27,12 @@ Run the `review` skill on the branch, after consolidation. Its fixes are made in
 
 ## 4. Delete the transcripts
 
-When the status is done, delete the files under "Transcripts read". Never delete the active session's transcript, which is the most recently modified one in the folder and is marked "(active)" in the list. It stays, and the next run reads it again. If the report lists none, delete none.
+When the status is done, delete the files under "Transcripts read", the active session's included. The running session keeps its context in memory and its next write creates a new file with only what comes after, so nothing breaks, but the history before the delete is gone from the record. Do this after the review: what the session learned after the agent read it is not in the docs yet, so promote it and commit first. If the report lists none, delete none.
 
 ## 5. Check
 
 - The promoted docs and the review's fixes are committed.
-- The transcripts that were read are gone, and the active one is still there.
+- The transcripts that were read are gone, the active one included.
 
 Report what was promoted and where, and what the user decided. Say that the branch is ready for a pull request.
 
