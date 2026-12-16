@@ -43,3 +43,20 @@ There are four memory types:
 | `reference` | Pointers to external systems (Linear projects, Grafana boards, Slack channels) |
 
 `MEMORY.md` inside the directory is an index file Claude maintains automatically — it lists all memory files with one-line descriptions and is always loaded into context.
+
+## Screen and tmux
+
+`screenrc` is the primary config. `tmux.conf` is a translation of it for hosts that only have tmux (e.g. heracles), and the two must be kept in sync: when you change one, update the other. `setup.sh` links both into place.
+
+`shell/bin/screen` is a shim that translates the common Screen invocations (list, attach, create, quit) to tmux. If a real `screen` is on `PATH` it runs that instead, so it is safe on every host.
+
+### Screen inside Screen
+
+On WSL2 every terminal starts inside Screen. Starting tmux on heracles from there nests one multiplexer inside the other. Both use the prefix `Ctrl-j`, so the outer one always catches it, and both status bars end up at the bottom. Options:
+
+1. **Different prefix and status position for the inner tmux.** For example `Ctrl-k` and a status bar at the top. Each layer has its own key and bar, with nothing to pass through. Costs two prefixes in muscle memory, and `tmux.conf` stops being a plain translation of `screenrc`, so the sync note would need rewording. Simplest and most predictable.
+2. **Detect the nesting.** tmux checks at server start whether `$TERM` starts with `screen` and only then uses the alternate prefix and top status bar. Plain terminals keep `Ctrl-j`. Automatic, but the setting comes from whichever client started the tmux server, so a server first started from a nested login keeps it when later attached from a plain terminal. Needs a check that `TERM` actually arrives as `screen*` over ssh.
+3. **Don't nest.** Ssh to heracles from a terminal that is not inside Screen, or turn off the local auto-start for those windows. Gives up the outer layer, which is the one that survives a lost connection to heracles itself.
+4. **Pass the prefix through.** Do nothing. `Ctrl-j j` sends a literal `Ctrl-j` to the inner tmux, so a new inner window is `Ctrl-j j c`. Works today, but awkward.
+
+No option is implemented yet.
