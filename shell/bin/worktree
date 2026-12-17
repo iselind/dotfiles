@@ -31,7 +31,7 @@ set -euo pipefail
 
 CODE_DIR="$HOME/code"
 GITHUB_ORG="corero-eng"
-FARM_HOST="minerva"
+FARM_HOST="heracles"
 
 usage() {
     echo "Usage: worktree add <ticket> <repo> | worktree task <ticket> <repo> | worktree claude <ticket> <repo> [prompt] | worktree rm <ticket> <repo> | worktree clean" >&2
