@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# Example usage:
+# ./foreachdev -n ipintel get secret swis-ipintel-plus-generator-github -o yaml \| yq '.data'
+#
+
+for x in dev pm-dev pi-dev md-dev; do
+    echo "# $x"
+    eval "kubectl --context '$x' $*"
+done
