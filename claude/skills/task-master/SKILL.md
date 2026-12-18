@@ -87,7 +87,7 @@ It cannot ask anything while it runs and ends with a phase report. When its stat
 
 Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's docs, reviews the branch and reports it ready. Push the working branch to origin.
 
-Creating the pull request, and pushing to a branch that already has one, still need the user's approval. Once the pull request exists, whether the user had it created in this session or it was already open, move the ticket to "In Review" (see "Ticket status" below).
+Creating the pull request still needs the user's approval. Pushing to the branch does not, whether or not a pull request is open; when one is open, update its description and post reply comments first. Once the pull request exists, whether the user had it created in this session or it was already open, move the ticket to "In Review" (see "Ticket status" below).
 
 ## 9. After the merge: deploy and verify
 

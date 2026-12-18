@@ -6,10 +6,12 @@ The fence is the task's scope, what it must have, what it must avoid, what is go
 
 User, later: "pushing don't require my approval as long as there's no PR active for the branch." A branch with no open PR has no reviewers and no automated review to disturb, so a push there is easy to undo and costs nothing.
 
+User, once CORE-1598 made pull request deploys to one environment queue instead of colliding on the Terraform state lock: "it should no longer matter if there's a PR or not for a branch, it should be safe to push regardless." The reason a push to a branch with an open PR needed approval was mechanical coordination, and the deploy workflow now does that.
+
 User, about Jira comments: "I usually don't need to see the draft before a jira comment is posted. I could still need the draft for changes to the description though." A comment adds to the record and can be edited or deleted, while a description change rewrites what the ticket says.
 
 **How to apply:**
 - Inside the fence, decide, note the decision where the user will find it (the report, the ticket, the commit message), and continue. Do not ask "Ready for the next?".
 - Stop and ask when the next step goes outside the fence, contradicts something already settled, or needs a fact only the user has. Ask the one question that unblocks the work, with the options you see.
-- A skill or agent whose procedure names its own approval step, such as a change to a ticket's description or an `extract-adr` commit, keeps it. A Jira comment needs no approval first: post it and report what it says. Outward-facing or hard-to-reverse actions (pushing to a branch with an open PR, creating a PR, deleting remote state) still need the user's approval; this rule does not widen what is authorised. Pushing a branch that has no open PR does not need approval: check with `gh pr list --head <branch> --state open` and push, and ask first only once a PR is open.
+- A skill or agent whose procedure names its own approval step, such as a change to a ticket's description or an `extract-adr` commit, keeps it. A Jira comment needs no approval first: post it and report what it says. Outward-facing or hard-to-reverse actions (creating a PR, deleting remote state) still need the user's approval; this rule does not widen what is authorised. Pushing a branch does not need approval, whether or not a PR is open. When a PR is open, update its description and post reply comments first (see [[pr_text_before_push]]). Force-pushing and pushing to main/master still need approval.
 - Committing at a stable point still applies (see [[commit_at_stable_points]]).

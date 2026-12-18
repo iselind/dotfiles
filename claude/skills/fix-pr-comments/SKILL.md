@@ -169,10 +169,10 @@ them. Repeat rounds until Phase 6's verdict is "no further rounds needed". Act
 on Phase 6's verdict — do not make your own assessment of whether another round
 is warranted.
 
-Then ask: "All comments addressed — anything else before I push?" Wait for the
-user to confirm before running `git push`. Do not push earlier — premature
-pushes trigger CI and may draw reviewer attention before all intended changes
-are in place.
+Then update the PR description and post the reply comments, and push (see
+`~/.claude/rules/pr_text_before_push.md`). The push needs no approval. Do not push
+before every comment is addressed and the review is clean — premature pushes
+trigger CI and the automated review before all intended changes are in place.
 
 ---
 
