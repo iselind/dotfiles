@@ -29,3 +29,5 @@ CORE has no `Task` issue type. The valid types are Epic, Story, Bug, Sub-task, D
 **Why:** User said, about a draft comment that said what "this branch" contributes: "The 'this branch' framing will get outdated quickly", and later: "I stand by that being the wrong framing. That does not mean we shouldn't update Jira with progress reports." Before keeping a fact in a ticket or a doc, ask how long it stays true and valuable; a suspension status, in the user's words, "is just not long-lived enough".
 
 **How to apply:** Write progress comments as a dated list of facts, findings and what each remaining item waits for. See [[intent_lives_in_the_ticket]] for what a ticket holds.
+
+Closing a CORE ticket ("Complete") requires Fix Version and Fixed in Build #, also when no work was done on it. Set the build number to `0`, always. The fix version is `CORE-YY.RN`, where YY is the two-digit year and N the half of the year: `CORE-26.R2` is the second half of 2026.
