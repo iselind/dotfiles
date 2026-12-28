@@ -7,3 +7,9 @@ Keep the why, the what and the fence of a task in its ticket, not in a `docs/pla
 - Do not create a plan file to hold intent. What the sessions teach goes to the repository's docs through `consolidate-docs`.
 - After a merge, update the ticket description or add a comment that says what the pull request contributed and what remains (see [[branch_never_crosses_the_pr_boundary]]).
 - Whether a ticket can fully replace plan files is still an open question in the doc, so an existing plan file stays until the user decides.
+
+When part of a ticket's work moves to another ticket, such as a sub-task, comment on the original ticket saying what moved, what stays and what is next.
+
+**Why:** After the corelet docs work of CORE-955 moved to a sub-task, the user asked whether CORE-955 showed that, so that a fresh `/task-master` run on it would pick up the next piece of work and not the moved one. It did not say so clearly, and a comment had to be added. A session that starts from the ticket has only what the ticket says.
+
+**How to apply:** Post the comment when creating the other ticket, and name the earlier statements on the original that it replaces.
