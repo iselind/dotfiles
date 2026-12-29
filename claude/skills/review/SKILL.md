@@ -138,6 +138,8 @@ For collision or uniqueness bugs (two items competing for the same key, filename
 
 3. Fix the issue. Read the relevant files first. Make the minimal, focused change. Apply the guidance in `CONVENTIONS.md` throughout. If the defect is a pattern, such as a wording, a reference, a term or a path, search the whole branch for other instances and fix them in the same edit, so the same defect does not come back as a separate finding in the second pass.
 
+   If the fix changes a rule, such as a criterion, a condition or a requirement, search the whole repository for other statements of it, not only the branch. Files the branch never touched can still state the old rule. Search for what the rule is about, not only its old wording, since each place may word it differently.
+
    If the fix writes prose that states what code covers or does, such as a scope, an "every" or "all", or a rule, verify each such claim against the code before writing it. When the prose states a rule, check it against every code path that implements it, so its exceptions are in the text from the start.
 
    If the fix writes a comment or prose that states why code is written a certain way, the reason must come from somewhere other than your own guess. If it is evident from the code or its surroundings, state it. If it is not, look for a record (commit history, a document), then ask the user, who may know it. If nobody knows it, the text states only what the code does, and the missing reason is reported to the user as an open question, so it is not lost and not invented.
