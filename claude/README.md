@@ -44,7 +44,8 @@ short form:
 5. **Consolidate.** Corrections and clarifications from the work are promoted
    into the repo's docs before the PR is created, and the transcripts that
    taught them are deleted.
-6. **Open the PR.**
+6. **Open the PR.** As a draft, without asking where opening it cannot deploy
+   unapproved.
 
 Four stances run through all of it:
 
@@ -66,7 +67,7 @@ Four stances run through all of it:
 | Confirm | step 3 of `task-master`, rules: [separate_why_what_and_how](rules/separate_why_what_and_how.md), [confirm_understanding_before_work](rules/confirm_understanding_before_work.md) | a hook that enforces the gate, if a rule proves too weak |
 | Iterate | `task-master` (finds the gap, scopes the branch, runs the `implement-branch` agent), rules: [branch_never_crosses_the_pr_boundary](rules/branch_never_crosses_the_pr_boundary.md), [intent_lives_in_the_ticket](rules/intent_lives_in_the_ticket.md), [change_support_evidence](rules/change_support_evidence.md) | |
 | Consolidate | skills `prepare-pr`, `consolidate-docs` | |
-| Open the PR | | a check that `prepare-pr` ran |
+| Open the PR | rules: [work_inside_the_fence](rules/work_inside_the_fence.md), [flag_irreversible_deploys_in_prs](rules/flag_irreversible_deploys_in_prs.md) | a check that `prepare-pr` ran |
 | Review | skills `review`, `fix-pr-comments` | |
 
 The split follows one idea. Rules hold stances that are always true, skills hold

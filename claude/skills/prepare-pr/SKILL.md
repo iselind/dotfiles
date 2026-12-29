@@ -36,4 +36,4 @@ When the status is done, delete the files under "Transcripts read", the active s
 
 Report what was promoted and where, and what the user decided. Say that the branch is ready for a pull request.
 
-Creating the pull request still needs the user's approval. Pushing the branch does not, whether or not a pull request is open; with one open, update its description and post comments before the push.
+Whether the pull request can be created without asking is set by `~/.claude/rules/work_inside_the_fence.md`. Pushing the branch does not, whether or not a pull request is open; with one open, update its description and post comments before the push.

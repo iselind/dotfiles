@@ -75,7 +75,7 @@ A change to the ticket's description or a comment is written without showing it 
 
 ## 6. Record and go on
 
-Post the ticket comment from step 5, say afterwards what it says, move the ticket to "In Progress" (see "Ticket status" below), and start implementing. There is no go-ahead to wait for. The work inside the scope stated in step 5 proceeds without checkpoints, and the user is asked only for what falls outside it. Creating the pull request and pushing to a branch that has one stay with the user (step 8).
+Post the ticket comment from step 5, say afterwards what it says, move the ticket to "In Progress" (see "Ticket status" below), and start implementing. There is no go-ahead to wait for. The work inside the scope stated in step 5 proceeds without checkpoints, and the user is asked only for what falls outside it. The pull request is created in step 8.
 
 ## 7. Implement
 
@@ -87,7 +87,7 @@ It cannot ask anything while it runs and ends with a phase report. When its stat
 
 Run the `prepare-pr` skill. It promotes what the sessions taught into the repo's docs, reviews the branch and reports it ready. Push the working branch to origin.
 
-Creating the pull request still needs the user's approval. Create it as a draft (`gh pr create --draft`): the user marks it ready for review when they want reviewers on it. Pushing to the branch does not, whether or not a pull request is open; when one is open, update its description and post reply comments first. Once the pull request exists, whether the user had it created in this session or it was already open, move the ticket to "In Review" (see "Ticket status" below).
+Create the pull request as a draft (`gh pr create --draft`), without asking where `~/.claude/rules/work_inside_the_fence.md` allows it and with the user's approval elsewhere. The user marks it ready for review when they want reviewers on it, and approves its deploy. A deploy that another branch cannot simply undo is flagged at the top of the description (`~/.claude/rules/flag_irreversible_deploys_in_prs.md`). Pushing to the branch needs no approval, whether or not a pull request is open; when one is open, update its description and post reply comments first. Once the pull request exists, whether it was created in this session or was already open, move the ticket to "In Review" (see "Ticket status" below).
 
 ## 9. After the merge: deploy and verify
 

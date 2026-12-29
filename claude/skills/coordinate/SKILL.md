@@ -8,7 +8,7 @@ user-invocable: true
 
 # Coordinate parallel sessions
 
-This session chooses tickets and starts and watches the sessions that work them. It does not work a ticket itself, and it does not answer a session's questions for the user: the sessions it starts run on their own and stop only for a scope-changing question (the test in the "When to ask" section of `~/.claude/skills/shape-ticket/SKILL.md`) and for pull request creation and pushes to a branch with an open pull request, which stay with the user.
+This session chooses tickets and starts and watches the sessions that work them. It does not work a ticket itself, and it does not answer a session's questions for the user: the sessions it starts run on their own and stop only for a scope-changing question (the test in the "When to ask" section of `~/.claude/skills/shape-ticket/SKILL.md`) and where `~/.claude/rules/work_inside_the_fence.md` leaves an action to the user.
 
 One session works one ticket in one repository, in that ticket's worktree (`~/code/worktrees/<ticket>/<repo>/`), so its transcript lands in that worktree's project folder for `prepare-pr` and `consolidate-docs`. Parallelism is separate sessions, not subagents.
 
