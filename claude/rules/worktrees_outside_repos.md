@@ -2,4 +2,12 @@ Never create a git worktree inside another git repository, including the reposit
 
 **Why:** User said, when a worktree for CORE-1044 was created under the core-platform checkout's `.claude/worktrees/`: "that will be problematic. Never create worktrees within other git repos." A worktree nested in another repo's tree is picked up by that repo's tooling and git commands, which can act on the wrong repo.
 
+**Starting work on a ticket:** when the user asks to start or continue work on a ticket and the session is not in one of that ticket's worktrees, offer to hand the work to a new session with `worktree task <ticket> <repo>` (`shell/bin/worktree`), and run it only after the user says yes. It creates the worktree and starts a background session in it that runs `/task-master <ticket>`. A question about a ticket is not a start of work.
+
+- That session gets the ticket key and nothing from this conversation, so first write what was settled here into the ticket (see [[intent_lives_in_the_ticket]]).
+- After a yes, say which session was started and leave the ticket's work to it.
+- After a no, create the worktree with `worktree add` and work from this session.
+
+**Why:** User chose "Offer it first" when asked how sessions should reach for `worktree task`: a session started in the ticket's worktree begins on a fresh context there, and starting one is for the user to agree to.
+
 **How to apply:** Create a ticket's worktree with `worktree add <ticket> <repo>` (`shell/bin/worktree`), which makes it detached at the SHA of origin's default branch; the branch is created later, when its name is known. To do it by hand, use `git worktree add -b <branch> <path> origin/main` with a `<path>` outside every git repo (check with `git -C <parent> rev-parse --is-inside-work-tree`). Do not use the `EnterWorktree` tool with a `name`, since it creates the worktree under `.claude/worktrees/`. The branch rules still apply (see [[git_branch_from_origin_main]]); push with `-u` so the branch tracks its own remote counterpart. `git worktree add -b <branch> <path> origin/main` sets the upstream to `origin/main`, which breaks that: run `git branch --unset-upstream` in the worktree right after creating it, and the first `git push -u origin <branch>` then sets the right one.

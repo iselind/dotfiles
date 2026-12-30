@@ -22,7 +22,7 @@ Use the ticket key from the argument, the conversation, or the branch name (`{fe
 
 Name the repos the ticket concerns, from its text and the Jira development info, and ask if the choice is unclear. For each, `git fetch origin`, then read at `origin/main` (`git show origin/main:<path>`, `git log origin/main -- <paths>`), never the working tree. Look at the open PRs and ongoing workflows that touch the same paths: part of the ticket may already be on its way in.
 
-Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`. If the session is not in one, create them without asking: `worktree add <ticket> <repo>` creates one, detached at the default branch.
+Work happens in the ticket's worktrees under `~/code/worktrees/<ticket>/<repo>/`. If the session is not in one of them, offer to hand the ticket to a new session, as `~/.claude/rules/worktrees_outside_repos.md` describes under "Starting work on a ticket", and wait for the answer: on a yes, run `worktree task <ticket> <repo>` for the ticket's primary repo, say which session was started, and stop. On a no, and for any further repo the ticket needs, create the worktree without asking: `worktree add <ticket> <repo>` creates one, detached at the default branch.
 
 ### Related signals
 
