@@ -1,0 +1,6 @@
+{
+  "name": "basic-agent",
+  "version": "0.1.0",
+  "description": "A basic agent for simple tasks.",
+  "entrypoint": "index.js"
+}
