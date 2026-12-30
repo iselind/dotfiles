@@ -31,3 +31,5 @@ CORE has no `Task` issue type. The valid types are Epic, Story, Bug, Sub-task, D
 **How to apply:** Write progress comments as a dated list of facts, findings and what each remaining item waits for. See [[intent_lives_in_the_ticket]] for what a ticket holds.
 
 Closing a CORE ticket ("Complete") requires Fix Version and Fixed in Build #, also when no work was done on it. Set the build number to `0`, always. The fix version is `CORE-YY.RN`, where YY is the two-digit year and N the half of the year: `CORE-26.R2` is the second half of 2026.
+
+An "Aikido Bug" has no "Complete" transition: close it through "Resolved" and then "Closed". Set Fix Version, Fixed in Build # (`0`) and Development Resolution ("Done/Fixed") on the "Resolved" step, since the screen of a direct "Closed" transition offers only Development Resolution. Seen on this issue type only (CORE-1538), so list the transitions with their fields before closing.
