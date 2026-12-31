@@ -23,18 +23,27 @@ function loadAgents(localDir, globalDir) {
         
         const metadata = {};
         frontmatterRaw.split('\n').forEach(line => {
-          const [key, ...val] = line.split(':').map(s => s.trim());
-          if (key && val.length > 0) {
-            metadata[key] = val.join(':').trim();
+          const parts = line.split(':');
+          if (parts.length >= 2) {
+            const key = parts[0].trim();
+            let value = parts.slice(1).join(':').trim();
+            
+            if (key === 'capabilities') {
+              // Handles [a,b,c] or a,b,c
+              value = value.replace(/[\[\]]/g, '').split(',').map(s => s.trim()).filter(s => s !== '');
+            } else if (key === 'context_length') {
+              value = parseInt(value, 10);
+            }
+            metadata[key] = value;
           }
         });
 
         // Validate mandatory fields
-        if (metadata.name && metadata.model && metadata.context_length) {
+        if (metadata.name && metadata.model && metadata.context_length && Array.isArray(metadata.capabilities)) {
           agents.push(new Agent(
             metadata.name,
             metadata.model,
-            parseInt(metadata.context_length, 10),
+            metadata.context_length,
             instructions
           ));
         }
