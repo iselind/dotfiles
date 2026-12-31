@@ -52,6 +52,13 @@ link_dotfile "${DOT_FILES}/pi/models-store.json" ~/.pi/agent/models-store.json
 link_dotfile "${DOT_FILES}/pi/pi-ollama.json" ~/.pi/agent/pi-ollama.json
 link_dotfile "${DOT_FILES}/pi/APPEND_SYSTEM.md"  ~/.pi/agent/APPEND_SYSTEM.md
 
+# Agents
+mkdir -p ~/.pi/core
+link_dotfile "${DOT_FILES}/pi/core" ~/.pi/core
+
+mkdir -p ~/.pi/agents
+link_dotfile "${DOT_FILES}/pi/agents" ~/.pi/agents
+
 # Install shell configuration files by sourcing them from the dotfiles repo.
 # We can't just symlink them because the user might have customizations.
 # Instead, we append a source line to the user's existing config if not already there.
@@ -65,4 +72,3 @@ done
 
 # Make sure the binaries we expect are in place
 ./provisioning/install.sh
-

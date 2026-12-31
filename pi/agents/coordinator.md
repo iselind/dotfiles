@@ -2,6 +2,7 @@
 name: Coordinator
 model: gemma4:12b
 context_length: 262144
+capabilities: [task-decomposition, project-planning, state-management, scoping, progression-tracking]
 ---
 # Coordinator Agent
 

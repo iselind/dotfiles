@@ -2,6 +2,7 @@
 name: SearchAgent
 model: gemma4:12b
 context_length: 262144
+capabilities: [information-retrieval, codebase-exploration, documentation-querying]
 ---
 # Search Agent
 

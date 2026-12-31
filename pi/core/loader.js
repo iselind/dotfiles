@@ -7,20 +7,36 @@ function loadAgents(localDir, globalDir) {
   const directories = [localDir, globalDir].filter(dir => dir && fs.existsSync(dir));
 
   directories.forEach(dir => {
-    const pluginFolders = fs.readdirSync(dir);
+    const files = fs.readdirSync(dir);
 
-    pluginFolders.forEach(folder => {
-      const folderPath = path.join(dir, folder);
-      if (fs.statSync(folderPath).isDirectory()) {
-        try {
-          const pkg = JSON.parse(fs.readFileSync(path.join(folderPath, 'package.json'), 'utf8'));
-          const agentModule = require(path.join(folderPath, pkg.entrypoint));
-          
-          if (agentModule.BasicAgent) {
-            agents.push(new agentModule.BasicAgent(pkg.name, 'default_model'));
+    files.forEach(file => {
+      if (file.endsWith('.md')) {
+        const filePath = path.join(dir, file);
+        const content = fs.readFileSync(filePath, 'utf8');
+        
+        // Parse Frontmatter
+        const match = content.match(/^---\n([\s\S]*?)\n---/);
+        if (!match) return;
+
+        const frontmatterRaw = match[1];
+        const instructions = content.split('---').slice(2).join('\n').trim();
+        
+        const metadata = {};
+        frontmatterRaw.split('\n').forEach(line => {
+          const [key, ...val] = line.split(':').map(s => s.trim());
+          if (key && val.length > 0) {
+            metadata[key] = val.join(':').trim();
           }
-        } catch (e) {
-          // Skip folders that aren't valid plugins
+        });
+
+        // Validate mandatory fields
+        if (metadata.name && metadata.model && metadata.context_length) {
+          agents.push(new Agent(
+            metadata.name,
+            metadata.model,
+            parseInt(metadata.context_length, 10),
+            instructions
+          ));
         }
       }
     });

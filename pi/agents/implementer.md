@@ -2,6 +2,7 @@
 name: Implementer
 model: gemma4:12b
 context_length: 262144
+capabilities: [code-modification, file-creation, test-execution, refinement]
 ---
 # Implementer Agent
 
